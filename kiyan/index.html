@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Анастасия Киян · студия шугаринга в Хабаровске">
 <meta property="og:description" content="Бережный шугаринг и полимерная эпиляция, уход за лицом и аппаратный массаж на Гагарина, 37. Ежедневно с 10:00 до 20:00 по записи.">
-<meta property="og:image" content="https://demo.aresagency.ru/kiyan/og.jpg?v=4">
+<meta property="og:image" content="https://demo.aresagency.ru/kiyan/og.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Анастасия Киян, студия шугаринга в Хабаровске: шугаринг, полимерная эпиляция, уход за лицом">
@@ -18,11 +18,11 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://demo.aresagency.ru/kiyan/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://demo.aresagency.ru/kiyan/og.jpg?v=4">
-<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="brand/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-<link rel="preload" href="img/portrait.jpg" as="image">
+<meta name="twitter:image" content="https://demo.aresagency.ru/kiyan/og.jpg?v=5">
+<link rel="icon" href="brand/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png?v=2">
+<link rel="preload" href="img/portrait.webp" as="image">
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/montserrat-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -93,8 +93,8 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 .hd.scr .hd-in{height:72px}
 .hd.hide{transform:translateY(-102%)}
 .logo{display:block;flex:none}
-.logo img{height:50px;width:auto;transition:height .5s var(--ez)}
-.hd.scr .logo img{height:42px}
+.logo img{height:58px;width:auto;transition:height .5s var(--ez)}
+.hd.scr .logo img{height:50px}
 .nav{display:flex;gap:30px;font-size:14px;font-weight:500}
 .nav a{position:relative;padding:6px 0}
 .nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ez)}
@@ -112,7 +112,7 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 .mnav{position:fixed;inset:0;z-index:45;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;padding:90px 22px 28px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;clip-path:circle(0 at calc(100% - 46px) 45px);transition:clip-path .8s var(--ez),visibility 0s .8s;visibility:hidden}
 .mopen .mnav{clip-path:circle(150% at calc(100% - 46px) 45px);visibility:visible;transition:clip-path .8s var(--ez)}
 .mnav .mw{position:fixed;right:-120px;top:40px;width:340px;opacity:.16;pointer-events:none}
-.mnav .mlogo{position:absolute;left:22px;top:24px;height:42px;opacity:0;transition:opacity .6s var(--ez) .2s}
+.mnav .mlogo{position:absolute;left:22px;top:22px;height:46px;width:auto;opacity:0;transition:opacity .6s var(--ez) .2s}
 .mopen .mnav .mlogo{opacity:1}
 .mnav nav{display:flex;flex-direction:column;position:relative}
 .mnav nav a{font-family:var(--serif);font-weight:600;font-size:22px;padding:9px 0;border-bottom:1px solid rgba(247,242,235,.14);display:flex;align-items:baseline;gap:14px;opacity:0;transform:translateY(18px);transition:opacity .6s var(--ez),transform .7s var(--ez)}
@@ -143,13 +143,13 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 .facts .stars{color:#B08A5C;display:flex;gap:1px}.facts .stars svg{width:13px;height:13px}
 .vis{position:relative;justify-self:center;width:min(100%,500px);aspect-ratio:1/1.08;margin-top:40px}
 .vis .wr{position:absolute;left:50%;top:50%;width:142%;max-width:none;transform:translate(-50%,-50%) rotate(var(--r,0deg));pointer-events:none;opacity:.95}
-.hexo{position:absolute;inset:6% 12%;}
-.hexo svg{position:absolute;inset:-5%;width:110%;height:110%;overflow:visible}
-.hex{position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);overflow:hidden;background:var(--sand)}
-.hex img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04);transition:transform 1.6s var(--ez)}
+.hexo{position:absolute;left:11%;right:11%;top:50%;aspect-ratio:1;transform:translateY(-50%)}
+.hexo svg{position:absolute;inset:-4%;width:108%;height:108%;overflow:visible;transform:translate(3%,-2.5%)}
+.hex{position:absolute;inset:0;clip-path:circle(closest-side);overflow:hidden;background:var(--sand)}
+.hex img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.04);transition:transform 1.6s var(--ez)}
 .vis:hover .hex img{transform:scale(1.08)}
 .vtag{position:absolute;left:0;bottom:12%;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -24px rgba(46,37,33,.5);display:flex;gap:12px;align-items:center}
-.vtag img{width:38px;height:38px}
+.vtag img{width:auto;height:44px}
 .vtag b{display:block;font-family:var(--serif);font-size:19px;line-height:1.1}
 .vtag span{font-size:12px;color:var(--mut)}
 .vnote{position:absolute;right:0;top:14%;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -24px rgba(46,37,33,.7);font-size:12px;line-height:1.35;max-width:190px}
@@ -176,14 +176,31 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 .val .ic{width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;color:var(--tp)}
 .val h3{font-size:22px;margin-top:16px;line-height:1.15}
 .val p{font-size:14px;color:var(--mut);margin-top:8px!important}
-.certs{margin-top:34px}
-.certs h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tp);font-weight:600}
-.certs ul{list-style:none;margin-top:14px;display:grid;gap:10px}
-.certs li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
-.certs li svg{width:20px;height:20px;color:var(--tp);margin-top:1px}
 .qt{margin-top:40px;padding:28px 30px;border-radius:24px;background:var(--ink);color:var(--bg);position:relative}
 .qt p{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.3;color:var(--bg)!important;margin:0!important}
 .qt small{display:block;margin-top:12px;font-size:13px;color:var(--pm)}
+/* certificates */
+#certs{overflow:hidden}
+.crt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,110px);align-items:center}
+.crl{list-style:none;margin-top:40px;border-top:1px solid rgba(247,242,235,.14)}
+.crl li{display:grid;grid-template-columns:120px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid rgba(247,242,235,.14)}
+.crl span{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pm);padding-top:5px}
+.crl b{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2}
+.crl small{grid-column:2;font-size:13.5px;color:rgba(247,242,235,.6);margin-top:-2px}
+.crl li.on b{color:var(--bg)}
+.crl a{display:inline-flex;align-items:center;gap:8px;grid-column:2;font-size:13px;font-weight:600;color:var(--pm);transition:color .3s}
+.crl a:hover{color:var(--bg)}.crl a svg{width:16px;height:16px}
+.crt-g{position:relative;display:grid;place-items:center;padding:40px 0}
+.crt-g .wr3{position:absolute;left:50%;top:50%;width:118%;max-width:none;transform:translate(-50%,-50%);opacity:.13;pointer-events:none}
+.ctf{position:relative;display:block;width:min(100%,470px);text-align:left;transform:rotate(-2.5deg);transition:transform 1s var(--ez)}
+.ctf:hover{transform:rotate(0) translateY(-6px)}
+.ctf .fr{display:block;background:#FBFAF7;padding:6.5%;border-radius:6px;box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(0,0,0,.04),0 50px 80px -40px rgba(0,0,0,.75),0 24px 40px -30px rgba(0,0,0,.6)}
+.ctf .fr img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.12)}
+.ctf .cap{position:absolute;left:22px;bottom:-26px;background:var(--bg);color:var(--ink);border-radius:18px;padding:13px 18px;box-shadow:0 20px 40px -24px rgba(0,0,0,.7);transform:rotate(2.5deg);transition:transform 1s var(--ez);max-width:calc(100% - 44px)}
+.ctf:hover .cap{transform:rotate(0)}
+.ctf .cap b{display:block;font-family:var(--serif);font-size:19px;line-height:1.15;font-weight:600}
+.ctf .cap small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.lb.one .nv{display:none}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .sc{background:var(--bg2);border-radius:28px;padding:30px 26px 26px;display:flex;flex-direction:column;min-height:400px;position:relative;overflow:hidden;transition:transform .6s var(--ez),box-shadow .6s var(--ez)}
@@ -383,7 +400,7 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 .leaflet-control-attribution{background:rgba(247,242,235,.85)!important;font-size:10px!important;border-radius:8px 0 0 0}
 .pin{width:60px;height:60px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transform:translate(-50%,-100%);box-shadow:0 10px 24px rgba(46,37,33,.45);position:relative;border:3px solid var(--bg)}
 .pin:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--bg)}
-.pin img{width:40px;height:40px}
+.pin img{width:auto;height:38px}
 /* final */
 .fin{background:var(--bg2);padding:clamp(84px,9vw,130px) 0 0;position:relative;overflow:hidden;text-align:center}
 .fin .wrf{position:absolute;left:50%;top:-6%;width:760px;transform:translateX(-50%);opacity:.32;pointer-events:none}
@@ -393,12 +410,14 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 .fin .pair{margin:36px auto 0;position:relative}
 .wm{padding:clamp(70px,8vw,110px) 0 clamp(30px,3vw,44px)}
 .wm img{width:min(1060px,100%);height:auto;margin:0 auto}
+.wm .wg{width:auto;height:clamp(110px,12vw,170px);margin:0 auto clamp(26px,3vw,40px)}
 .wm p{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--tp);margin-top:18px;font-weight:500}
 .ftr{background:var(--bg2);border-top:1px solid var(--ln);font-size:13px;color:var(--mut);padding:22px 0 26px}
 .ftr .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .ftr .l{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 .ftr a{transition:color .3s}.ftr a:hover{color:var(--ink)}
 .ftr .dev{margin-left:auto}
+.ftr .fm img{height:34px;width:auto;opacity:.85;transition:opacity .3s}.ftr .fm:hover img{opacity:1}
 /* modal */
 .md{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none;transition:visibility 0s .6s}
 .md.on{visibility:visible;pointer-events:auto;transition:none}
@@ -536,6 +555,8 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
   .hero{padding-top:120px}
   .vis{width:min(100%,460px);margin-top:30px}
   .about{grid-template-columns:1fr}
+  .crt{grid-template-columns:1fr}
+  .crt-g{padding:10px 0 40px}
   .ph-st{position:relative;top:0;height:auto;min-height:0;aspect-ratio:1/1.05;max-width:560px}
   .pg{grid-template-columns:1fr}
   .visit{position:relative;top:0}
@@ -554,7 +575,7 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
   :root{--pad:20px}
   body{font-size:15px}
   .hd-in{height:72px}.hd.scr .hd-in{height:64px}
-  .logo img,.hd.scr .logo img{height:36px}
+  .logo img,.hd.scr .logo img{height:42px}
   .hero{padding:104px 0 56px;min-height:0}
   .hero h1{font-size:clamp(40px,11.4vw,56px);margin-top:20px}
   .hero .lead{font-size:15px;margin-top:18px}
@@ -565,8 +586,10 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
   .facts div{white-space:normal}
   .vis .wr{width:118%}
   .vis{width:100%;max-width:400px}
-  .vtag{left:0;bottom:6%;padding:10px 14px}.vtag b{font-size:16px}.vtag img{width:32px;height:32px}
+  .vtag{left:0;bottom:6%;padding:10px 14px}.vtag b{font-size:16px}.vtag img{width:auto;height:36px}
   .vnote{top:6%;padding:10px 14px;max-width:150px}.vnote b{font-size:20px}
+  .crl li{grid-template-columns:1fr;gap:4px}.crl small,.crl a{grid-column:1}.crl span{padding-top:0}.crl b{font-size:20px}
+  .ctf .cap{left:14px;bottom:-22px;padding:11px 14px;max-width:calc(100% - 28px)}.ctf .cap b{font-size:17px}
   .mq{padding:16px 0}.mq span{font-size:21px;padding:0 18px;gap:36px}
   h2{font-size:clamp(32px,8.6vw,40px)}
   .lead{font-size:15px}
@@ -634,7 +657,7 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
   .toast{white-space:normal;width:calc(100% - 32px);text-align:center}
   .fin .wrf{width:520px}
 }
-@media(max-width:359px){.hd-in{gap:10px}.logo img,.hd.scr .logo img{height:31px}.ccard{padding:24px 18px}.form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:359px){.hd-in{gap:10px}.logo img,.hd.scr .logo img{height:36px}.ccard{padding:24px 18px}.form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -698,7 +721,7 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 
 <header class="hd" id="hd">
   <div class="hd-in">
-    <a class="logo" href="#top" aria-label="Анастасия Киян, студия шугаринга"><img src="brand/logo-hd-dark.svg" alt="Анастасия Киян · студия шугаринга" width="200" height="45"></a>
+    <a class="logo" href="#top" aria-label="Анастасия Киян, студия шугаринга"><img src="brand/logo-dark.svg" alt="Анастасия Киян · студия шугаринга" width="839" height="196"></a>
     <nav class="nav" aria-label="Разделы">
       <a href="#about">О мастере</a><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#works">Работы</a><a href="#cosmetics">Косметика</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
     </nav>
@@ -711,25 +734,26 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 </header>
 
 <div class="mnav" id="mnav" data-lenis-prevent>
-  <img class="mlogo" src="brand/logo-hd-light.svg" alt="" width="180" height="42">
+  <img class="mlogo" src="brand/logo-light.svg" alt="" width="839" height="196">
   <img class="mw" src="img/wreath-sm.webp" alt="" width="340" height="340">
   <nav>
     <a href="#about" style="--k:0"><small>01</small>О мастере</a>
-    <a href="#services" style="--k:1"><small>02</small>Услуги</a>
-    <a href="#prices" style="--k:2"><small>03</small>Цены и запись</a>
-    <a href="#works" style="--k:3"><small>04</small>Работы</a>
-    <a href="#body" style="--k:4"><small>05</small>Аппаратный массаж</a>
-    <a href="#cosmetics" style="--k:5"><small>06</small>Косметика</a>
-    <a href="#reviews" style="--k:6"><small>07</small>Отзывы</a>
-    <a href="#faq" style="--k:7"><small>08</small>Вопросы</a>
-    <a href="#contacts" style="--k:8"><small>09</small>Контакты</a>
+    <a href="#certs" style="--k:1"><small>02</small>Сертификаты</a>
+    <a href="#services" style="--k:2"><small>03</small>Услуги</a>
+    <a href="#prices" style="--k:3"><small>04</small>Цены и запись</a>
+    <a href="#works" style="--k:4"><small>05</small>Работы</a>
+    <a href="#body" style="--k:5"><small>06</small>Аппаратный массаж</a>
+    <a href="#cosmetics" style="--k:6"><small>07</small>Косметика</a>
+    <a href="#reviews" style="--k:7"><small>08</small>Отзывы</a>
+    <a href="#faq" style="--k:8"><small>09</small>Вопросы</a>
+    <a href="#contacts" style="--k:9"><small>10</small>Контакты</a>
   </nav>
-  <div class="mb" style="--k:9">
+  <div class="mb" style="--k:10">
     <a class="btn lt" data-wa="Здравствуйте, Анастасия! Хочу записаться." href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp</a>
     <a class="btn olw" href="https://max.ru/u/f9LHodD0cOLtnHfdqE8ynrbAr5DFBmlqKa-O5YrvIzJZOXo8Git-g-JfOK8" target="_blank" rel="noopener"><svg class="i"><use href="#i-max"/></svg>MAX</a>
     <a class="btn olw w2" href="tel:+79243052955"><svg class="i"><use href="#i-phone"/></svg>Позвонить</a>
   </div>
-  <div class="mc" style="--k:10">
+  <div class="mc" style="--k:11">
     <div><b>ул. Гагарина, 37, 2 этаж</b>мкр им. Горького, Железнодорожный район</div>
     <div><b>Ежедневно 10:00–20:00</b>по предварительной записи</div>
     <div><b>+7 924 305-29-55</b><a href="https://www.instagram.com/shuga.mommii/" target="_blank" rel="noopener">Instagram @shuga.mommii</a></div>
@@ -757,10 +781,10 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
     <div class="vis rv d2" id="vis">
       <img class="wr" src="img/wreath.webp" srcset="img/wreath-sm.webp 700w, img/wreath.webp 1400w" sizes="(max-width:760px) 520px, 700px" alt="" width="1400" height="1400">
       <div class="hexo">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,25.5 99,74.5 50,99 1,74.5 1,25.5" fill="none" stroke="#8C7563" stroke-width=".35" vector-effect="non-scaling-stroke" transform="rotate(6 50 50)"/></svg>
-        <div class="hex"><img src="img/portrait.jpg" alt="Анастасия Киян, мастер шугаринга" width="900" height="900"></div>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.6" fill="none" stroke="#8C7563" stroke-width="1" vector-effect="non-scaling-stroke"/><circle cx="50" cy="0.4" r="1.1" fill="#8C7563" transform="rotate(38 50 50)"/></svg>
+        <div class="hex"><img src="img/portrait.webp" alt="Анастасия Киян, мастер шугаринга" width="900" height="900"></div>
       </div>
-      <div class="vtag"><img src="brand/mark-dark.svg" alt="" width="38" height="38"><div><b>Анастасия Киян</b><span>мастер шугаринга и депиляции</span></div></div>
+      <div class="vtag"><img src="brand/girl-dark.svg" alt="" width="414" height="588"><div><b>Анастасия Киян</b><span>мастер шугаринга и депиляции</span></div></div>
       <div class="vnote"><b>3–4 недели</b>гладкости после шугаринга бикини и ног</div>
     </div>
   </div>
@@ -789,15 +813,31 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
         <div class="val rv"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><h3>Работаю с подростками 12+</h3><p>Деликатно объясню, как всё проходит. Первый визит вместе с мамой.</p></div>
         <div class="val rv d1"><div class="ic"><svg class="i"><use href="#i-baby"/></svg></div><h3>И с беременными</h3><p>Есть опыт работы с будущими мамами: подберу удобную позу и щадящий темп.</p></div>
       </div>
-      <div class="certs rv">
-        <h4>Обучение</h4>
-        <ul>
-          <li><svg class="i"><use href="#i-award"/></svg>Сертификат «Мастер шугаринга», базовый курс</li>
-          <li><svg class="i"><use href="#i-award"/></svg>Авторская программа «Шугаринг с нуля», школа Sugar Lady, Хабаровск</li>
-          <li><svg class="i"><use href="#i-award"/></svg>Курс «Восковая депиляция», школа Sugar Lady</li>
-        </ul>
-      </div>
       <div class="qt rv"><p>«Не место красит человека, а человек. Ответственный мастер с золотыми руками. В студии уютно, чисто, душевная обстановка».</p><small>Ольга Степанова, отзыв в 2ГИС</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="sec dark" id="certs">
+  <div class="wrap crt">
+    <div class="crt-tx">
+      <span class="lbl rv">Сертификаты</span>
+      <h2 class="rv d1">Каждый навык <em>подтверждён обучением</em></h2>
+      <p class="lead rv d2">Учусь у школ депиляции и у бренда профессиональной косметики, на которой работаю в кабинете. Поэтому могу не только сделать процедуру, но и подобрать уход для дома.</p>
+      <ol class="crl rv d3">
+        <li class="on"><span>Estel · 2024</span><b>Косметолог-консультант бренда Gènevie</b><small>Академия Gènevie, научно-исследовательская лаборатория Estel</small><a href="#cosmetics">Косметика Gènevie в студии<svg class="i"><use href="#i-arrow-right"/></svg></a></li>
+        <li><span>Sugar Lady</span><b>Авторская программа «Шугаринг с нуля»</b><small>Школа Sugar Lady, Хабаровск</small></li>
+        <li><span>Базовый курс</span><b>Мастер шугаринга</b><small>Сертификат о прохождении курса</small></li>
+        <li><span>Sugar Lady</span><b>Восковая депиляция</b><small>Курс школы Sugar Lady</small></li>
+      </ol>
+    </div>
+    <div class="crt-g rv d2">
+      <img class="wr3" src="img/wreath-sm.webp" alt="" width="700" height="700" loading="lazy">
+      <button class="ctf" type="button" aria-label="Открыть сертификат Gènevie">
+        <span class="fr"><img src="img/cert-genevie.webp" alt="Сертификат Анастасии Киян: косметолог-консультант бренда Gènevie, Estel, 17.09.2024" width="1000" height="1000" loading="lazy"></span>
+        <span class="cap"><b>Косметолог-консультант Gènevie</b><small>Estel · Gènevie Professional · 17.09.2024</small></span>
+      </button>
     </div>
   </div>
 </section>
@@ -1051,14 +1091,14 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
     <h2 class="rv d1">Приходите <em>за гладкостью и спокойствием</em></h2>
     <p class="lead rv d2">Напишите, какую зону хотите сделать, и Анастасия предложит ближайшее свободное время.</p>
     <div class="pair rv d3"><a class="btn dk" href="#book" data-book>Записаться<svg class="i arr"><use href="#i-arrow-up-right"/></svg></a><a class="btn ol" href="tel:+79243052955">Позвонить</a></div>
-    <div class="wm rv"><img src="brand/name-dark.svg" alt="Анастасия Киян" width="1060" height="180" loading="lazy"><p>студия шугаринга · Хабаровск</p></div>
+    <div class="wm rv"><img class="wg" src="brand/girl-dark.svg" alt="" width="414" height="588" loading="lazy"><img src="brand/name-dark.svg" alt="Анастасия Киян" width="1060" height="180" loading="lazy"><p>студия шугаринга · Хабаровск</p></div>
   </div>
 </section>
 </main>
 
 <footer class="ftr">
   <div class="wrap">
-    <div class="l"><span>© 2026 Анастасия Киян, студия шугаринга</span><a href="policy/">Политика обработки данных</a><span>Есть противопоказания, проконсультируйтесь со специалистом</span></div>
+    <div class="l"><a class="fm" href="#top" aria-label="Наверх"><img src="brand/girl-dark.svg" alt="" width="414" height="588" loading="lazy"></a><span>© 2026 Анастасия Киян, студия шугаринга</span><a href="policy/">Политика обработки данных</a><span>Есть противопоказания, проконсультируйтесь со специалистом</span></div>
     <a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта</a>
   </div>
 </footer>
@@ -1067,7 +1107,7 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
   <div class="bg" data-close></div>
   <div class="bx">
     <button class="x" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button>
-    <div class="mph"><img class="wr" src="img/wreath-sm.webp" alt="" width="700" height="700" loading="lazy"><div class="hex"><img src="img/portrait.jpg" alt="" width="900" height="900" loading="lazy"></div></div>
+    <div class="mph"><img class="wr" src="img/wreath-sm.webp" alt="" width="700" height="700" loading="lazy"><div class="hex"><img src="img/portrait.webp" alt="" width="900" height="900" loading="lazy"></div></div>
     <div class="mtx">
       <h3 id="md-t">Запись к Анастасии</h3>
       <p>Выберите, как удобнее связаться: WhatsApp, MAX, звонок или Instagram. В WhatsApp сообщение уже подготовлено.</p>
@@ -1275,9 +1315,10 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
 
 
   /* works lightbox */
-  var lbx=$('#lb'),wks=$$('.wk'),li=0;
-  function lbShow(i){li=(i+wks.length)%wks.length;var w=wks[li];$('#lbi').src=$('img',w).src;$('#lbi').alt=$('img',w).alt;$('#lbc').innerHTML='<b>'+$('.cap b',w).textContent+'</b>'+$('.cap small',w).textContent}
-  wks.forEach(function(w,i){w.addEventListener('click',function(){lbShow(i);lbx.classList.add('on');b.classList.add('mdopen');lock(true)})});
+  var lbx=$('#lb'),wks=$$('.wk'),set=wks,li=0;
+  function lbShow(i){li=(i+set.length)%set.length;var w=set[li];$('#lbi').src=$('img',w).src;$('#lbi').alt=$('img',w).alt;$('#lbc').innerHTML='<b>'+$('.cap b',w).textContent+'</b>'+$('.cap small',w).textContent;lbx.classList.toggle('one',set.length<2)}
+  function lbBind(list){list.forEach(function(w,i){w.addEventListener('click',function(){set=list;lbShow(i);lbx.classList.add('on');b.classList.add('mdopen');lock(true)})})}
+  lbBind(wks);lbBind($$('.ctf'));
   function lbClose(){if(!lbx.classList.contains('on'))return;lbx.classList.remove('on');b.classList.remove('mdopen');lock(false)}
   $$('[data-lbx]',lbx).forEach(function(e){e.addEventListener('click',lbClose)});
   $('.pv',lbx).addEventListener('click',function(){lbShow(li-1)});$('.nx',lbx).addEventListener('click',function(){lbShow(li+1)});
@@ -1370,7 +1411,7 @@ h2 em,h1 em{font-style:italic;font-weight:500;color:var(--tp)}
       var bk=t.closest('[data-book],a,button,summary,label,.sel li');
       var l='',ph=false;
       if(!bk&&t.closest('.ph-st,.vis .hex'))ph=true,l=t.closest('.vis')?'Анастасия':'Кабинет';
-      if(t.closest('.wk'))bk=null,ph=true,l='Смотреть';
+      if(t.closest('.wk,.ctf'))bk=null,ph=true,l='Смотреть';
       if(!bk&&t.closest('#map'))ph=false;
       lab.textContent=l;
       cur.classList.toggle('ph',ph);
