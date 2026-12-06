@@ -120,34 +120,24 @@ h1,h2,h3,p,figure,dl,dd{margin:0}
 .menu-open .burger i:last-child{top:23px;transform:rotate(-45deg)}
 
 /* ---------- мобильное меню ---------- */
-.menu{position:fixed;inset:0;z-index:55;visibility:hidden;pointer-events:none;overflow:hidden;transition:visibility 0s linear .95s}
-.menu__bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,var(--wine) 0%,var(--plum) 45%,var(--night) 100%);clip-path:circle(0% at calc(100% - 48px) 36px);transition:clip-path .75s .2s var(--ease-io)}
-.menu__in{position:relative;height:100%;display:flex;flex-direction:column;padding:96px var(--pad) calc(24px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-.menu__moon{position:fixed;right:-60px;top:110px;width:260px;color:var(--gold);opacity:0;pointer-events:none;transform:rotate(-40deg) scale(.8);transition:opacity .5s,transform .8s var(--ease)}
-.menu__moon svg{width:100%;height:auto;aspect-ratio:268/257;fill:currentColor;opacity:.09}
+.menu{position:fixed;left:0;top:0;width:100%;height:100%;z-index:55;visibility:hidden;pointer-events:none;overflow:hidden;contain:layout paint;transition:visibility 0s linear .95s}
+.menu__bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,var(--wine) 0%,var(--plum) 45%,var(--night) 100%);clip-path:circle(0% at calc(100% - 48px) 36px);transition:clip-path .7s .25s var(--ease-io)}
+.menu__in{position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:96px var(--pad) calc(24px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .menu__nav{display:flex;flex-direction:column}
-.menu__nav a{display:block;overflow:hidden;padding:7px 0;font:500 clamp(26px,7.4vw,34px)/1.15 var(--serif);border-bottom:1px solid var(--line-d)}
-.menu__nav a span{display:inline-block;transform:translateY(110%);transition:transform .45s var(--ease-io)}
-.menu__nav a{opacity:1}
-.menu__foot{margin-top:auto;padding-top:26px;display:grid;gap:14px;opacity:0;transform:translateY(20px);transition:opacity .35s,transform .45s var(--ease)}
+.menu__nav a{position:relative;display:block;overflow:hidden;padding:7px 0;font:500 clamp(26px,7.4vw,34px)/1.15 var(--serif)}
+.menu__nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line-d);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease-io)}
+.menu__nav a span{display:inline-block;transform:translateY(110%);transition:transform .4s var(--ease-io)}
+.menu__foot{margin-top:auto;padding-top:26px;display:grid;gap:14px;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .4s var(--ease)}
 .menu__tel{font:600 20px/1.2 var(--sans);color:var(--gold)}
 .menu__soc{display:flex;gap:10px}
 .menu__soc a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;border:1px solid var(--line-d);font-size:14px}
 .menu__soc svg{width:18px;height:18px;color:var(--gold)}
 .menu__addr{font-size:13.5px;color:var(--muted)}
 .menu-open .menu{visibility:visible;pointer-events:auto;transition-delay:0s}
-.menu-open .menu__bg{clip-path:circle(150% at calc(100% - 48px) 36px);transition:clip-path .9s var(--ease-io)}
-.menu-open .menu__moon{opacity:1;transform:none;transition:opacity .8s .2s,transform 1.2s .2s var(--ease)}
-.menu-open .menu__nav a span{transform:none;transition-duration:.7s;transition-timing-function:var(--ease)}
-.menu-open .menu__foot{opacity:1;transform:none;transition-delay:.45s}
-.menu-open .menu__nav a:nth-child(1) span{transition-delay:.18s}
-.menu-open .menu__nav a:nth-child(2) span{transition-delay:.22s}
-.menu-open .menu__nav a:nth-child(3) span{transition-delay:.26s}
-.menu-open .menu__nav a:nth-child(4) span{transition-delay:.30s}
-.menu-open .menu__nav a:nth-child(5) span{transition-delay:.34s}
-.menu-open .menu__nav a:nth-child(6) span{transition-delay:.38s}
-.menu-open .menu__nav a:nth-child(7) span{transition-delay:.42s}
-.menu-open .menu__nav a:nth-child(8) span{transition-delay:.46s}
+.menu-open .menu__bg{clip-path:circle(150% at calc(100% - 48px) 36px);transition:clip-path .8s var(--ease-io)}
+.menu-open .menu__nav a span{transform:none;transition:transform .7s var(--ease) calc(.55s + var(--i,0)*.05s)}
+.menu-open .menu__nav a::after{transform:scaleX(1);transition:transform .8s var(--ease) calc(.65s + var(--i,0)*.05s)}
+.menu-open .menu__foot{opacity:1;transform:none;transition:opacity .6s .95s,transform .7s .95s var(--ease)}
 .menu-open .fab{opacity:0!important;pointer-events:none!important;transform:translateY(120%)!important}
 
 /* ---------- первый экран ---------- */
@@ -227,7 +217,7 @@ h1,h2,h3,p,figure,dl,dd{margin:0}
 .sec--pearl{background:var(--pearl);color:var(--ink)}
 .sec--plum{background:var(--plum)}
 .sec--night{background:var(--night)}
-.sec--berry{background:radial-gradient(70% 90% at 0% 0%,#a2386f 0%,transparent 60%),radial-gradient(60% 80% at 100% 100%,#3a1730 0%,transparent 70%),linear-gradient(135deg,var(--berry) 0%,var(--wine) 100%)}
+.sec--berry{overflow-x:clip;background:radial-gradient(70% 90% at 0% 0%,#a2386f 0%,transparent 60%),radial-gradient(60% 80% at 100% 100%,#3a1730 0%,transparent 70%),linear-gradient(135deg,var(--berry) 0%,var(--wine) 100%)}
 .sec--pearl+.sec,.sec+.sec--pearl,.sec--night+.sec--berry,.sec--berry+.sec{border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;margin-top:calc(clamp(28px,4vw,56px)*-1);z-index:1}
 #napravleniya{padding-top:calc(var(--sec) + 40px);z-index:2}
 .shead{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 60px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
@@ -649,7 +639,7 @@ h1,h2,h3,p,figure,dl,dd{margin:0}
   .sp--main{width:84%;height:390px}
   .sp--cup{width:46%;height:200px}
   .sp--cup .sp__in{border-width:4px}
-  .seal{left:auto;right:-6px;top:-30px;width:104px;height:104px}
+  .seal{left:auto;right:6px;top:-30px;width:104px;height:104px}
   .seal text{font-size:16px}
   .seal span{width:52px;height:52px}
   .seal span svg{width:28px;height:27px}
