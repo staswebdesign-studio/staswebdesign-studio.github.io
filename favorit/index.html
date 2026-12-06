@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Фаворит: спортивные бальные танцы для детей с 4 лет и латина для взрослых в Хабаровске</title>
+<meta name="description" content="Танцевальный центр «Фаворит» в Хабаровске на Шеронова, 6: спортивные бальные танцы, ОФП и хореография для детей с 4 лет, соло латина для взрослых с нуля. Абонемент от 4 000 ₽ в месяц, рейтинг 5,0 в 2ГИС.">
+<meta name="theme-color" content="#15173A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Фаворит, танцевальный центр">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Фаворит: с первого шага до пьедестала">
+<meta property="og:description" content="Спортивные бальные танцы для детей с 4 лет и латина для взрослых на Шеронова, 6 в Хабаровске. Рейтинг 5,0 в 2ГИС.">
+<meta property="og:url" content="https://demo.aresagency.ru/favorit/">
+<meta property="og:image" content="https://demo.aresagency.ru/favorit/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Танцевальный центр «Фаворит», Хабаровск: пара в жёлтом платье на паркете">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bona-nova-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr__in wrap">
+    <a href="#top" class="logo" aria-label="Фаворит, на главную">
+      <span class="logo__word">Фаворит</span>
+      <span class="logo__sub">танцевальный центр</span>
+    </a>
+    <nav class="nav" aria-label="Меню">
+      <a href="#napravleniya">Направления</a>
+      <a href="#put">Путь танцора</a>
+      <a href="#ceny">Цены</a>
+      <a href="#foto">Фото</a>
+      <a href="#otzyvy">Отзывы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <div class="hdr__right">
+      <a class="hdr__tel" href="tel:+79147719972">+7 914 771-99-72</a>
+      <a class="ico-btn" href="https://wa.me/79142032199?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%20%D0%B2%20%C2%AB%D0%A4%D0%B0%D0%B2%D0%BE%D1%80%D0%B8%D1%82%C2%BB" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+      </a>
+      <a class="ico-btn" href="https://t.me/favorite_dance" target="_blank" rel="noopener" aria-label="Telegram-канал">
+        <svg viewBox="0 0 24 24"><use href="#i-tg"/></svg>
+      </a>
+      <a class="btn btn--ink btn--sm hdr__cta" href="#podbor">Пробное занятие</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav__in">
+    <nav class="mnav__links">
+      <a href="#napravleniya"><i>01</i>Направления</a>
+      <a href="#podbor"><i>02</i>Подобрать группу</a>
+      <a href="#put"><i>03</i>Путь танцора</a>
+      <a href="#ceny"><i>04</i>Цены</a>
+      <a href="#foto"><i>05</i>Фото</a>
+      <a href="#otzyvy"><i>06</i>Отзывы</a>
+      <a href="#kontakty"><i>07</i>Контакты</a>
+    </nav>
+    <div class="mnav__foot">
+      <a class="btn btn--sun" href="#podbor">Записаться на пробное <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      <a class="mnav__tel" href="tel:+79147719972">+7 914 771-99-72</a>
+      <a class="mnav__tel" href="tel:+79142032199">+7 914 203-21-99</a>
+      <p>Шеронова, 6, 1 этаж · ежедневно с 9:00 до 20:00</p>
+      <div class="mnav__soc">
+        <a href="https://wa.me/79142032199" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a href="https://t.me/favorite_dance" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-tg"/></svg>Telegram-канал</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ПЕРВЫЙ ЭКРАН -->
+<section class="hero">
+  <div class="hero__in wrap">
+    <div class="hero__text">
+      <p class="kicker"><span class="dot"></span>Спортивные бальные танцы · Хабаровск</p>
+      <h1 class="h1">С&nbsp;первого шага <em>до&nbsp;пьедестала</em></h1>
+      <p class="hero__lead">Детей учим с&nbsp;4&nbsp;лет: стандарт, латина, ОФП и&nbsp;хореография. Взрослых берём в&nbsp;латину с&nbsp;нуля. Зал на&nbsp;Шеронова,&nbsp;6, в&nbsp;двух минутах от&nbsp;трамвая «Дендрарий».</p>
+      <div class="hero__btns">
+        <a class="btn btn--ink" href="#podbor" data-cursor="hide">Пробное занятие <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--line" href="#ceny">Цены <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><b>5,0 в 2ГИС</b><span>27 оценок</span></li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg><b>Ежедневно</b><span>с 9:00 до 20:00</span></li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-cup"/></svg><b>Турниры</b><span>от Хабаровска до Москвы</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__stage">
+      <figure class="hero__big" data-cursor="photo">
+        <img src="img/hero-pair.webp" alt="Пара «Фаворита» в жёлтом бальном платье танцует стандарт" width="1080" height="1129" fetchpriority="high">
+        <figcaption class="tag tag--sun">Сейчас: турниры</figcaption>
+      </figure>
+      <figure class="hero__small" data-cursor="photo">
+        <img src="img/first-step.webp" alt="Девочка в белом на первом занятии" width="1280" height="1967">
+        <figcaption class="tag">Начало: 4 года</figcaption>
+      </figure>
+      <div class="plate" aria-label="Принимаем детей с четырёх лет">
+        <span class="plate__pins"><i></i><i></i></span>
+        <span class="plate__top">Фаворит · Хабаровск</span>
+        <span class="plate__num">4+</span>
+        <span class="plate__cap">принимаем с четырёх лет</span>
+      </div>
+      <svg class="hero__route" viewBox="0 0 400 300" aria-hidden="true"><path d="M30 270 C 120 260, 150 150, 230 140 S 350 60, 380 20" /></svg>
+    </div>
+  </div>
+</section>
+
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Медленный вальс</span><span>Танго</span><span>Венский вальс</span><span>Фокстрот</span><span>Квикстеп</span><span>Самба</span><span>Ча-ча-ча</span><span>Румба</span><span>Пасодобль</span><span>Джайв</span><span>ОФП</span><span>Хореография</span>
+    <span>Медленный вальс</span><span>Танго</span><span>Венский вальс</span><span>Фокстрот</span><span>Квикстеп</span><span>Самба</span><span>Ча-ча-ча</span><span>Румба</span><span>Пасодобль</span><span>Джайв</span><span>ОФП</span><span>Хореография</span>
+  </div>
+</div>
+
+<!-- НАПРАВЛЕНИЯ -->
+<section class="sec" id="napravleniya">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="num">№&nbsp;01</span>
+      <h2 class="h2">Три способа выйти на&nbsp;паркет</h2>
+      <p class="sec__sub">Группа для детей, латина для взрослых и тренировка один на&nbsp;один. У&nbsp;каждого направления понятная цена за&nbsp;месяц или за&nbsp;занятие.</p>
+    </div>
+    <div class="dirs">
+      <article class="dir reveal">
+        <div class="dir__ph" data-cursor="photo"><img src="img/kids-group.webp" alt="Малыши на занятии в зале «Фаворита»" loading="lazy" width="1100" height="1268"></div>
+        <div class="dir__body">
+          <p class="dir__who">Дети с 4 лет</p>
+          <h3>Спортивно-бальные танцы, ОФП и&nbsp;хореография</h3>
+          <p>Два занятия в&nbsp;неделю. Подходит и&nbsp;мальчикам, и&nbsp;девочкам: координация, осанка, пластика и&nbsp;куда направить энергию.</p>
+          <div class="dir__foot"><span class="price">4&nbsp;300&nbsp;₽ <small>в месяц</small></span><a href="#podbor" class="link">Подобрать группу</a></div>
+        </div>
+      </article>
+      <article class="dir reveal">
+        <div class="dir__ph" data-cursor="photo"><img src="img/latina-team.webp" alt="Ученицы «Фаворита» в костюмах для латины" loading="lazy" width="1100" height="1268"></div>
+        <div class="dir__body">
+          <p class="dir__who">Взрослые, с нуля</p>
+          <h3>Соло латина для тех, кто никогда не&nbsp;танцевал</h3>
+          <p>От простого к&nbsp;сложному: сначала шаги и&nbsp;владение телом, через несколько занятий уже красивые связки. Пара не&nbsp;нужна.</p>
+          <div class="dir__foot"><span class="price">4&nbsp;000&nbsp;₽ <small>в месяц</small></span><a href="#podbor" class="link">Хочу попробовать</a></div>
+        </div>
+      </article>
+      <article class="dir reveal">
+        <div class="dir__ph" data-cursor="photo"><img src="img/latin-pair.webp" alt="Пара на турнире по латиноамериканской программе" loading="lazy" width="1100" height="1087"></div>
+        <div class="dir__body">
+          <p class="dir__who">Соло или пара</p>
+          <h3>Индивидуальная тренировка с&nbsp;тренером</h3>
+          <p>Всё внимание преподавателя только вам: поставить фигуру, подготовить программу к&nbsp;турниру, догнать группу.</p>
+          <div class="dir__foot"><span class="price">от 1&nbsp;500&nbsp;₽ <small>за занятие</small></span><a href="#podbor" class="link">Записаться</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ПОДБОР -->
+<section class="sec sec--alt" id="podbor">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="num">№&nbsp;02</span>
+      <h2 class="h2">Соберите месяц занятий за&nbsp;минуту</h2>
+      <p class="sec__sub">Отметьте, кто будет танцевать. Посчитаем абонемент и&nbsp;подготовим сообщение администратору с&nbsp;возрастом, чтобы вас сразу позвали в&nbsp;нужную группу.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="calc__form">
+        <fieldset class="calc__row">
+          <legend>Кто будет танцевать</legend>
+          <div class="seg" role="radiogroup" id="who">
+            <button type="button" class="on" data-who="kid">Ребёнок</button>
+            <button type="button" data-who="adult">Я сам(а)</button>
+            <button type="button" data-who="both">Ребёнок и я</button>
+          </div>
+        </fieldset>
+
+        <div class="calc__row" id="kidRow">
+          <div class="calc__lab"><span>Возраст ребёнка</span><output id="ageOut">6 лет</output></div>
+          <input type="range" id="age" min="4" max="16" value="6" aria-label="Возраст ребёнка">
+          <p class="calc__hint" id="ageHint"></p>
+        </div>
+
+        <div class="calc__row" id="kidsCount">
+          <div class="calc__lab"><span>Сколько детей</span></div>
+          <div class="step">
+            <button type="button" data-step="-1" aria-label="Меньше">−</button>
+            <output id="kids">1</output>
+            <button type="button" data-step="1" aria-label="Больше">+</button>
+          </div>
+        </div>
+
+        <div class="calc__row">
+          <label class="chk"><input type="checkbox" id="indiv"><span></span>Добавить индивидуальные тренировки</label>
+          <div class="step step--sm" id="indivStep" hidden>
+            <button type="button" data-istep="-1" aria-label="Меньше">−</button>
+            <output id="indivN">2</output>
+            <button type="button" data-istep="1" aria-label="Больше">+</button>
+            <span class="step__unit">в месяц</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ticket" aria-live="polite">
+        <span class="ticket__pins"><i></i><i></i></span>
+        <p class="ticket__top">Ваш месяц в «Фаворите»</p>
+        <ul class="ticket__lines" id="lines"></ul>
+        <div class="ticket__sum"><span>Итого в месяц</span><b id="sum">4 300 ₽</b></div>
+        <p class="ticket__per" id="per"></p>
+        <a class="btn btn--sun btn--wide" id="waBtn" href="#" target="_blank" rel="noopener" data-cursor="hide"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg> Записаться на пробное</a>
+        <p class="ticket__note">Откроется WhatsApp «Фаворита» с готовым текстом. Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="politika.html">политикой обработки персональных данных</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ПУТЬ -->
+<section class="sec sec--ink" id="put">
+  <div class="wrap">
+    <div class="sec__head sec__head--light">
+      <span class="num num--sun">№&nbsp;03</span>
+      <h2 class="h2">Путь танцора: от&nbsp;поклона до&nbsp;кубка</h2>
+      <p class="sec__sub">В «Фаворите» занимаются по&nbsp;пять и&nbsp;шесть лет. Вот как выглядит этот путь на&nbsp;настоящих фотографиях наших учеников.</p>
+    </div>
+    <ol class="path">
+      <li class="path__item reveal">
+        <figure data-cursor="photo"><img src="img/first-lessons.webp" alt="Девочки на первых занятиях в зале" loading="lazy" width="1100" height="951"></figure>
+        <div><span class="path__step">Шаг 1</span><h3>Первые занятия</h3><p>Ритм, осанка, руки «как крылья». В&nbsp;четыре года это игра, но&nbsp;уже со&nbsp;своей формой и&nbsp;своим залом.</p></div>
+      </li>
+      <li class="path__item reveal">
+        <figure data-cursor="photo"><img src="img/medal-diary.webp" alt="Медали «За окончание первого танцевального сезона» и танцевальные дневники" loading="lazy" width="1100" height="951"></figure>
+        <div><span class="path__step">Шаг 2</span><h3>Первый сезон и&nbsp;первая медаль</h3><p>В&nbsp;конце сезона каждый получает медаль «За окончание первого танцевального сезона» и&nbsp;танцевальный дневник, куда записывает свои успехи.</p></div>
+      </li>
+      <li class="path__item reveal">
+        <figure data-cursor="photo"><img src="img/cups.webp" alt="Юные танцоры с кубками и медалями" loading="lazy" width="1100" height="950"></figure>
+        <div><span class="path__step">Шаг 3</span><h3>Первые турниры</h3><p>Белая рубашка, бальное платье, номер на&nbsp;спине. И&nbsp;первые кубки, которые потом стоят дома на&nbsp;полке.</p></div>
+      </li>
+      <li class="path__item reveal">
+        <figure data-cursor="photo"><img src="img/razryad.webp" alt="Подростки с классификационными книжками спортсменов" loading="lazy" width="1100" height="949"></figure>
+        <div><span class="path__step">Шаг 4</span><h3>Разряды и&nbsp;книжка спортсмена</h3><p>Танцевальный спорт это настоящий спорт: с&nbsp;классификационной книжкой, разрядами и&nbsp;баллами за&nbsp;каждый турнир.</p></div>
+      </li>
+      <li class="path__item reveal">
+        <figure data-cursor="photo"><img src="img/dfo-podium.webp" alt="Победители чемпионата и первенства Дальневосточного федерального округа" loading="lazy" width="1100" height="951"></figure>
+        <div><span class="path__step">Шаг 5</span><h3>Пьедестал Дальнего Востока</h3><p>Чемпионат и&nbsp;первенство ДФО по&nbsp;танцевальному спорту в&nbsp;Хабаровске, январь 2025: наши пары с&nbsp;дипломами, цветами и&nbsp;кубками.</p></div>
+      </li>
+      <li class="path__item reveal">
+        <figure data-cursor="photo"><img src="img/moscow.webp" alt="Ученики с тренером на соревнованиях «Московия»" loading="lazy" width="1100" height="1188"></figure>
+        <div><span class="path__step">Шаг 6</span><h3>Москва и&nbsp;большие паркеты</h3><p>«Московия», Кубок ЦСКА «Вальс Победы». Тренер рядом с&nbsp;учениками и&nbsp;на&nbsp;паркете, и&nbsp;на&nbsp;награждении.</p></div>
+      </li>
+    </ol>
+    <div class="path__claim reveal">
+      <svg viewBox="0 0 24 24"><use href="#i-cup"/></svg>
+      <p>Мы в&nbsp;топ-7 лучших клубов России и&nbsp;знаем о&nbsp;танце всё. Даже больше.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ТАНЦЫ -->
+<section class="sec" id="tancy">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="num">№&nbsp;04</span>
+      <h2 class="h2">Десять танцев, две программы</h2>
+      <p class="sec__sub">Спортивные бальные танцы это стандарт и&nbsp;латина. Нажмите на&nbsp;танец: точка будет пульсировать в&nbsp;его настоящем турнирном темпе.</p>
+    </div>
+    <div class="dance reveal">
+      <div class="dance__side">
+        <div class="seg seg--prog" role="tablist">
+          <button type="button" class="on" data-prog="st">Стандарт</button>
+          <button type="button" data-prog="la">Латина</button>
+        </div>
+        <ul class="dance__list" id="danceList"></ul>
+      </div>
+      <div class="dance__card">
+        <figure class="dance__ph" data-cursor="photo">
+          <img id="danceImg" src="img/standard.webp" alt="Пара танцует стандарт" loading="lazy" width="1100" height="951">
+        </figure>
+        <div class="dance__info">
+          <div class="beat"><span class="beat__dot" id="beat"></span><span class="beat__txt"><b id="dBpm">87</b> ударов в минуту</span></div>
+          <h3 id="dName">Медленный вальс</h3>
+          <p id="dText"></p>
+          <dl class="dance__meta">
+            <div><dt>Размер</dt><dd id="dMeter">3/4</dd></div>
+            <div><dt>Тактов в минуту</dt><dd id="dBars">от 28 до 30</dd></div>
+            <div><dt>Характер</dt><dd id="dMood">плавный</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЦЕНЫ -->
+<section class="sec sec--alt" id="ceny">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="num">№&nbsp;05</span>
+      <h2 class="h2">Абонемент на&nbsp;месяц и&nbsp;никаких мелких строчек</h2>
+      <p class="sec__sub">Платите за&nbsp;месяц занятий. Оплата наличными на&nbsp;месте.</p>
+    </div>
+    <div class="prices">
+      <div class="pcard pcard--main reveal">
+        <span class="pcard__tag">Самое популярное</span>
+        <p class="pcard__who">Дети с 4 лет</p>
+        <h3>Спортивно-бальные танцы, ОФП, хореография</h3>
+        <p class="pcard__price">4&nbsp;300&nbsp;₽ <small>в месяц</small></p>
+        <ul class="ticks">
+          <li>Два занятия в неделю</li>
+          <li>Бальные танцы, ОФП и хореография</li>
+          <li>Мальчики и девочки с 4 лет</li>
+          <li>Около 538 ₽ за занятие при восьми в месяц</li>
+        </ul>
+        <a class="btn btn--sun btn--wide" href="https://wa.me/79142032199?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D1%80%D0%B5%D0%B1%D1%91%D0%BD%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5" target="_blank" rel="noopener" data-cursor="hide">Записать ребёнка <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pcard reveal">
+        <p class="pcard__who">Взрослые</p>
+        <h3>Соло латина для начинающих</h3>
+        <p class="pcard__price">4&nbsp;000&nbsp;₽ <small>в месяц</small></p>
+        <ul class="ticks">
+          <li>С нуля, опыт не нужен</li>
+          <li>Пара не нужна</li>
+          <li>От шагов к связкам за несколько занятий</li>
+        </ul>
+        <a class="btn btn--ink btn--wide" href="https://wa.me/79142032199?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D1%83%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D0%B7%D1%80%D0%BE%D1%81%D0%BB%D1%8B%D1%85" target="_blank" rel="noopener" data-cursor="hide">Хочу в латину <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pcard reveal">
+        <p class="pcard__who">Соло или пара</p>
+        <h3>Индивидуальная тренировка</h3>
+        <p class="pcard__price">от 1&nbsp;500&nbsp;₽ <small>за занятие</small></p>
+        <ul class="ticks">
+          <li>Один на один с тренером</li>
+          <li>Можно вдвоём, парой</li>
+          <li>Подготовка к турнирам</li>
+        </ul>
+        <a class="btn btn--ink btn--wide" href="https://wa.me/79142032199?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B8%D0%BD%D0%B4%D0%B8%D0%B2%D0%B8%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0" target="_blank" rel="noopener" data-cursor="hide">Узнать время <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФОТО -->
+<section class="sec" id="foto">
+  <div class="wrap">
+    <div class="sec__head sec__head--row">
+      <div>
+        <span class="num">№&nbsp;06</span>
+        <h2 class="h2">Наши на&nbsp;паркете</h2>
+      </div>
+      <div class="seg seg--filter" id="gFilter">
+        <button type="button" class="on" data-f="all">Все</button>
+        <button type="button" data-f="t">Турниры</button>
+        <button type="button" data-f="z">В зале</button>
+        <button type="button" data-f="n">Награды</button>
+      </div>
+    </div>
+    <div class="gal" id="gal">
+      <figure data-g="t" data-cursor="photo"><img src="img/stage-blue.webp" alt="Пара на турнире на фоне синего занавеса" loading="lazy" width="1100" height="1426"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/class-line.webp" alt="Дети отрабатывают руки в зале" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="n" data-cursor="photo"><img src="img/champions.webp" alt="Взрослые пары с медалями" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/stage-pink.webp" alt="Латина на турнире" loading="lazy" width="1100" height="1690"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/smile.webp" alt="Девочки улыбаются на занятии" loading="lazy" width="1100" height="951"></figure>
+      <figure data-g="n" data-cursor="photo"><img src="img/cska-cup.webp" alt="Пара на Кубке ЦСКА «Вальс Победы»" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/little-latin.webp" alt="Маленькая танцовщица в костюме для латины" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/kneel.webp" alt="Пара в финальной позе на турнире" loading="lazy" width="1100" height="950"></figure>
+      <figure data-g="n" data-cursor="photo"><img src="img/khabarovsk-cup.webp" alt="Ученики «Фаворита» на кубке «Хабаровск»" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/line-up.webp" alt="Юные танцоры в ряд перед выступлением" loading="lazy" width="1100" height="712"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/kids-pair.webp" alt="Детская пара в зале" loading="lazy" width="1100" height="1690"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/latin-blue.webp" alt="Латина, синее платье" loading="lazy" width="1066" height="1383"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ПОЧЕМУ -->
+<section class="sec sec--alt why">
+  <div class="wrap why__in">
+    <figure class="why__ph reveal" data-cursor="photo"><img src="img/hearts.webp" alt="Девочки «Фаворита» на турнире" loading="lazy" width="1100" height="951"></figure>
+    <div class="why__text">
+      <span class="num">№&nbsp;07</span>
+      <h2 class="h2">Почему остаются на&nbsp;шесть лет</h2>
+      <p class="sec__sub">Не&nbsp;из&nbsp;рекламы, а&nbsp;из&nbsp;того, что пишут о&nbsp;нас родители и&nbsp;сами ученики в&nbsp;2ГИС.</p>
+      <ul class="why__list">
+        <li class="reveal"><b>Тренеров благодарят по&nbsp;имени.</b> «Сильнейший тренерский состав, очень качественные тренировки».</li>
+        <li class="reveal"><b>Подход к&nbsp;ребёнку и&nbsp;к&nbsp;родителю.</b> «Заинтересованные педагоги найдут подход к&nbsp;любому ребёнку и&nbsp;родителю».</li>
+        <li class="reveal"><b>Медали и&nbsp;кубки.</b> Ученики выступают на&nbsp;первенстве ДФО и&nbsp;на&nbsp;турнирах в&nbsp;Москве.</li>
+        <li class="reveal"><b>Дружный коллектив.</b> «Видно, что это не&nbsp;просто бизнес, а&nbsp;любимое дело».</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- РОДИТЕЛЯМ -->
+<section class="sec" id="voprosy">
+  <div class="wrap faq">
+    <div class="faq__head">
+      <span class="num">№&nbsp;08</span>
+      <h2 class="h2">Что спрашивают перед первым занятием</h2>
+      <p class="sec__sub">Не&nbsp;нашли ответа? Напишите в&nbsp;WhatsApp, ответит администратор.</p>
+      <a class="btn btn--line" href="https://wa.me/79142032199" target="_blank" rel="noopener">Задать вопрос <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="acc" id="acc">
+      <details open><summary>С какого возраста можно прийти?<i></i></summary><div class="acc__b"><p>Детей берём с&nbsp;4&nbsp;лет. Взрослых в&nbsp;латину с&nbsp;любого возраста и&nbsp;с&nbsp;нуля: группа рассчитана на&nbsp;тех, кто никогда не&nbsp;танцевал.</p></div></details>
+      <details><summary>Сколько раз в неделю занятия?<i></i></summary><div class="acc__b"><p>Детские группы занимаются два раза в&nbsp;неделю, абонемент 4&nbsp;300&nbsp;₽ в&nbsp;месяц. Время подберём под возраст и&nbsp;вашу смену в&nbsp;школе или саду.</p></div></details>
+      <details><summary>Что взять на первое занятие?<i></i></summary><div class="acc__b"><p>Удобную одежду, в&nbsp;которой легко двигаться: девочкам купальник или футболку с&nbsp;юбкой, мальчикам футболку и&nbsp;брюки. На&nbsp;ноги мягкую обувь или чешки, волосы собрать. Бальную обувь и&nbsp;костюмы тренер подскажет, когда придёт время.</p></div></details>
+      <details><summary>Нужна ли пара?<i></i></summary><div class="acc__b"><p>Нет. Малыши начинают в&nbsp;группе, взрослые танцуют соло латину. Пары для турниров тренеры подбирают позже, а&nbsp;индивидуально можно заниматься и&nbsp;одному, и&nbsp;вдвоём.</p></div></details>
+      <details><summary>Обязательно ли выступать на турнирах?<i></i></summary><div class="acc__b"><p>Нет, многие танцуют для себя и&nbsp;здоровья. Кто хочет выступать, тех тренеры готовят к&nbsp;первым турнирам: на&nbsp;фото выше наши ученики на&nbsp;первенстве ДФО и&nbsp;в&nbsp;Москве.</p></div></details>
+      <details><summary>Можно ли с коляской или на коляске?<i></i></summary><div class="acc__b"><p>Да. Мы на&nbsp;первом этаже, вход с&nbsp;пандусом, с&nbsp;детской коляской заехать удобно.</p></div></details>
+      <details><summary>Как оплатить?<i></i></summary><div class="acc__b"><p>Наличными в&nbsp;центре, абонемент на&nbsp;месяц.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="sec sec--ink" id="otzyvy">
+  <div class="wrap">
+    <div class="sec__head sec__head--light sec__head--row">
+      <div>
+        <span class="num num--sun">№&nbsp;09</span>
+        <h2 class="h2">«На&nbsp;каждую тренировку бежит, аж&nbsp;пятки сверкают»</h2>
+      </div>
+      <div class="rate">
+        <b>5,0</b>
+        <span class="stars" aria-label="5 звёзд"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>
+        <span>27 оценок в 2ГИС</span>
+      </div>
+    </div>
+    <div class="revs" id="revs">
+      <blockquote class="rev reveal"><p>Занимаюсь уже 6 лет, получил много медалей и кубков. Спасибо Арине Игоревне и Наталье Валерьевне, лучшие тренеры!</p><footer>Тимур <span>ученик, 2026</span></footer></blockquote>
+      <blockquote class="rev reveal"><p>Отличный клуб. Дочка занимается с удовольствием. На каждую тренировку бежит аж пятки сверкают.</p><footer>Анна <span>мама ученицы</span></footer></blockquote>
+      <blockquote class="rev reveal"><p>Лучший клуб города. Прекрасный тренерский состав, дружелюбная атмосфера, хорошо построены уроки. Хорошие руководители: видно, что это не просто бизнес, а любимое дело, в которое вкладывают душу.</p><footer>Искра</footer></blockquote>
+      <blockquote class="rev reveal"><p>Занимаемся 2 года индивидуально + в паре + растяжка, результатом довольны. Хороший тренерский состав, отзывчивые и вовлечённые, приятная атмосфера, удобное расписание и местоположение.</p><footer>Инна</footer></blockquote>
+      <blockquote class="rev reveal"><p>Сильнейший тренерский состав, очень качественные тренировки. Заинтересованные педагоги и руководители найдут подход к любому ребёнку и родителю. Низкий поклон!</p><footer>Александра</footer></blockquote>
+      <blockquote class="rev reveal"><p>Клуб очень хороший! Танцую в Фаворите уже 5 лет!</p><footer>Софа <span>ученица</span></footer></blockquote>
+      <blockquote class="rev reveal"><p>Ребёнок занимается два года, достойный результат, я довольна. Прекрасный сильный тренерский состав. Индивидуальный подход к каждому воспитаннику и родителю. Огромная благодарность!</p><footer>Ксения</footer></blockquote>
+      <blockquote class="rev reveal"><p>Хорошая школа. Отличные тренера. Сыну очень нравятся занятия.</p><footer>Екатерина <span>мама ученика</span></footer></blockquote>
+    </div>
+    <a class="btn btn--line-light" href="https://2gis.ru/khabarovsk/firm/70000001035948915/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section class="sec" id="kontakty">
+  <div class="wrap cont">
+    <div class="cont__info">
+      <span class="num">№&nbsp;10</span>
+      <h2 class="h2">У Дендрария, на&nbsp;первом этаже</h2>
+      <dl class="cont__list">
+        <div><dt>Адрес</dt><dd>Хабаровск, улица Шеронова,&nbsp;6, 1&nbsp;этаж<br><small>ЖК «Дендрарий», Индустриальный район</small></dd></div>
+        <div><dt>Как добраться</dt><dd>Трамвай до остановки «Дендрарий», 200&nbsp;м пешком. Рядом 17&nbsp;парковок</dd></div>
+        <div><dt>Часы</dt><dd>Ежедневно с 9:00 до 20:00</dd></div>
+        <div><dt>Телефоны</dt><dd><a href="tel:+79147719972">+7 914 771-99-72</a><br><a href="tel:+79142032199">+7 914 203-21-99</a> <small>WhatsApp</small></dd></div>
+      </dl>
+      <div class="cont__btns">
+        <a class="btn btn--ink" href="https://wa.me/79142032199" target="_blank" rel="noopener" data-cursor="hide"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg> WhatsApp</a>
+        <a class="btn btn--line" href="https://t.me/favorite_dance" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-tg"/></svg> Telegram-канал</a>
+      </div>
+      <a class="link" href="https://2gis.ru/khabarovsk/firm/70000001035948915" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+    </div>
+    <div class="cont__map" id="map" role="img" aria-label="Карта: Хабаровск, улица Шеронова, 6"></div>
+  </div>
+</section>
+
+<!-- ФИНАЛ -->
+<section class="final">
+  <div class="wrap final__in">
+    <p class="final__kick">Пробное занятие</p>
+    <h2 class="final__h">Приводите на&nbsp;первый шаг. Остальной путь пройдём вместе.</h2>
+    <div class="final__btns">
+      <a class="btn btn--sun" href="#podbor" data-cursor="hide">Подобрать группу <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--line-light" href="tel:+79147719972">Позвонить <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="final__logo" aria-hidden="true">Фаворит</div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>© Фаворит, танцевальный центр. Хабаровск, Шеронова, 6</p>
+    <p>ИП Давиденко Евгений Александрович</p>
+    <a href="politika.html">Политика обработки персональных данных</a>
+    <a class="dev" href="https://staswebdesign.github.io/" target="_blank" rel="noopener">Разработка сайта</a>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/79142032199?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 1 1 8.32 4.6M20.4 3.6A11.8 11.8 0 0 0 1.85 17.83L.18 23.9l6.22-1.63a11.8 11.8 0 0 0 5.64 1.44h.01A11.8 11.8 0 0 0 20.4 3.6"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.24 1.06-.87 1.32-1.76.82l-4.86-3.58-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.02-8.15c.39-.35-.09-.54-.6-.2L6.37 13.1l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.54L20.55 2.8c.87-.32 1.63.2 1.35 1.5z"/></symbol>
+</svg>
+
+<script src="js/lenis.min.js"></script>
+<script src="js/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
