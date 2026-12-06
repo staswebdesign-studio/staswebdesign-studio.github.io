@@ -74,9 +74,10 @@ var io=new IntersectionObserver(function(es){
     var el=e.target;
     el.classList.add('is-vis');io.unobserve(el);
     if(el.id==='neon')neonOn(el);
+    if(el.classList.contains('studio__ph'))$$('.sp',el).forEach(function(x){x.classList.add('is-vis')});
   });
 },{rootMargin:'0px 0px -12% 0px',threshold:0.01});
-function observe(root){$$('[data-r],[data-split],.dir,.sp,.biglogo,#neon,.phases li',root).forEach(function(el){if(!el.classList.contains('is-vis'))io.observe(el)})}
+function observe(root){$$('[data-r],[data-split],.dir,.studio__ph,.biglogo,#neon,.phases li',root).forEach(function(el){if(!el.classList.contains('is-vis'))io.observe(el)})}
 // задержки в сетках
 $$('.dirs .dir').forEach(function(d,i){d.style.transitionDelay=(i*0.12)+'s';$('.dir__ph',d).style.transitionDelay=(i*0.12)+'s'});
 $$('.phases li').forEach(function(d,i){d.style.transitionDelay=(i*0.1)+'s'});
