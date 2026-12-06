@@ -73,11 +73,10 @@ var io=new IntersectionObserver(function(es){
     if(!e.isIntersecting)return;
     var el=e.target;
     el.classList.add('is-vis');io.unobserve(el);
-    if(el.id==='neon')neonOn(el);
     if(el.classList.contains('studio__ph'))$$('.sp',el).forEach(function(x){x.classList.add('is-vis')});
   });
 },{rootMargin:'0px 0px -12% 0px',threshold:0.01});
-function observe(root){$$('[data-r],[data-split],.dir,.studio__ph,.biglogo,#neon,.phases li',root).forEach(function(el){if(!el.classList.contains('is-vis'))io.observe(el)})}
+function observe(root){$$('[data-r],[data-split],.dir,.studio__ph,.biglogo,.phases li',root).forEach(function(el){if(!el.classList.contains('is-vis'))io.observe(el)})}
 // задержки в сетках
 $$('.dirs .dir').forEach(function(d,i){d.style.transitionDelay=(i*0.12)+'s';$('.dir__ph',d).style.transitionDelay=(i*0.12)+'s'});
 $$('.phases li').forEach(function(d,i){d.style.transitionDelay=(i*0.1)+'s'});
@@ -103,7 +102,7 @@ function nextMoon(){
   tag.classList.add('is-swap');
   setTimeout(function(){mName.textContent=nx.dataset.name;mPrice.textContent=nx.dataset.price;tag.dataset.tab=nx.dataset.k;tag.classList.remove('is-swap')},380);
 }
-tag.dataset.tab='lash';
+tag.dataset.tab='nails';
 tag.addEventListener('click',function(){setTab(tag.dataset.tab)});
 if(!RM)setInterval(function(){if(!D.hidden)nextMoon()},4200);
 
@@ -122,7 +121,7 @@ function starfield(cv,count){
   if(!cv)return;
   var ctx=cv.getContext('2d'),st=[],w,h,dpr=Math.min(W.devicePixelRatio||1,2),vis=true;
   function size(){w=cv.offsetWidth;h=cv.offsetHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    st=[];var n=Math.round(count*(w*h)/(1440*900));for(var i=0;i<n;i++)st.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.3,p:Math.random()*6.28,s:Math.random()*.02+.006,big:Math.random()<.07})}
+    st=[];var n=Math.round(count*(w*h)/(1440*900));for(var i=0;i<n;i++){var yy=Math.random()*h;st.push({x:Math.random()*w,y:yy,r:Math.random()*1.3+.3,p:Math.random()*6.28,s:Math.random()*.02+.006,big:yy>150&&Math.random()<.07})}}
   function star4(x,y,r){ctx.beginPath();ctx.moveTo(x,y-r*4);ctx.quadraticCurveTo(x,y,x+r*4,y);ctx.quadraticCurveTo(x,y,x,y+r*4);ctx.quadraticCurveTo(x,y,x-r*4,y);ctx.quadraticCurveTo(x,y,x,y-r*4);ctx.fill()}
   function draw(){
     if(vis){ctx.clearRect(0,0,w,h);
@@ -413,9 +412,22 @@ $$('.revs__row').forEach(function(row,ri){
   var part=ri===0?REVS.slice(0,4):REVS.slice(4);
   var h=part.map(revHtml).join('');
   row.innerHTML=h+h+h+h;
-  var o={el:row,dir:+row.dataset.dir,x:ri?-row.scrollWidth/4:0,paused:false};
-  row.addEventListener('mouseenter',function(){o.paused=true});
-  row.addEventListener('mouseleave',function(){o.paused=false});
+  var o={el:row,dir:+row.dataset.dir,x:ri?-row.scrollWidth/4:0,paused:false,hover:false,drag:false};
+  row.addEventListener('mouseenter',function(){o.hover=true;o.paused=true});
+  row.addEventListener('mouseleave',function(){o.hover=false;if(!o.drag)o.paused=false});
+  // перетаскивание мышью и пальцем
+  var sx=0,sy=0,startX=0,moved=false,axis='';
+  row.addEventListener('pointerdown',function(e){if(e.button&&e.button!==0)return;o.drag=true;o.paused=true;moved=false;axis='';sx=e.clientX;sy=e.clientY;startX=o.x;row.classList.add('is-drag');try{row.setPointerCapture(e.pointerId)}catch(_){}} );
+  row.addEventListener('pointermove',function(e){
+    if(!o.drag)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!axis){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;axis=Math.abs(dx)>Math.abs(dy)?'x':'y';if(axis==='y'){endDrag();return}}
+    moved=true;var half=row.scrollWidth/2;o.x=startX+dx;
+    while(o.x<-half)o.x+=half;while(o.x>0)o.x-=half;
+    row.style.transform='translate3d('+o.x.toFixed(1)+'px,0,0)';
+  });
+  function endDrag(){if(!o.drag)return;o.drag=false;row.classList.remove('is-drag');if(!o.hover)o.paused=false}
+  row.addEventListener('pointerup',endDrag);row.addEventListener('pointercancel',endDrag);
+  row.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
   revRows.push(o);
 });
 if(RM)revRows.forEach(function(r){r.el.style.flexWrap='wrap'});
