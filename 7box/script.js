@@ -106,7 +106,7 @@ function toggle(id,on){
   render();
 }
 function waText(){
-  var t='Здравствуйте! Хочу записаться в Седьмой бокс.\n';
+  var t='Здравствуйте! Хочу записаться в 7 BOX.\n';
   if(sel.length||(diagT&&diagT.checked)){
     t+='Смета с сайта:\n';
     sel.forEach(function(id){var w=byId[id];t+='• '+w.n+': '+priceTxt(w).replace(/ /g,' ')+'\n'});
@@ -201,7 +201,7 @@ form.addEventListener('submit',function(e){
   var ph=$('#fPhone');
   if(ph.value.replace(/\D/g,'').length<10){ph.classList.add('err');ph.focus();return}
   ph.classList.remove('err');
-  var t='Здравствуйте! Заявка с сайта Седьмого бокса.\n';
+  var t='Здравствуйте! Заявка с сайта 7 BOX.\n';
   if($('#fName').value.trim())t+='Имя: '+$('#fName').value.trim()+'\n';
   t+='Телефон: '+ph.value.trim()+'\n';
   if($('#fCar').value.trim())t+='Машина: '+$('#fCar').value.trim()+'\n';
@@ -233,8 +233,9 @@ function toast(m){var d=document.createElement('div');d.textContent=m;d.style.cs
 
 /* ---------- меню ---------- */
 var burger=$('.burger'),mnav=$('.mnav');
-burger.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o);mnav.setAttribute('aria-hidden',!o);if(lenis){o?lenis.stop():lenis.start()}});
-$$('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded',false);mnav.setAttribute('aria-hidden',true);if(lenis)lenis.start()})});
+var tc=document.querySelector('meta[name=theme-color]'),tc0=tc?tc.content:'';function setTc(o){if(tc)tc.content=o?'#1C1D1F':tc0}
+burger.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');setTc(o);burger.setAttribute('aria-expanded',o);mnav.setAttribute('aria-hidden',!o);if(lenis){o?lenis.stop():lenis.start()}});
+$$('.mnav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');setTc(false);burger.setAttribute('aria-expanded',false);mnav.setAttribute('aria-hidden',true);if(lenis)lenis.start()})});
 var hdr=$('.hdr');
 function onSc(){hdr.classList.toggle('is-scrolled',window.scrollY>10);if(fab)fab.classList.toggle('is-top',window.scrollY<innerHeight*.6)}
 window.addEventListener('scroll',onSc,{passive:true});onSc();
@@ -289,7 +290,7 @@ if(window.L&&$('#map')){
   var pt=[50.557954,137.003473];
   var map=L.map('map',{scrollWheelZoom:false,zoomControl:true,attributionControl:true}).setView(pt,16);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-  L.marker(pt,{icon:L.divIcon({className:'pin',html:'<div>7</div>',iconSize:[54,62],iconAnchor:[27,62]})}).addTo(map);
+  L.marker(pt,{icon:L.divIcon({className:'pin',html:'<svg><use href="#l-badge"/></svg>',iconSize:[56,64],iconAnchor:[28,62]})}).addTo(map);
   map.on('click',function(){map.scrollWheelZoom.enable()});
 }
 
