@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#e94732"/><path d="m9 44 21-28h11L20 44zm17 0 11-15 11 15z" fill="white"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31.5" fill="white"/><g transform="translate(-.4 11.7) scale(.101)"><g id="mountain">
+    <path fill="#df0719" d="M191 167C188 93 247 33 320 33s132 59 130 134l-99-91H291Z"/>
+    <path fill="#fff" d="m43 310 47-41 101-102 98-91q2-2 5-2h52q4 0 7 3l241 233Z"/>
+    <path fill="#09244c" d="m90 269 154-129 39-16-18 37 51-37 37 35-17-41 17 10-25-39h17l97 89c-131 0-238 34-352 91Z"/>
+    <path fill="#237ff6" d="M43 310c126-82 263-124 405-127l8 7c-135 13-240 55-332 120Z"/>
+    <path fill="#074399" d="M164 310c89-73 189-107 293-118l137 118Z"/>
+    <path fill="#2081ff" d="M249 310c54-55 137-96 217-110l4 4c-80 26-134 63-159 106Z"/>
+  </g></g></svg>
