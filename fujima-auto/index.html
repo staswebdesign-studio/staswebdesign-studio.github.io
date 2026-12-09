@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f5f2ec" />
+    <meta name="theme-color" content="#06182e" />
     <title>Fujima Auto | Авто из Азии под ключ во Владивостоке</title>
     <meta
       name="description"
@@ -18,11 +18,11 @@
       property="og:description"
       content="От первой ставки до ключей во Владивостоке. Калькулятор и реальные лоты Fujima."
     />
-    <meta property="og:image" content="https://demo.aresagency.ru/fujima-auto/og.jpg?v=2" />
+    <meta property="og:image" content="https://demo.aresagency.ru/fujima-auto/og.jpg?v=3" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Fujima Auto. Авто из Азии под ключ" />
-    <link rel="icon" href="favicon.svg" />
+    <link rel="icon" href="favicon.svg?v=3" />
     <link
       rel="preload"
       as="font"
@@ -31,21 +31,23 @@
       href="fonts/oswald-cyrillic-600-normal.woff2"
     />
     <link rel="stylesheet" href="js/leaflet.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <script defer src="js/lenis.min.js"></script>
     <script defer src="js/leaflet.js"></script>
-    <script defer src="script.js"></script>
+    <script defer src="script.js?v=3"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">К содержанию</a>
     <header class="head">
       <div class="wrap bar">
         <a class="brand" href="#top" aria-label="Fujima Auto, на главную"
-          ><svg viewBox="0 0 56 42" class="mark" aria-hidden="true">
-            <circle cx="39" cy="10" r="8" fill="#ce4836" />
-            <path fill="currentColor" d="M1 35 25 9l9 11 5-5 16 20H35L24 22l-5 6 5-2 7 9z" /></svg
-          ><b>FUJIMA<small>AUTO</small></b></a
-        >
+          ><svg class="signature" viewBox="0 0 180 45" aria-hidden="true">
+            <svg x="0" y="1" width="65" height="41" viewBox="40 31 560 283">
+              <use href="logo.svg#mountain" /></svg
+            ><svg x="70" y="7" width="109" height="32" viewBox="40 336 560 165">
+              <use href="logo.svg#lettering" />
+            </svg></svg
+        ></a>
         <nav class="nav" aria-label="Основное меню">
           <a href="#markets">Направления</a>
           <a href="#calculator">Калькулятор</a>
@@ -55,8 +57,11 @@
           <a href="#contacts">Контакты</a>
         </nav>
         <div class="bar-actions">
-          <a class="head-phone" href="tel:+79089928056">+7 908 992-80-56</a
-          ><a
+          <div class="staff-phones">
+            <a href="tel:+79949977759"><span>Егор</span> +7 994 997-77-59</a
+            ><a href="tel:+79089928056"><span>Владислав</span> +7 908 992-80-56</a>
+          </div>
+          <a
             class="messenger"
             href="https://t.me/fujima_auto"
             target="_blank"
@@ -91,134 +96,205 @@
       </nav>
       <div class="mm-c">
         <div class="mm-stripe"></div>
+        <div class="staff-phones">
+          <a href="tel:+79949977759"><span>Егор</span> +7 994 997-77-59</a
+          ><a href="tel:+79089928056"><span>Владислав</span> +7 908 992-80-56</a>
+        </div>
         <div class="pair">
-          <a class="btn navy" href="tel:+79089928056">Позвонить</a
+          <a class="btn navy" href="https://t.me/fujima_auto" target="_blank" rel="noopener">Telegram ↗</a
           ><a
             class="btn"
             href="https://wa.me/79949977759?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20Fujima%20Auto."
             target="_blank"
             rel="noopener"
-            >WhatsApp ↗</a
+            >Егор · WhatsApp ↗</a
           >
         </div>
-        <p>+7 908 992-80-56 · Владивосток<br />Проспект Красного Знамени, 91</p>
+        <p>Владивосток<br />Проспект Красного Знамени, 91</p>
       </div>
     </aside>
     <main id="main">
-      <section class="hero">
-        <div class="wrap hero-intro">
-          <div>
-            <p class="eyebrow"><i></i> Автоимпорт · Владивосток</p>
-            <h1>Авто из Азии<span>.</span></h1>
-          </div>
-          <div class="hero-aside">
-            <p>
-              Из Японии, Кореи и Китая под ключ. Подбираем машину, проверяем до выкупа и встречаем во
-              Владивостоке.
-            </p>
-            <div class="hero-links">
-              <a class="btn" href="#calculator">Рассчитать бюджет <span>↗</span></a
-              ><a class="under" href="#cars">Смотреть лоты ↓</a>
-            </div>
-          </div>
-        </div>
-        <div class="hero-scene">
+      <section class="hero" aria-labelledby="hero-title">
+        <picture class="hero-photo"
+          ><source media="(max-width:1000px) and (orientation:portrait)" srcset="img/supra-mobile.webp" />
           <img
-            src="img/skyline.webp"
+            src="img/supra.webp"
             fetchpriority="high"
-            alt="Серебристый Nissan Skyline GT-R у подножия Фудзи"
-          />
-          <div class="wrap film-info">
-            <div><small>Японская классика</small><strong>Nissan Skyline GT-R</strong></div>
-            <a class="down" href="#markets" aria-label="Перейти к направлениям">↓</a>
+            alt="Чёрная Toyota GR Supra во дворе сыхэюань у цветущей сакуры на фоне горы"
+        /></picture>
+        <div class="hero-shade"></div>
+        <div class="wrap hero-copy">
+          <p class="eyebrow"><i></i>Авто под заказ · Владивосток</p>
+          <h1 id="hero-title">Автомобили<br /><em>из Азии</em></h1>
+          <p class="hero-desc">
+            Подберём автомобиль в Японии, Корее или Китае. Оформим по договору и доставим в ваш город.
+          </p>
+          <div class="hero-links">
+            <a class="btn" href="#calculator">Рассчитать бюджет <span>↗</span></a
+            ><a class="hero-other" href="#cars">Смотреть лоты <span>↓</span></a>
           </div>
         </div>
-        <div class="wrap hero-foot">
-          <span>ПОДБОР &nbsp; / &nbsp; ДОСТАВКА &nbsp; / &nbsp; ОФОРМЛЕНИЕ</span
-          ><span>JP &nbsp; KR &nbsp; CN <i></i> VVO</span>
+        <div class="journey-bar">
+          <nav class="wrap journey-links" aria-label="Этапы покупки автомобиля">
+            <a href="#step-1"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="5.8" />
+                <path d="m14.5 14.5 5 5" /></svg
+              ><span>Подбор авто</span></a
+            >
+            <a href="#step-2"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 9 5-5 5 5-5 5zM12.5 11.5l7 7M3 21h12M6 18h6" /></svg
+              ><span>Аукцион и выкуп</span></a
+            >
+            <a href="#step-3"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 13l9-3 9 3-4 6H7zM6 11V7h12v4M10 7V4h4v3M2 20q2 2 5 0 2 2 5 0 2 2 5 0 2 2 5 0"
+                /></svg
+              ><span>Доставка</span></a
+            >
+            <a href="#step-4"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M13 3H5v18h10M13 3v5h5l-5-5ZM18 8v3M8 12h5M8 15h3m3 2 2 2 5-5" /></svg
+              ><span>Таможня</span></a
+            >
+            <a href="#step-5"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.55"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                <circle cx="12" cy="10" r="2.3" /></svg
+              ><span>Выдача по России</span></a
+            >
+          </nav>
+          <a class="wrap journey-mobile" href="#process"
+            ><span>Пять этапов покупки</span><span>От подбора до выдачи ↓</span></a
+          >
         </div>
       </section>
-      <section class="wrap section" id="markets">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><i></i> Направления</p>
-            <h2>Три рынка.<br />Разный подход.</h2>
+      <section class="blue-chapter" id="markets">
+        <div class="wrap section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><i></i> Направления</p>
+              <h2>Три рынка.<br />Разный подход.</h2>
+            </div>
+            <p>
+              Где искать машину, зависит от модели. Выберите страну и посмотрите, что нужно сверить до
+              оплаты.
+            </p>
           </div>
-          <p>
-            Где искать машину, зависит от модели. Выберите страну и посмотрите, что нужно сверить до оплаты.
-          </p>
-        </div>
-        <div class="market-layout">
-          <div class="market-images">
-            <img
-              class="active"
-              data-scenery="japan"
-              src="img/japan.webp"
-              alt="Вид на Фудзи из Японии"
-              aria-hidden="false"
-            /><img
-              class=""
-              data-scenery="korea"
-              src="img/korea.webp"
-              alt="Дворец в Сеуле"
-              aria-hidden="true"
-            /><img
-              class=""
-              data-scenery="china"
-              src="img/china.webp"
-              alt="Шанхайская набережная"
-              aria-hidden="true"
-            /><span id="market-code">JP</span>
-          </div>
-          <div class="market-index">
-            <article class="market active">
-              <button type="button" data-market="japan" aria-expanded="true" aria-controls="panel-japan">
-                <small>JP</small>Япония<span>↗</span>
-              </button>
-              <div class="fold" id="panel-japan">
-                <div>
-                  <p>
-                    Ищем лоты на аукционах. До ставки переводим замечания инспектора, разбираем схему кузова
-                    и согласуем верхнюю цену.
-                  </p>
-                  <a class="under market-calc" data-country="japan" href="#calculator"
-                    >Рассчитать привоз →</a
-                  >
+          <div class="market-layout">
+            <div class="market-images">
+              <img
+                class="active"
+                data-scenery="japan"
+                src="img/japan.webp"
+                alt="Вид на Фудзи из Японии"
+                aria-hidden="false"
+              /><img
+                class=""
+                data-scenery="korea"
+                src="img/korea.webp"
+                alt="Дворец в Сеуле"
+                aria-hidden="true"
+              /><img
+                class=""
+                data-scenery="china"
+                src="img/china.webp"
+                alt="Шанхайская набережная"
+                aria-hidden="true"
+              /><span id="market-code">JP</span>
+            </div>
+            <div class="market-index">
+              <article class="market active">
+                <button type="button" data-market="japan" aria-expanded="true" aria-controls="panel-japan">
+                  <small>JP</small>Япония<span>↗</span>
+                </button>
+                <div class="fold" id="panel-japan">
+                  <div>
+                    <p>
+                      Ищем лоты на аукционах. До ставки переводим замечания инспектора, разбираем схему
+                      кузова и согласуем верхнюю цену.
+                    </p>
+                    <a class="under market-calc" data-country="japan" href="#calculator"
+                      >Рассчитать привоз →</a
+                    >
+                  </div>
                 </div>
-              </div>
-            </article>
-            <article class="market">
-              <button type="button" data-market="korea" aria-expanded="false" aria-controls="panel-korea">
-                <small>KR</small>Корея<span>↗</span>
-              </button>
-              <div class="fold" id="panel-korea" inert>
-                <div>
-                  <p>
-                    Сверяем комплектацию, историю эксплуатации и состояние конкретной машины. Перед выкупом
-                    согласуем фотографии и цену продавца.
-                  </p>
-                  <a class="under market-calc" data-country="korea" href="#calculator"
-                    >Рассчитать привоз →</a
-                  >
+              </article>
+              <article class="market">
+                <button type="button" data-market="korea" aria-expanded="false" aria-controls="panel-korea">
+                  <small>KR</small>Корея<span>↗</span>
+                </button>
+                <div class="fold" id="panel-korea" inert>
+                  <div>
+                    <p>
+                      Сверяем комплектацию, историю эксплуатации и состояние конкретной машины. Перед
+                      выкупом согласуем фотографии и цену продавца.
+                    </p>
+                    <a class="under market-calc" data-country="korea" href="#calculator"
+                      >Рассчитать привоз →</a
+                    >
+                  </div>
                 </div>
-              </div>
-            </article>
-            <article class="market">
-              <button type="button" data-market="china" aria-expanded="false" aria-controls="panel-china">
-                <small>CN</small>Китай<span>↗</span>
-              </button>
-              <div class="fold" id="panel-china" inert>
-                <div>
-                  <p>
-                    У одной модели могут различаться мотор, привод и оснащение. Сначала уточняем версию и
-                    цену у поставщика, затем считаем привоз в Россию.
-                  </p>
-                  <a class="under market-calc" data-country="china" href="#calculator"
-                    >Рассчитать привоз →</a
-                  >
+              </article>
+              <article class="market">
+                <button type="button" data-market="china" aria-expanded="false" aria-controls="panel-china">
+                  <small>CN</small>Китай<span>↗</span>
+                </button>
+                <div class="fold" id="panel-china" inert>
+                  <div>
+                    <p>
+                      У одной модели могут различаться мотор, привод и оснащение. Сначала уточняем версию и
+                      цену у поставщика, затем считаем привоз в Россию.
+                    </p>
+                    <a class="under market-calc" data-country="china" href="#calculator"
+                      >Рассчитать привоз →</a
+                    >
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -484,67 +560,117 @@
             <p class="eyebrow"><i></i> Путь машины</p>
             <h2>От заявки<br />до ключей</h2>
             <p>
-              Можно пройти весь путь дистанционно. Машину и предел расходов согласуем с вами до покупки.
+              Работаем официально по договору. Весь путь от подбора до выдачи можно пройти дистанционно.
             </p>
             <div class="itinerary">JP / KR / CN <i></i> VVO</div>
           </div>
           <ol class="timeline">
-            <li>
-              <small>01</small>
+            <li id="step-1">
+              <span class="step-sign"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="10" cy="10" r="5.8" />
+                  <path d="m14.5 14.5 5 5" /></svg
+              ></span>
               <div>
-                <h3>Договор и бюджет</h3>
+                <h3>Подбор автомобиля</h3>
                 <p>
-                  Обсуждаем, где вы ездите, сколько мест нужно и сколько готовы потратить до выдачи.
-                  Записываем пожелания и условия работы в договоре.
+                  Обсуждаем модель, состояние и бюджет до выдачи. Фиксируем условия в договоре, присылаем
+                  варианты с фотографиями и сметой.
                 </p>
               </div>
             </li>
-            <li>
-              <small>02</small>
+            <li id="step-2">
+              <span class="step-sign"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 9 5-5 5 5-5 5zM12.5 11.5l7 7M3 21h12M6 18h6" /></svg
+              ></span>
               <div>
-                <h3>Поиск автомобиля</h3>
+                <h3>Аукцион и выкуп</h3>
                 <p>
-                  Присылаем несколько подходящих вариантов с фотографиями, характеристиками и расчётом до
-                  вашего города.
+                  Разбираем замечания по машине и согласуем верхнюю цену. На японском аукционе делаем
+                  ставку, в Корее или Китае подтверждаем покупку у продавца.
                 </p>
               </div>
             </li>
-            <li>
-              <small>03</small>
+            <li id="step-3">
+              <span class="step-sign"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 13l9-3 9 3-4 6H7zM6 11V7h12v4M10 7V4h4v3M2 20q2 2 5 0 2 2 5 0 2 2 5 0 2 2 5 0"
+                  /></svg
+              ></span>
               <div>
-                <h3>Проверка и решение</h3>
+                <h3>Доставка</h3>
                 <p>
-                  Для японского лота разбираем аукционный лист. Уточняем комплектацию, дефекты и историю. Вы
-                  выбираете, участвовать ли в покупке.
+                  После покупки организуем перевозку из страны отправления. Согласуем маршрут и сообщаем, на
+                  каком этапе находится автомобиль.
                 </p>
               </div>
             </li>
-            <li>
-              <small>04</small>
+            <li id="step-4">
+              <span class="step-sign"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M13 3H5v18h10M13 3v5h5l-5-5ZM18 8v3M8 12h5M8 15h3m3 2 2 2 5-5" /></svg
+              ></span>
               <div>
-                <h3>Ставка или выкуп</h3>
+                <h3>Таможенное оформление</h3>
                 <p>
-                  Согласуем верхнюю цену конкретной машины. Если лот ушёл дороже, возвращаемся к подбору.
+                  Организуем работу с брокером, таможенное оформление и подготовку документов для выдачи
+                  машины в России.
                 </p>
               </div>
             </li>
-            <li>
-              <small>05</small>
+            <li id="step-5">
+              <span class="step-sign"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                  <circle cx="12" cy="10" r="2.3" /></svg
+              ></span>
               <div>
-                <h3>Перевозка и оформление</h3>
+                <h3>Выдача в любом городе России</h3>
                 <p>
-                  После выкупа организуем перевозку, таможенное оформление и работу с документами. Держим
-                  связь по ходу маршрута.
-                </p>
-              </div>
-            </li>
-            <li>
-              <small>06</small>
-              <div>
-                <h3>Выдача автомобиля</h3>
-                <p>
-                  Во Владивостоке осматриваете машину и забираете ключи с документами. Для другого города
-                  заранее согласуем дальнейшую перевозку.
+                  Во Владивостоке вы можете лично осмотреть автомобиль и забрать ключи. Для другого города
+                  заранее согласуем перевозчика, стоимость и место выдачи.
                 </p>
               </div>
             </li>
@@ -747,104 +873,106 @@
           >
         </div>
       </section>
-      <section class="wrap section faq-section" id="faq">
-        <div class="pinned">
-          <p class="eyebrow"><i></i> Перед заказом</p>
-          <h2>Если покупаете<br />впервые</h2>
-        </div>
-        <div class="questions">
-          <article>
-            <h3>
-              <button aria-expanded="false" aria-controls="answer-0">
-                С чего начать, если ещё не выбрал модель?<span>+</span>
-              </button>
-            </h3>
-            <div class="fold" id="answer-0" inert>
-              <div>
-                <p>
-                  Расскажите, где будете ездить, сколько пассажиров обычно в машине и какой у вас общий
-                  бюджет. Предложим несколько моделей и покажем, сколько останется на покупку после всех
-                  расходов.
-                </p>
+      <section class="blue-chapter" id="faq">
+        <div class="wrap section faq-section">
+          <div class="pinned">
+            <p class="eyebrow"><i></i> Перед заказом</p>
+            <h2>Если покупаете<br />впервые</h2>
+          </div>
+          <div class="questions">
+            <article>
+              <h3>
+                <button aria-expanded="false" aria-controls="answer-0">
+                  С чего начать, если ещё не выбрал модель?<span>+</span>
+                </button>
+              </h3>
+              <div class="fold" id="answer-0" inert>
+                <div>
+                  <p>
+                    Расскажите, где будете ездить, сколько пассажиров обычно в машине и какой у вас общий
+                    бюджет. Предложим несколько моделей и покажем, сколько останется на покупку после всех
+                    расходов.
+                  </p>
+                </div>
               </div>
-            </div>
-          </article>
-          <article>
-            <h3>
-              <button aria-expanded="false" aria-controls="answer-1">
-                Что именно входит в цену под ключ?<span>+</span>
-              </button>
-            </h3>
-            <div class="fold" id="answer-1" inert>
-              <div>
-                <p>
-                  Согласуем смету до места выдачи: покупка, расходы внутри страны, фрахт или наземная
-                  доставка, таможенные платежи, брокер и комиссия. Для отправки дальше Владивостока отдельно
-                  считаем российский участок.
-                </p>
+            </article>
+            <article>
+              <h3>
+                <button aria-expanded="false" aria-controls="answer-1">
+                  Что именно входит в цену под ключ?<span>+</span>
+                </button>
+              </h3>
+              <div class="fold" id="answer-1" inert>
+                <div>
+                  <p>
+                    Согласуем смету до места выдачи: покупка, расходы внутри страны, фрахт или наземная
+                    доставка, таможенные платежи, брокер и комиссия. Для отправки дальше Владивостока
+                    отдельно считаем российский участок.
+                  </p>
+                </div>
               </div>
-            </div>
-          </article>
-          <article>
-            <h3>
-              <button aria-expanded="false" aria-controls="answer-2">
-                Можно ли посмотреть машину до оплаты?<span>+</span>
-              </button>
-            </h3>
-            <div class="fold" id="answer-2" inert>
-              <div>
-                <p>
-                  Пришлём доступные фотографии и сведения о состоянии. Для японского лота разберём схему
-                  кузова и переведём замечания инспектора до вашей ставки.
-                </p>
+            </article>
+            <article>
+              <h3>
+                <button aria-expanded="false" aria-controls="answer-2">
+                  Можно ли посмотреть машину до оплаты?<span>+</span>
+                </button>
+              </h3>
+              <div class="fold" id="answer-2" inert>
+                <div>
+                  <p>
+                    Пришлём доступные фотографии и сведения о состоянии. Для японского лота разберём схему
+                    кузова и переведём замечания инспектора до вашей ставки.
+                  </p>
+                </div>
               </div>
-            </div>
-          </article>
-          <article>
-            <h3>
-              <button aria-expanded="false" aria-controls="answer-3">
-                Что происходит, если ставку перебили?<span>+</span>
-              </button>
-            </h3>
-            <div class="fold" id="answer-3" inert>
-              <div>
-                <p>
-                  Остаёмся в согласованном бюджете и ищем другой лот. Повышение лимита обсуждаем с вами до
-                  торгов.
-                </p>
+            </article>
+            <article>
+              <h3>
+                <button aria-expanded="false" aria-controls="answer-3">
+                  Что происходит, если ставку перебили?<span>+</span>
+                </button>
+              </h3>
+              <div class="fold" id="answer-3" inert>
+                <div>
+                  <p>
+                    Остаёмся в согласованном бюджете и ищем другой лот. Повышение лимита обсуждаем с вами до
+                    торгов.
+                  </p>
+                </div>
               </div>
-            </div>
-          </article>
-          <article>
-            <h3>
-              <button aria-expanded="false" aria-controls="answer-4">
-                Когда машина будет во Владивостоке?<span>+</span>
-              </button>
-            </h3>
-            <div class="fold" id="answer-4" inert>
-              <div>
-                <p>
-                  На срок влияют расположение автомобиля, расписание судна и загрузка порта. После выбора
-                  машины уточняем маршрут и ожидаемое окно прибытия.
-                </p>
+            </article>
+            <article>
+              <h3>
+                <button aria-expanded="false" aria-controls="answer-4">
+                  Когда машина будет во Владивостоке?<span>+</span>
+                </button>
+              </h3>
+              <div class="fold" id="answer-4" inert>
+                <div>
+                  <p>
+                    На срок влияют расположение автомобиля, расписание судна и загрузка порта. После выбора
+                    машины уточняем маршрут и ожидаемое окно прибытия.
+                  </p>
+                </div>
               </div>
-            </div>
-          </article>
-          <article>
-            <h3>
-              <button aria-expanded="false" aria-controls="answer-5">
-                Можно получить автомобиль в другом городе?<span>+</span>
-              </button>
-            </h3>
-            <div class="fold" id="answer-5" inert>
-              <div>
-                <p>
-                  Да. Напишите город в заявке. Согласуем перевозку от Владивостока до точки выдачи и добавим
-                  её в ваш индивидуальный расчёт.
-                </p>
+            </article>
+            <article>
+              <h3>
+                <button aria-expanded="false" aria-controls="answer-5">
+                  Можно получить автомобиль в другом городе?<span>+</span>
+                </button>
+              </h3>
+              <div class="fold" id="answer-5" inert>
+                <div>
+                  <p>
+                    Да. Напишите город в заявке. Согласуем перевозку от Владивостока до точки выдачи и
+                    добавим её в ваш индивидуальный расчёт.
+                  </p>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </section>
       <section class="tint" id="contacts">
@@ -941,10 +1069,7 @@
       </section>
       <div class="word-wrap">
         <div class="wrap wordmark" aria-label="Fujima Auto">
-          <svg viewBox="0 0 56 42" class="mark" aria-hidden="true">
-            <circle cx="39" cy="10" r="8" fill="#ce4836" />
-            <path fill="currentColor" d="M1 35 25 9l9 11 5-5 16 20H35L24 22l-5 6 5-2 7 9z" /></svg
-          ><b>FUJIMA AUTO</b>
+          <img src="logo.svg" width="560" height="471" alt="Fujima Auto" />
         </div>
       </div>
     </main>

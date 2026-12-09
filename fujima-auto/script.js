@@ -66,8 +66,10 @@ document.addEventListener('click', (event) => {
   const target = document.getElementById(id.slice(1));
   if (!target) return;
   event.preventDefault();
-  const y =
-    id === '#top' ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - $('.head').offsetHeight);
+  // Layout offsets stay stable while the destination is animating into view.
+  let top = 0;
+  for (let element = target; element; element = element.offsetParent) top += element.offsetTop;
+  const y = Math.max(0, top - $('.head').offsetHeight);
   if (location.hash !== id) history.pushState(null, '', id);
   target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
