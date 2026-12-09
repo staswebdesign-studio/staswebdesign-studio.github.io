@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" fill="none">
+<view id="mobile" viewBox="200 130 605 440"/>
+<defs>
+<pattern id="grid" width="43" height="43" patternUnits="userSpaceOnUse"><path d="M43 0H0V43" stroke="#7c9ad1" stroke-opacity=".2"/></pattern>
+<radialGradient id="water"><stop stop-color="#25478b"/><stop offset="1" stop-color="#111d35"/></radialGradient>
+<linearGradient id="land" x1="100" y1="10" x2="780" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="#576c98"/><stop offset="1" stop-color="#263d67"/></linearGradient>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".75" fill="#a7bde9" opacity=".33"/></pattern>
+<path id="continent" d="M0 0H875L884 26 841 38 822 69 773 101 765 131 736 152 744 173 712 192 699 215 669 220 655 250 630 264 609 259 585 277 550 274 539 295 513 299 507 323 467 341 454 376 469 399 445 419 428 395 407 399 395 370 397 342 372 328 351 341 329 370 299 383 286 413 310 431 310 456 335 478 321 508 312 538 281 560 257 562 233 584 205 584 183 601 176 620 146 624 129 651 104 666 68 657 35 689 0 694Z"/>
+<path id="islands" d="M579 553l-17 17-9 26 18 3 19-25 1-18zM600 547l-5 16 17-3 17-16 19-4-2-11-20-1zM636 519l29-21 23-4 19-22 1-24 18-19 3-28 13-7 11 20-7 33-19 18-5 31-20 20-33 8-24 15zM730 372l10-18 25-14 13-23 12 4-1 29 19 5-13 15-24 3-9 12-21-5zM727 289l16-22 7-32 17-21 9 9-13 27-4 33-14 22zM217 631l-4 22 11 8 15-16 1-30-10-1zM436 436l16-2 7-7-11-4-17 6z"/>
+</defs>
+<path fill="url(#water)" d="M0 0h900v720H0z"/><path fill="url(#grid)" d="M0 0h900v720H0z"/>
+<g stroke="#8ca7dc" stroke-opacity=".72" stroke-width="1.5"><use href="#continent" fill="url(#land)"/><use href="#islands" fill="url(#land)"/></g>
+<g fill="url(#dots)"><use href="#continent"/><use href="#islands"/></g>
+<path d="M0 227l93 12 42-19 75 4 42-38 67 10 50-34 58 11 53 55 48 12 24 29M398 342l19-22 36-7 44-34 35-14M0 482l78-16 62 35 47-19 50 6 40-28" stroke="#a5bce8" stroke-width="1.3" stroke-opacity=".4"/>
+<g stroke="#fd8f6b" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round">
+<path d="M302 464Q393 390 540 294"/><path d="M437 392Q470 365 540 294"/><path d="M648 504Q739 369 540 294"/>
+</g>
+<g fill="#ff9a79" stroke="#182740" stroke-width="2"><circle cx="302" cy="464" r="6"/><circle cx="437" cy="392" r="6"/><circle cx="648" cy="504" r="6"/></g>
+<circle cx="540" cy="294" r="21" stroke="#ff9a79" stroke-opacity=".5"/><circle cx="540" cy="294" r="11" fill="#ff9a79" stroke="#192947" stroke-width="3"/>
+<g font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#dbe7ff"><text x="241" y="445">Китай</text><text x="375" y="418">Корея</text><text x="664" y="479">Япония</text></g>
+<text x="562" y="299" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#fff2e9">Владивосток</text>
+<g transform="translate(780 102)" stroke="#a8bce0" stroke-opacity=".85"><circle r="28"/><path d="M0-37v14M0 23v14M-37 0h14m46 0h14"/><path d="M-7 9 0-16 7 9 0 4Z" fill="#a8bce0"/></g>
+<path d="M697 620h103m-103-4v8m103-8v8" stroke="#819ac9" stroke-opacity=".6"/>
+</svg>
