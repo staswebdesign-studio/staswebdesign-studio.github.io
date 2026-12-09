@@ -1,46 +1,54 @@
 'use strict';
 
 const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => Array.from(document.querySelectorAll(selector));
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const waLink = (text) => 'https://wa.me/79949977759?text=' + encodeURIComponent(text);
+const rub = (value) => Math.round(value).toLocaleString('ru-RU') + ' ₽';
 let lenis;
-function syncScrolling() {
-  lenis?.destroy();
-  lenis = !reducedMotion.matches && window.Lenis
-    ? new Lenis({ lerp: 0.1, smoothWheel: true, autoRaf: true })
-    : null;
-  if (document.body.classList.contains('mopen')) lenis?.stop();
-}
-syncScrolling();
-reducedMotion.addEventListener('change', syncScrolling);
+let frame;
 
-// Механика меню и блокировки прокрутки адаптирована из reuse/krasota/index.html.
-const burger = $('#burger');
-const drawer = $('#mm');
-function lock(on) {
-  if (lenis) on ? lenis.stop() : lenis.start();
-  document.body.style.overflow = on ? 'hidden' : '';
+function startScroll() {
+  cancelAnimationFrame(frame);
+  lenis?.destroy();
+  lenis = !reduced.matches && window.Lenis ? new Lenis({ duration: 1.1, smoothWheel: true }) : null;
+  if (!lenis) return;
+  function tick(time) {
+    lenis.raf(time);
+    frame = requestAnimationFrame(tick);
+  }
+  frame = requestAnimationFrame(tick);
+  if (document.body.classList.contains('menu-open')) lenis.stop();
 }
-function menu(open, restoreFocus = true) {
-  document.body.classList.toggle('mopen', open);
-  burger.setAttribute('aria-expanded', String(open));
-  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-  drawer.inert = !open;
+startScroll();
+reduced.addEventListener('change', startScroll);
+
+const burger = $('#burger');
+const menu = $('#mm');
+function setMenu(open, restore = false) {
+  document.body.classList.toggle('menu-open', open);
+  menu.inert = !open;
   $('main').inert = open;
   $('footer').inert = open;
-  lock(open);
-  if (open) drawer.querySelector('nav a').focus({ preventScroll: true });
-  else if (restoreFocus) burger.focus({ preventScroll: true });
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  if (open) {
+    lenis?.stop();
+    menu.querySelector('a').focus({ preventScroll: true });
+  } else {
+    lenis?.start();
+    if (restore) burger.focus({ preventScroll: true });
+  }
 }
-burger.addEventListener('click', () => menu(!document.body.classList.contains('mopen')));
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 950 && document.body.classList.contains('mopen')) menu(false, false);
+burger.addEventListener('click', () => setMenu(menu.inert, true));
+matchMedia('(min-width:1001px)').addEventListener('change', (event) => {
+  if (event.matches && !menu.inert) setMenu(false);
 });
 document.addEventListener('keydown', (event) => {
-  if (!document.body.classList.contains('mopen')) return;
-  if (event.key === 'Escape') menu(false);
+  if (menu.inert) return;
+  if (event.key === 'Escape') setMenu(false, true);
   if (event.key !== 'Tab') return;
-  const last = drawer.querySelector('.phone');
+  const last = menu.querySelector('.pair a:last-child');
   if (event.shiftKey && document.activeElement === burger) {
     event.preventDefault();
     last.focus();
@@ -51,152 +59,370 @@ document.addEventListener('keydown', (event) => {
 });
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a');
-  if (!link) return;
-  if (document.body.classList.contains('mopen')) menu(false, false);
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!menu.inert) setMenu(false);
   const id = link.getAttribute('href');
-  if (id && id.startsWith('#') && id.length > 1) {
-    const target = document.getElementById(id.slice(1));
-    if (!target) return;
-    target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-    if (lenis) {
-      event.preventDefault();
-      if (location.hash !== id) history.pushState(null, '', id);
-      lenis.scrollTo(target, { offset: -12, duration: 0.45, immediate: event.detail === 0 });
-    }
-  }
+  if (!id?.startsWith('#') || id.length < 2) return;
+  const target = document.getElementById(id.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  const y =
+    id === '#top' ? 0 : Math.max(0, target.getBoundingClientRect().top + scrollY - $('.head').offsetHeight);
+  if (location.hash !== id) history.pushState(null, '', id);
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  if (lenis) lenis.scrollTo(y, { duration: 1.05, force: true });
+  else window.scrollTo({ top: y, behavior: reduced.matches ? 'instant' : 'smooth' });
 });
 
-const money = (value) => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
-const marketNames = { japan: 'Япония', korea: 'Корея', china: 'Китай' };
-const whatsapp = 'https://wa.me/79949977759?text=';
-function commission(market, price) {
-  if (market === 'korea') return 10000;
-  if (market !== 'japan') return null;
-  if (price < 500000) return 30000;
-  if (price > 500000 && price < 2000000) return 50000;
-  return null;
-}
-function updateQuote() {
-  const priceField = $('#purchase');
-  const market = $('input[name="market"]:checked').value;
-  const price = priceField.valueAsNumber;
-  const expenses = $$('.expense');
-  const quoteLink = $('#calc-ask');
-  const rateNotes = {
-    japan: 'Комиссия 30 000 ₽ при цене ниже 500 тыс. ₽ и 50 000 ₽ при цене выше 500 тыс. и ниже 2 млн ₽. Для остальных сумм уточним тариф.',
-    korea: 'Комиссия за подбор и организацию привоза из Кореи фиксированная, 10 000 ₽.',
-    china: 'Для Китая комиссия в прайсе не указана. Уточним её по выбранному автомобилю.'
-  };
-  $('#rate-note').textContent = rateNotes[market];
-  const invalid = !priceField.value || !priceField.validity.valid || expenses.some(input => !input.validity.valid);
-  if (invalid) {
-    $('#fee').textContent = '…';
-    $('#total').textContent = '…';
-    $('#sum-label').textContent = 'Расчёт';
-    $('#calc-note').textContent = 'Введите цену авто от 1 до 999 999 999 ₽ и проверьте расходы. Все суммы указываются в целых рублях.';
-    quoteLink.removeAttribute('href');
-    quoteLink.setAttribute('aria-disabled', 'true');
-    return;
+function animateIn(element) {
+  if (!reduced.matches) {
+    element.animate(
+      [
+        { opacity: 0.45, transform: 'translateY(5px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 320, easing: 'ease-out' },
+    );
   }
-  quoteLink.removeAttribute('aria-disabled');
-  const fee = commission(market, price);
-  const filled = expenses.filter(input => input.value !== '');
-  const sum = price + (fee || 0) + filled.reduce((acc, input) => acc + input.valueAsNumber, 0);
-  const complete = fee !== null && filled.length === expenses.length;
-  const label = complete ? 'Ориентир под ключ' : (fee !== null && !filled.length ? 'Авто с комиссией' : 'Учтённая сумма');
-  $('#fee').textContent = fee === null ? 'Уточним по машине' : money(fee);
-  $('#total').textContent = money(sum);
-  $('#sum-label').textContent = label;
-  const pending = expenses.filter(input => !input.value).map(input => input.dataset.item);
-  if (fee === null) pending.unshift('комиссия');
-  $('#calc-note').textContent = complete
-    ? 'По введённым суммам. Проверим все расходы по выбранному автомобилю.'
-    : 'Отдельно в расчёте нужно учесть: ' + pending.join(', ') + '.';
-  const lines = ['Здравствуйте! Хочу обсудить расчёт автомобиля.', 'Страна: ' + marketNames[market],
-    'Цена авто: ' + money(price), 'Комиссия: ' + (fee === null ? 'нужно уточнить' : money(fee))];
-  for (const input of filled) lines.push(input.dataset.item + ': ' + money(input.valueAsNumber));
-  lines.push(label + ': ' + money(sum));
-  if (pending.length) lines.push('Прошу уточнить: ' + pending.join(', ') + '.');
-  quoteLink.href = whatsapp + encodeURIComponent(lines.join('\n'));
 }
-if ($('#calculator')) {
-  const items = ['перевозка', 'таможенные платежи и утильсбор', 'лаборатория и документы'];
-  $$('.expense').forEach((input, index) => input.dataset.item = items[index]);
-  $('#calculator').addEventListener('input', updateQuote);
-  $$('[data-market]').forEach(link => link.addEventListener('click', () => {
-    $('input[value="' + link.dataset.market + '"]').checked = true;
-    updateQuote();
-  }));
-  updateQuote();
-}
-const brief = $('#brief');
-if (brief) {
-  for (const field of [brief.elements.model, brief.elements.city]) {
-    field.addEventListener('input', () => field.setCustomValidity(field.value.trim() ? '' : 'Заполните поле.'));
-  }
-  brief.addEventListener('formdata', (event) => {
-    const data = event.formData;
-    const text = ['Здравствуйте! Хочу подобрать автомобиль.', 'Модель: ' + data.get('model').trim(),
-      'Бюджет под ключ: ' + money(Number(data.get('budget'))), 'Город выдачи: ' + data.get('city').trim()].join('\n');
-    for (const key of ['model', 'budget', 'city']) data.delete(key);
-    data.set('text', text);
+function toggleImage(list, active) {
+  list.forEach((image, index) => {
+    image.classList.toggle('active', index === active);
+    image.setAttribute('aria-hidden', String(index !== active));
   });
 }
-const mapButton = $('#show-map');
-if (mapButton) {
-  let map;
-  mapButton.addEventListener('click', () => {
-    const panel = $('#map');
-    const cover = $('#map-cover');
-    if (!window.L) {
-      $('#map-status').textContent = 'Расположение офиса доступно по ссылке «Маршрут в 2ГИС».';
-      return;
-    }
-    cover.hidden = true;
-    panel.hidden = false;
-    if (map) map.remove();
-    const coords = [43.12656, 131.914381];
-    map = L.map(panel, { scrollWheelZoom: false }).setView(coords, 16);
-    map.attributionControl.setPrefix(false);
-    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
-    let loaded = 0;
-    tiles.on('tileload', () => loaded++);
-    tiles.once('load', () => {
-      if (loaded) return;
-      panel.hidden = true;
-      cover.hidden = false;
-      $('#map-status').textContent = 'Карта недоступна. Можно открыть маршрут в 2ГИС.';
-      mapButton.textContent = 'Загрузить ещё раз';
-      mapButton.focus({preventScroll:true});
-    });
-    L.marker(coords, {title:'Fujima Auto',icon:L.divIcon({className:'map-marker',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map).bindPopup('Fujima Auto<br>Проспект Красного Знамени, 91');
-  });
+function setupMarkets() {
+  const buttons = $$('[data-market]');
+  const images = $$('[data-scenery]');
+  buttons.forEach((button, index) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((other) => {
+        const active = other === button;
+        other.closest('article').classList.toggle('active', active);
+        other.setAttribute('aria-expanded', String(active));
+        document.getElementById(other.getAttribute('aria-controls')).inert = !active;
+      });
+      toggleImage(images, index);
+      $('#market-code').textContent = button.querySelector('small').textContent;
+    }),
+  );
 }
 
-const cars = {
-  passo: {name:'Toyota Passo', text:'Для городских поездок Татьяна выбрала компактную Passo 2022 года. Среди четырёх вариантов ей подошёл автомобиль с литровым мотором, передним приводом и аукционной оценкой 4,5.'},
-  rav4: {name:'Toyota RAV4', text:'Дмитрий впервые заказывал авто из Японии. Перед покупкой он посмотрел фотографии и аукционный лист. В отзыве о своём RAV4 отметил, что состояние при выдаче совпало с ожиданиями.'},
-  jimny: {name:'Suzuki Jimny Sierra', text:'Михаил заказывал Jimny Sierra и переживал за доставку. В пути он уточнял детали у команды, а при выдаче осмотрел внедорожник и убедился, что машина соответствует договорённостям.'}
+const markets = {
+  japan: {
+    name: 'Япония',
+    title: 'Предел ставки в Японии',
+    rate: 0.522604,
+    unit: '¥',
+    step: 10000,
+    logistics: Math.round(150000 * 0.522604),
+  },
+  korea: {
+    name: 'Корея',
+    title: 'Цена покупки в Корее до',
+    rate: 0.0637162,
+    unit: '₩',
+    step: 100000,
+    logistics: Math.round(1500000 * 0.0637162 + 95000),
+  },
+  china: {
+    name: 'Китай',
+    title: 'Цена покупки в Китае до',
+    rate: 12.4939,
+    unit: 'CNY',
+    step: 1000,
+    logistics: Math.round(9000 * 12.4939 + 150000),
+  },
 };
-if ($('#cars')) {
-  const selectors = $$('[data-car]');
-  let selected = 'passo';
-  for (const button of selectors) {
+const eur = 91.0482;
+const ageNames = { new: 'до 3 лет включительно', middle: 'старше 3 до 5 лет', old: 'старше 5 лет' };
+
+// Ставки для бензиновых легковых автомобилей физлиц, таблица 2 приложения 2 к решению ЕЭК № 107.
+function duty(value, cc, age) {
+  if (age === 'new') {
+    const bands = [
+      [8500, 0.54, 2.5],
+      [16700, 0.48, 3.5],
+      [42300, 0.48, 5.5],
+      [84500, 0.48, 7.5],
+      [169000, 0.48, 15],
+      [Infinity, 0.48, 20],
+    ];
+    const [, share, perCC] = bands.find(([max]) => value <= max * eur);
+    return Math.max(value * share, cc * perCC * eur);
+  }
+  const rates = age === 'middle' ? [1.5, 1.7, 2.5, 2.7] : [3, 3.2, 3.5, 4.8];
+  return cc * eur * rates[[1000, 1500, 1800, 2000].indexOf(cc)];
+}
+function costs(country, lot, cc, age) {
+  const market = markets[country];
+  const car = Math.round(lot * market.rate);
+  const fees = [
+    [200000, 1231],
+    [450000, 2462],
+    [1200000, 4924],
+    [2700000, 13541],
+    [Infinity, 18465],
+  ];
+  const reserve = country === 'china' || (country === 'japan' && (car === 500000 || car >= 2000000));
+  const commission = country === 'korea' ? 10000 : country === 'japan' && car < 500000 ? 30000 : 50000;
+  const rows = [
+    ['Автомобиль', car],
+    ['Логистика до Владивостока, ориентир', market.logistics],
+    ['Пошлина', Math.round(duty(car, cc, age))],
+    ['Утильсбор по льготе', age === 'new' ? 3400 : 5200],
+    ['Таможенный сбор', fees.find(([max]) => car <= max)[1]],
+    ['Брокер и оформление, ориентир', 70000],
+    [reserve ? 'Резерв на комиссию' : 'Услуги Fujima', commission],
+  ];
+  return { rows, reserve, total: rows.reduce((sum, row) => sum + row[1], 0) };
+}
+// Ищем целое число шагов ставки, чтобы округление не вывело покупателя за предел бюджета.
+function maxLot(country, budget, cc, age) {
+  const { rate, step } = markets[country];
+  let lo = 0;
+  let hi = Math.floor(budget / (rate * step));
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (costs(country, mid * step, cc, age).total <= budget) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo * step;
+}
+function updateQuote() {
+  const country = $('input[name=country]:checked').value;
+  const market = markets[country];
+  const budget = $('#budget');
+  const value = Number(budget.value);
+  const cc = Number($('input[name=engine]:checked').value);
+  const age = $('input[name=age]:checked').value;
+  const pref = $('#pref').checked;
+  const lot = pref ? maxLot(country, value, cc, age) : 0;
+  const receipt = $('#receipt');
+  receipt.replaceChildren();
+  budget.style.setProperty('--p', ((value - budget.min) / (budget.max - budget.min)) * 100 + '%');
+  $('#budget-out').value = rub(value);
+  $('#bid-label').textContent = market.title;
+  $('#bid-rub').textContent = lot ? 'Около ' + rub(lot * market.rate) : '';
+  let note;
+  if (lot) {
+    const quote = costs(country, lot, cc, age);
+    $('#bid').textContent = lot.toLocaleString('ru-RU') + ' ' + market.unit;
+    for (const [name, amount] of [...quote.rows, ['Итого до выдачи', quote.total]]) {
+      const row = document.createElement('div');
+      const term = document.createElement('dt');
+      const price = document.createElement('dd');
+      term.textContent = name;
+      price.textContent = rub(amount);
+      row.append(term, price);
+      receipt.append(row);
+    }
+    note = quote.reserve
+      ? 'В смете заложен резерв 50 000 ₽ на комиссию. Фактический тариф согласуем по выбранной машине.'
+      : 'Ориентир до Владивостока. Доставку в другой город посчитаем отдельно.';
+  } else {
+    $('#bid').textContent = pref ? 'Мал бюджет' : 'Уточним сбор';
+    note = pref
+      ? 'При этих параметрах бюджета недостаточно даже для минимальной ставки. Измените объём, возраст или бюджет.'
+      : 'Для ввоза без льготы нужна точная мощность и тип силовой установки. Отправьте параметры, чтобы получить персональную смету.';
+  }
+  $('#quote-note').textContent = note;
+  const params = [
+    market.name,
+    rub(value) + ' до Владивостока',
+    cc + ' см³',
+    ageNames[age],
+    pref ? 'личный ввоз по льготе' : 'без льготы',
+  ];
+  if (lot) params.push('ориентир покупки ' + $('#bid').textContent);
+  $('#calc-ask').href = waLink('Здравствуйте! Прошу проверить расчёт подбора: ' + params.join(', ') + '.');
+}
+function setupStories() {
+  const stories = [
+    ['Выбор Татьяны', 'Toyota Passo', $('#story-desc').textContent],
+    [
+      'Выбор Дмитрия',
+      'Toyota RAV4',
+      'Первый заказ Дмитрия из Японии. До покупки он изучил фотографии и аукционный лист. При выдаче состояние кроссовера совпало с тем, что он увидел до торгов.',
+    ],
+    [
+      'Выбор Михаила',
+      'Suzuki Jimny Sierra',
+      'Михаил выбрал компактный внедорожник и переживал за доставку. В дороге уточнял детали у команды, а на выдаче сверил состояние машины с договорённостями.',
+    ],
+  ];
+  const buttons = $$('[data-story]');
+  buttons.forEach((button, index) =>
     button.addEventListener('click', () => {
-      selected = button.dataset.car;
-      const car = cars[selected];
-      $('#car-name').textContent = car.name;
-      $('#car-text').textContent = car.text;
-      $('#car-img').src = 'img/' + selected + '.webp';
-      $('#car-img').alt = car.name;
-      selectors.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      toggleImage($$('[data-story-photo]'), index);
+      const [author, name, text] = stories[index];
+      $('#story-author').textContent = author;
+      $('#story-title').textContent = name;
+      $('#story-desc').textContent = text;
+      $('#story-ask').dataset.model = name;
+      animateIn($('.story-body'));
+    }),
+  );
+}
+function setupReviews() {
+  const reviews = [
+    [
+      'Машина пришла в том состоянии, которое и ожидал увидеть по фотографиям и аукционному листу.',
+      'Дмитрий Дидиченко · Toyota RAV4',
+    ],
+    [
+      'Остановилась на Тайота Пассо, маленькая компактная, юркая для меня самое то. Написала ребятам на ДРОМ. Они сразу предложили мне 4 варианта.',
+      'Татьяна Курышева · Toyota Passo',
+    ],
+    [
+      'Ребята сработали чётко: помогли с выбором, всё объясняли и держали в курсе на каждом этапе.',
+      'Влад · Toyota Land Cruiser Prado',
+    ],
+    [
+      'Очень вежливо и доходчиво объяснили, что можно привезти под определенный бюджет.',
+      'Мария Морожникова · Консультация',
+    ],
+  ];
+  let current = 0;
+  function render() {
+    $('#review-copy blockquote').textContent = reviews[current][0];
+    $('#review-by').textContent = reviews[current][1];
+    $('#review-count').textContent = '0' + (current + 1) + ' / 04';
+    animateIn($('#review-copy'));
+  }
+  $$('[data-review]').forEach((button) =>
+    button.addEventListener('click', () => {
+      current = (current + Number(button.dataset.review) + reviews.length) % reviews.length;
+      render();
+    }),
+  );
+  render();
+}
+function setupMap() {
+  const error = $('.map-error');
+  if (!window.L) {
+    error.hidden = false;
+    return;
+  }
+  const coords = [43.12656, 131.914381];
+  const map = L.map('map', {
+    scrollWheelZoom: false,
+    dragging: !matchMedia('(pointer:coarse)').matches,
+  }).setView(coords, 16);
+  map.attributionControl.setPrefix(false);
+  const tile = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  });
+  let loaded = false;
+  tile.on('tileload', () => {
+    loaded = true;
+    error.hidden = true;
+  });
+  tile.on('load', () => {
+    error.hidden = loaded;
+  });
+  tile.addTo(map);
+  const icon = L.divIcon({
+    className: '',
+    html: '<span class="pin-label">FUJIMA AUTO</span>',
+    iconSize: [115, 38],
+    iconAnchor: [0, 38],
+  });
+  L.marker(coords, { icon, title: 'Fujima Auto' })
+    .addTo(map)
+    .bindPopup('Fujima Auto<br>Проспект Красного Знамени, 91');
+}
+if ($('#calculator')) {
+  setupMarkets();
+  updateQuote();
+  $('#calculator').addEventListener('input', (event) => {
+    updateQuote();
+    if (event.target.id !== 'budget') animateIn($('#bid'));
+  });
+  $$('.market-calc').forEach((link) =>
+    link.addEventListener('click', () => {
+      $('input[name=country][value=' + link.dataset.country + ']').checked = true;
+      updateQuote();
+    }),
+  );
+  setupStories();
+  setupReviews();
+  $$('.questions button').forEach((button) =>
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.closest('article').classList.toggle('open', open);
+      document.getElementById(button.getAttribute('aria-controls')).inert = !open;
+    }),
+  );
+  const form = $('#brief');
+  $$('[data-model]').forEach((link) =>
+    link.addEventListener('click', () => {
+      form.elements.model.value = link.dataset.model;
+      form.elements.model.setCustomValidity('');
+    }),
+  );
+  for (const field of [form.elements.city, form.elements.model]) {
+    field.addEventListener('input', () =>
+      field.setCustomValidity(field.value.trim() ? '' : 'Заполните поле.'),
+    );
+  }
+  form.addEventListener('formdata', (event) => {
+    const data = event.formData;
+    const text = [
+      'Здравствуйте! Хочу подобрать автомобиль.',
+      'Модель: ' + data.get('model').trim(),
+      'Бюджет: ' + data.get('wish'),
+      'Город выдачи: ' + data.get('city').trim(),
+    ].join('\n');
+    for (const field of ['model', 'wish', 'city']) data.delete(field);
+    data.set('text', text);
+  });
+  const mapObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting) {
+        mapObserver.disconnect();
+        setupMap();
+      }
+    },
+    { rootMargin: '650px' },
+  );
+  mapObserver.observe($('#map'));
+  if (!reduced.matches) {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('waiting');
+            observer.unobserve(entry.target);
+          }
+        }),
+      { threshold: 0.06 },
+    );
+    $$(
+      '.section-head,.market-layout,.lot,.sheet,.notes article,.timeline li,.story-text,.fees>div,.news,.review-stage,.questions article,.contact-details,.request-grid>div,.cost-story>div,.wordmark',
+    ).forEach((el) => {
+      el.classList.add('reveal', 'waiting');
+      observer.observe(el);
     });
   }
-  $('#car-ask').addEventListener('click', () => {
-    brief.elements.model.value = cars[selected].name;
-    brief.elements.model.setCustomValidity('');
-  });
+}
+const cursor = $('#cursor');
+if (cursor && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      document.body.classList.add('has-cursor');
+      cursor.className =
+        'on' +
+        (e.target.closest('a,button,label,input') ? ' link' : e.target.closest('img') ? ' photo' : '');
+      cursor.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    },
+    { passive: true },
+  );
+  document.addEventListener('pointerleave', () => (cursor.className = ''));
 }
