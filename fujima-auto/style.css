@@ -2359,23 +2359,55 @@ footer {
   font-size: 13px;
 }
 
-/* The burger layout uses the native viewport and a single vertical page scroller. */
+.page-scroll {
+  display: contents;
+}
 @media (max-width: 1000px) {
   html,
   body {
-    overflow-x: clip;
-    overscroll-behavior-x: none;
-  }
-  html:has(.menu-open) {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
   }
+  body {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+  }
+  /* Only the content scrolls. The header and menu sit outside this surface. */
+  .page-scroll {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden auto;
+    overscroll-behavior: none;
+    scroll-padding-top: calc(var(--header) + env(safe-area-inset-top, 0px) + 1px);
+  }
+  .page-scroll > main,
+  .page-scroll > footer {
+    overflow-x: clip;
+  }
+  .menu-open .page-scroll {
+    overflow: hidden;
+  }
   .head {
+    position: absolute;
     top: 0;
     padding-top: env(safe-area-inset-top, 0px);
     background: #04162b;
     backdrop-filter: none;
-    transform: translateZ(0);
+  }
+  .head .messenger {
+    display: none;
+  }
+  .head .signature {
+    width: clamp(114px, 34vw, 162px);
+    max-width: 100%;
+  }
+  .head .bar-actions {
+    flex-shrink: 0;
+    gap: clamp(12px, 3.7vw, 18px);
   }
   .bar-actions,
   .brand,
@@ -2386,11 +2418,16 @@ footer {
   .mm {
     --menu-x: calc(100% - var(--gut) - 22px);
     --menu-y: calc(var(--header) / 2);
-    padding-top: calc(var(--header) + env(safe-area-inset-top, 0px) + 20px);
-    padding-bottom: max(20px, env(safe-area-inset-bottom));
-    overflow: hidden auto;
-    overscroll-behavior: contain;
-    touch-action: pan-y pinch-zoom;
+    position: absolute;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: clamp(12px, 3dvh, 26px);
+    padding-top: calc(var(--header) + env(safe-area-inset-top, 0px) + clamp(8px, 2dvh, 18px));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: pinch-zoom;
     clip-path: circle(0 at var(--menu-x) var(--menu-y));
     transition: clip-path 0.46s cubic-bezier(.55, .04, .78, .46), visibility 0s 0.46s;
   }
@@ -2398,18 +2435,22 @@ footer {
     clip-path: circle(150vmax at var(--menu-x) var(--menu-y));
     transition: clip-path 0.75s cubic-bezier(.22, .65, .28, 1);
   }
-  .mm nav,
-  .mm-c {
-    flex-shrink: 0;
-  }
   .mm nav a {
-    gap: 12px;
+    gap: 8px;
+    padding: 0;
+    min-height: clamp(32px, 6.1dvh, 48px);
+    font-size: clamp(17px, 2.8dvh, 21px);
+    line-height: 1.2;
     transform: translateY(-8px);
   }
   .mm nav a span {
+    font-size: 12px;
     text-align: right;
   }
   .mm-c {
+    margin: 0;
+    padding: 0;
+    gap: clamp(6px, 1.4dvh, 12px);
     opacity: 0;
     transform: translateY(8px);
     transition: opacity 0.2s, transform 0.3s var(--ease);
@@ -2418,6 +2459,21 @@ footer {
     opacity: 1;
     transform: none;
     transition-delay: 0.18s;
+  }
+  .mm .staff-phones {
+    padding: 0;
+  }
+  .mm .staff-phones a {
+    min-height: clamp(30px, 4.8dvh, 39px);
+    font-size: 16px;
+  }
+  .mm-c .pair .btn {
+    padding-block: 5px;
+    min-height: clamp(34px, 5.2dvh, 44px);
+  }
+  .mm-c p {
+    font-size: 12px;
+    line-height: 1.4;
   }
   .market-layout {
     display: block;
@@ -2447,9 +2503,6 @@ footer {
     width: 100%;
     padding-left: max(var(--gut), env(safe-area-inset-left));
     padding-right: max(var(--gut), env(safe-area-inset-right));
-  }
-  .signature {
-    width: clamp(78px, 23vw, 110px);
   }
   .bar-actions .small {
     padding-inline: 9px;
@@ -2522,6 +2575,17 @@ footer {
 @media (max-width: 1000px) and (max-height: 580px) and (orientation: landscape) {
   :root {
     --gut: 20px;
+  }
+  .mm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(16px, 4vw, 42px);
+    align-items: start;
+  }
+  .mm nav a {
+    min-height: clamp(29px, 8.6dvh, 42px);
+  }
+  .mm nav a span {
+    font-size: 11px;
   }
   .hero-photo img {
     object-position: 64% 64%;
