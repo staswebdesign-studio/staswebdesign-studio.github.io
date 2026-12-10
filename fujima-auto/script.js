@@ -268,40 +268,6 @@ function setupStories() {
     }),
   );
 }
-function setupReviews() {
-  const reviews = [
-    [
-      'Машина пришла в том состоянии, которое и ожидал увидеть по фотографиям и аукционному листу.',
-      'Дмитрий Дидиченко · Toyota RAV4',
-    ],
-    [
-      'Остановилась на Тайота Пассо, маленькая компактная, юркая для меня самое то. Написала ребятам на ДРОМ. Они сразу предложили мне 4 варианта.',
-      'Татьяна Курышева · Toyota Passo',
-    ],
-    [
-      'Ребята сработали чётко: помогли с выбором, всё объясняли и держали в курсе на каждом этапе.',
-      'Влад · Toyota Land Cruiser Prado',
-    ],
-    [
-      'Очень вежливо и доходчиво объяснили, что можно привезти под определенный бюджет.',
-      'Мария Морожникова · Консультация',
-    ],
-  ];
-  let current = 0;
-  function render() {
-    $('#review-copy blockquote').textContent = reviews[current][0];
-    $('#review-by').textContent = reviews[current][1];
-    $('#review-count').textContent = '0' + (current + 1) + ' / 04';
-    animateIn($('#review-copy'));
-  }
-  $$('[data-review]').forEach((button) =>
-    button.addEventListener('click', () => {
-      current = (current + Number(button.dataset.review) + reviews.length) % reviews.length;
-      render();
-    }),
-  );
-  render();
-}
 function setupMap() {
   const error = $('.map-error');
   if (!window.L) {
@@ -312,7 +278,7 @@ function setupMap() {
   const map = L.map('map', {
     scrollWheelZoom: false,
     dragging: !matchMedia('(pointer:coarse)').matches,
-  }).setView(coords, 16);
+  }).setView(coords, 17);
   map.attributionControl.setPrefix(false);
   const tile = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -351,7 +317,6 @@ if ($('#calculator')) {
     }),
   );
   setupStories();
-  setupReviews();
   $$('.questions button').forEach((button) =>
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
@@ -405,7 +370,7 @@ if ($('#calculator')) {
       { threshold: 0.06 },
     );
     $$(
-      '.section-head,.market-layout,.lot,.sheet,.notes article,.timeline li,.story-text,.fees>div,.news,.review-stage,.questions article,.contact-details,.request-grid>div,.cost-story>div,.wordmark',
+      '.section-head,.market-layout,.lot,.sheet,.notes article,.timeline li,.story-text,.fees>div,.news,.review-card,.questions article,.contact-details,.request-grid>div,.cost-story>div,.wordmark',
     ).forEach((el) => {
       el.classList.add('reveal', 'waiting');
       observer.observe(el);
