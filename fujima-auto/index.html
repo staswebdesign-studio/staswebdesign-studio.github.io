@@ -31,10 +31,10 @@
       href="fonts/oswald-cyrillic-600-normal.woff2"
     />
     <link rel="stylesheet" href="js/leaflet.css" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <script defer src="js/lenis.min.js"></script>
     <script defer src="js/leaflet.js"></script>
-    <script defer src="script.js?v=4"></script>
+    <script defer src="script.js?v=5"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">К содержанию</a>
@@ -852,50 +852,81 @@
           <div class="section-head">
             <div>
               <p class="eyebrow"><i></i> Отзывы из 2ГИС</p>
-              <h2 id="reviews-title">Покупатели<br />о Fujima Auto</h2>
+              <h2 id="reviews-title">«На всех этапах<br />были на связи»</h2>
             </div>
             <div class="review-summary">
-              <div class="review-rating" role="img" aria-label="Рейтинг Fujima Auto в 2ГИС — 5 из 5">
+              <div class="review-rating" role="img" aria-label="Рейтинг Fujima Auto в 2ГИС — 5 из 5 на основе 34 оценок">
                 <strong aria-hidden="true">5,0</strong>
-                <div aria-hidden="true"><span>★★★★★</span>Рейтинг в 2ГИС</div>
+                <div aria-hidden="true">Рейтинг в 2ГИС<br />34 оценки</div>
               </div>
               <a class="btn" href="https://2gis.ru/firm/70000001117128281/tab/reviews"
                  target="_blank" rel="noopener">Все отзывы в 2ГИС <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="review-grid">
+          <div class="review-grid" id="review-list" data-lenis-prevent-touch>
             <figure class="review-card">
-              <p class="review-model">Toyota Passo</p>
               <blockquote>«Остановилась на Тайота Пассо, маленькая компактная, юркая для меня самое то. Написала ребятам на ДРОМ. Они сразу предложили мне 4 варианта.»</blockquote>
               <figcaption>
-                <span><b>Татьяна Курышева</b><time datetime="2026-10-24">24 октября 2026</time></span>
+                <span><b>Татьяна Курышева</b><time datetime="2026-10-24">октябрь 2026</time></span>
                 <span class="review-stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
               </figcaption>
             </figure>
             <figure class="review-card">
-              <p class="review-model">Toyota RAV4</p>
-              <blockquote>«Машина пришла в том состоянии, которое и ожидал увидеть по фотографиям и аукционному листу.»</blockquote>
+              <blockquote>«По машине всё как и обсуждали, по ходу доставки отвечали, если что-то спрашивал. В итоге приехал мой Джимник, посмотрел — ну тут вообще без вопросов, доволен.»</blockquote>
               <figcaption>
-                <span><b>Дмитрий Дидиченко</b><time datetime="2026-08-23">23 августа 2026</time></span>
+                <span><b>Отец Михаил</b><time datetime="2026-08-23">август 2026</time></span>
                 <span class="review-stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
               </figcaption>
             </figure>
             <figure class="review-card">
-              <p class="review-model">Toyota Land Cruiser Prado</p>
-              <blockquote>«Ребята сработали чётко: помогли с выбором, всё объясняли и держали в курсе на каждом этапе.»</blockquote>
+              <blockquote>«Благодарю компанию Fujima Аuto за консультацию! Очень вежливо и доходчиво объяснили, что можно привезти под определенный бюджет. За автомобилем только к ним!»</blockquote>
               <figcaption>
-                <span><b>Влад</b><time datetime="2026-08-22">22 августа 2026</time></span>
+                <span><b>Мария Морожникова</b><time datetime="2026-09-27">сентябрь 2026</time></span>
                 <span class="review-stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
               </figcaption>
             </figure>
             <figure class="review-card">
-              <p class="review-model">Консультация по бюджету</p>
-              <blockquote>«Очень вежливо и доходчиво объяснили, что можно привезти под определенный бюджет.»</blockquote>
+              <blockquote>«На всех этапах были на связи, отвечали на вопросы и держали в курсе по доставке. Всё прошло спокойно. Машина приехала в соответствии с ожиданиями, покупкой очень довольны.»</blockquote>
               <figcaption>
-                <span><b>Мария Морожникова</b><time datetime="2026-09-27">27 сентября 2026</time></span>
+                <span><b>Алена Крехалева</b><time datetime="2026-08-25">август 2026</time></span>
                 <span class="review-stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
               </figcaption>
             </figure>
+            <figure class="review-card">
+              <blockquote>«Ребята сработали чётко: помогли с выбором, всё объясняли и держали в курсе на каждом этапе. В итоге получил именно тот автомобиль, который хотел.»</blockquote>
+              <figcaption>
+                <span><b>Влад</b><time datetime="2026-08-22">август 2026</time></span>
+                <span class="review-stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+              </figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>«Заказали Vitz'a через ребят. Все сделали оперативно, всегда были на связи. Никаких подводных камней не было, оговоренная сначала сумма даже уменьшилась из-за курса рубля.»</blockquote>
+              <figcaption>
+                <span><b>Евгений 1</b><time datetime="2026-11-28">ноябрь 2026</time></span>
+                <span class="review-stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+              </figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>«Машина пришла в том состоянии, которое и ожидал увидеть по фотографиям и аукционному листу. Уже немного поездил — автомобилем полностью доволен. Спасибо за проделанную работу!»</blockquote>
+              <figcaption>
+                <span><b>Дмитрий Дидиченко</b><time datetime="2026-08-23">август 2026</time></span>
+                <span class="review-stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+              </figcaption>
+            </figure>
+            <figure class="review-card">
+              <blockquote>«Очень сильно переживала, заказывая машину из Японии, такой опыт впервые!!! Но с первого звонка поняла, что в надёжных руках!! Владислав объяснил всё подробно, успокоил, выслал дополнительные фото, рассказал о сроках и тд.»</blockquote>
+              <figcaption>
+                <span><b>Ольга Грицун</b><time datetime="2026-09-30">сентябрь 2026</time></span>
+                <span class="review-stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="review-pager" role="group" aria-label="Листать отзывы" hidden>
+            <span class="review-index" aria-live="polite" aria-atomic="true"></span>
+            <div>
+              <button type="button" aria-label="Предыдущий отзыв" aria-controls="review-list">←</button>
+              <button type="button" aria-label="Следующий отзыв" aria-controls="review-list">→</button>
+            </div>
           </div>
         </div>
       </section>
