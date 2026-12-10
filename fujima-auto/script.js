@@ -4,7 +4,7 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobileLayout = matchMedia('(max-width: 1000px)');
-const mobileTouch = matchMedia('(max-width: 1000px) and (pointer: coarse)');
+const pageScroll = $('.page-scroll');
 const waLink = (text) => 'https://wa.me/79949977759?text=' + encodeURIComponent(text);
 const rub = (value) => Math.round(value).toLocaleString('ru-RU') + ' ₽';
 let lenis;
@@ -14,7 +14,7 @@ function startScroll() {
   cancelAnimationFrame(frame);
   lenis?.destroy();
   lenis =
-    !reduced.matches && !mobileTouch.matches && window.Lenis
+    !reduced.matches && !mobileLayout.matches && window.Lenis
       ? new Lenis({ duration: 1.1, smoothWheel: true })
       : null;
   if (!lenis) return;
@@ -27,11 +27,11 @@ function startScroll() {
 }
 startScroll();
 reduced.addEventListener('change', startScroll);
-mobileTouch.addEventListener('change', startScroll);
+mobileLayout.addEventListener('change', startScroll);
 
 const burger = $('#burger');
 const menu = $('#mm');
-function setMenu(open, restore = false) {
+function setMenu(open, restore = false, focusFirst = true) {
   if (open) {
     const bounds = burger.getBoundingClientRect();
     menu.style.setProperty('--menu-x', bounds.left + bounds.width / 2 + 'px');
@@ -40,19 +40,18 @@ function setMenu(open, restore = false) {
   }
   document.body.classList.toggle('menu-open', open);
   menu.inert = !open;
-  $('main').inert = open;
-  $('footer').inert = open;
+  pageScroll.inert = open;
   burger.setAttribute('aria-expanded', String(open));
   burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   if (open) {
     lenis?.stop();
-    menu.querySelector('a').focus({ preventScroll: true });
+    if (focusFirst) menu.querySelector('a').focus({ preventScroll: true });
   } else {
     lenis?.start();
     if (restore) burger.focus({ preventScroll: true });
   }
 }
-burger.addEventListener('click', () => setMenu(menu.inert, true));
+burger.addEventListener('click', (event) => setMenu(menu.inert, true, event.detail === 0));
 matchMedia('(min-width:1001px)').addEventListener('change', (event) => {
   if (event.matches && !menu.inert) setMenu(false);
 });
@@ -78,15 +77,37 @@ document.addEventListener('click', (event) => {
   const target = document.getElementById(id.slice(1));
   if (!target) return;
   event.preventDefault();
-  // Layout offsets stay stable while the destination is animating into view.
-  let top = 0;
-  for (let element = target; element; element = element.offsetParent) top += element.offsetTop;
-  const y = Math.max(0, top - $('.head').offsetHeight);
-  if (location.hash !== id) history.pushState(null, '', id);
+  if (location.hash !== id) {
+    if (mobileLayout.matches) {
+      history.replaceState({ ...history.state, pageTop: pageScroll.scrollTop }, '');
+    }
+    history.pushState(null, '', id);
+  }
   target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
-  if (lenis) lenis.scrollTo(y, { duration: 1.05, force: true });
-  else window.scrollTo({ top: y, behavior: reduced.matches ? 'instant' : 'smooth' });
+  scrollToSection(target);
+});
+
+function scrollToSection(target, instant = false) {
+  const container = mobileLayout.matches ? pageScroll : window;
+  // Ignore reveal transforms when measuring the anchor's layout position.
+  let top = 0;
+  for (let el = target; el && el !== container; el = el.offsetParent) top += el.offsetTop;
+  top = Math.max(0, top - $('.head').offsetHeight);
+  if (lenis) lenis.scrollTo(top, { duration: 1.05, force: true });
+  else container.scrollTo({ top, behavior: instant || reduced.matches ? 'instant' : 'smooth' });
+}
+window.addEventListener('popstate', (event) => {
+  if (!mobileLayout.matches) return;
+  // The browser restores its fragment after popstate dispatch.
+  requestAnimationFrame(() => {
+    if (Number.isFinite(event.state?.pageTop)) {
+      pageScroll.scrollTo({ top: event.state.pageTop, behavior: 'instant' });
+      return;
+    }
+    const target = document.getElementById(location.hash.slice(1) || 'top');
+    if (target) scrollToSection(target, true);
+  });
 });
 
 function animateIn(element) {
