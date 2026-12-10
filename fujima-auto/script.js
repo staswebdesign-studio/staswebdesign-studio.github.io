@@ -3,6 +3,8 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobileLayout = matchMedia('(max-width: 1000px)');
+const mobileTouch = matchMedia('(max-width: 1000px) and (pointer: coarse)');
 const waLink = (text) => 'https://wa.me/79949977759?text=' + encodeURIComponent(text);
 const rub = (value) => Math.round(value).toLocaleString('ru-RU') + ' ₽';
 let lenis;
@@ -11,7 +13,10 @@ let frame;
 function startScroll() {
   cancelAnimationFrame(frame);
   lenis?.destroy();
-  lenis = !reduced.matches && window.Lenis ? new Lenis({ duration: 1.1, smoothWheel: true }) : null;
+  lenis =
+    !reduced.matches && !mobileTouch.matches && window.Lenis
+      ? new Lenis({ duration: 1.1, smoothWheel: true })
+      : null;
   if (!lenis) return;
   function tick(time) {
     lenis.raf(time);
@@ -22,10 +27,17 @@ function startScroll() {
 }
 startScroll();
 reduced.addEventListener('change', startScroll);
+mobileTouch.addEventListener('change', startScroll);
 
 const burger = $('#burger');
 const menu = $('#mm');
 function setMenu(open, restore = false) {
+  if (open) {
+    const bounds = burger.getBoundingClientRect();
+    menu.style.setProperty('--menu-x', bounds.left + bounds.width / 2 + 'px');
+    menu.style.setProperty('--menu-y', bounds.top + bounds.height / 2 + 'px');
+    menu.scrollTop = 0;
+  }
   document.body.classList.toggle('menu-open', open);
   menu.inert = !open;
   $('main').inert = open;
@@ -97,6 +109,18 @@ function toggleImage(list, active) {
 function setupMarkets() {
   const buttons = $$('[data-market]');
   const images = $$('[data-scenery]');
+  const gallery = $('.market-images');
+  function placePhotos() {
+    images.forEach((image) => {
+      if (mobileLayout.matches) {
+        document.querySelector('#panel-' + image.dataset.scenery + ' > div').prepend(image);
+      } else if (image.parentElement !== gallery) {
+        gallery.insertBefore(image, $('#market-code'));
+      }
+    });
+  }
+  placePhotos();
+  mobileLayout.addEventListener('change', placePhotos);
   buttons.forEach((button, index) =>
     button.addEventListener('click', () => {
       buttons.forEach((other) => {
