@@ -1421,11 +1421,6 @@ form .micro {
 .mm-c .btn {
   flex: 1;
 }
-.mm-stripe {
-  height: 6px;
-  background: repeating-linear-gradient(125deg, var(--red) 0 8px, transparent 8px 12px);
-  margin-bottom: 5px;
-}
 .policy {
   padding-top: calc(var(--header) + 60px);
   padding-bottom: 80px;
@@ -2131,10 +2126,6 @@ html.lenis body {
 .mm .staff-phones span {
   font-size: 14px;
 }
-.mm-stripe {
-  height: 2px;
-  background: linear-gradient(90deg, var(--sun) 0 25%, #174477 25%);
-}
 .mm-c .btn.navy {
   background: #163b66;
 }
@@ -2416,15 +2407,15 @@ footer {
     min-width: 0;
   }
   .mm {
-    --menu-x: calc(100% - var(--gut) - 22px);
-    --menu-y: calc(var(--header) / 2);
+    --menu-x: calc(100% - max(var(--gut), env(safe-area-inset-right, 0px)) - 22px);
+    --menu-y: calc(env(safe-area-inset-top, 0px) + var(--header) / 2);
     position: absolute;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: clamp(12px, 3dvh, 26px);
-    padding-top: calc(var(--header) + env(safe-area-inset-top, 0px) + clamp(8px, 2dvh, 18px));
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    grid-template-rows: 1fr auto;
+    gap: clamp(12px, 3.5dvh, 36px);
+    padding-top: calc(var(--header) + env(safe-area-inset-top, 0px) + clamp(6px, 1.5dvh, 16px));
+    padding-bottom: max(clamp(12px, 2.8dvh, 32px), env(safe-area-inset-bottom));
     overflow: hidden;
     overscroll-behavior: none;
     touch-action: pinch-zoom;
@@ -2436,21 +2427,22 @@ footer {
     transition: clip-path 0.75s cubic-bezier(.22, .65, .28, 1);
   }
   .mm nav a {
+    flex: 1;
     gap: 8px;
     padding: 0;
-    min-height: clamp(32px, 6.1dvh, 48px);
-    font-size: clamp(17px, 2.8dvh, 21px);
+    min-height: 28px;
+    font-size: clamp(18px, 3dvh, 26px);
     line-height: 1.2;
     transform: translateY(-8px);
   }
   .mm nav a span {
-    font-size: 12px;
+    font-size: clamp(12px, 1.6dvh, 14px);
     text-align: right;
   }
   .mm-c {
     margin: 0;
     padding: 0;
-    gap: clamp(6px, 1.4dvh, 12px);
+    gap: clamp(8px, 1.8dvh, 18px);
     opacity: 0;
     transform: translateY(8px);
     transition: opacity 0.2s, transform 0.3s var(--ease);
@@ -2461,15 +2453,20 @@ footer {
     transition-delay: 0.18s;
   }
   .mm .staff-phones {
-    padding: 0;
+    padding: clamp(3px, 0.8dvh, 9px) clamp(12px, 3.8vw, 22px);
+    background: #102a45;
+    border-radius: 10px;
   }
   .mm .staff-phones a {
-    min-height: clamp(30px, 4.8dvh, 39px);
-    font-size: 16px;
+    min-height: clamp(30px, 5.8dvh, 54px);
+    font-size: clamp(16px, 2.2dvh, 19px);
+  }
+  .mm .staff-phones a:last-child {
+    border-bottom: 0;
   }
   .mm-c .pair .btn {
     padding-block: 5px;
-    min-height: clamp(34px, 5.2dvh, 44px);
+    min-height: clamp(36px, 5.8dvh, 50px);
   }
   .mm-c p {
     font-size: 12px;
@@ -2577,9 +2574,22 @@ footer {
     --gut: 20px;
   }
   .mm {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-rows: 1fr;
     column-gap: clamp(16px, 4vw, 42px);
-    align-items: start;
+  }
+  .mm-c {
+    align-self: end;
+  }
+  .mm .staff-phones {
+    padding-inline: 10px;
+  }
+  .mm .staff-phones a {
+    gap: 6px;
+    font-size: clamp(14px, 2.6vw, 17px);
+  }
+  .mm-c .pair {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
   .mm nav a {
     min-height: clamp(29px, 8.6dvh, 42px);

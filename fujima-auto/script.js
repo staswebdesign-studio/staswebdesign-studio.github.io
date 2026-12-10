@@ -32,12 +32,6 @@ mobileLayout.addEventListener('change', startScroll);
 const burger = $('#burger');
 const menu = $('#mm');
 function setMenu(open, restore = false, focusFirst = true) {
-  if (open) {
-    const bounds = burger.getBoundingClientRect();
-    menu.style.setProperty('--menu-x', bounds.left + bounds.width / 2 + 'px');
-    menu.style.setProperty('--menu-y', bounds.top + bounds.height / 2 + 'px');
-    menu.scrollTop = 0;
-  }
   document.body.classList.toggle('menu-open', open);
   menu.inert = !open;
   pageScroll.inert = open;
