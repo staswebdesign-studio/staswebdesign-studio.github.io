@@ -268,6 +268,43 @@ function setupStories() {
     }),
   );
 }
+function setupReviewSlider() {
+  const list = $('#review-list');
+  const cards = [...list.children];
+  const pager = $('.review-pager');
+  const [previous, next] = pager.querySelectorAll('button');
+  const counter = pager.querySelector('.review-index');
+  const mobile = matchMedia('(max-width: 720px)');
+
+  function step() {
+    return cards[1].offsetLeft - cards[0].offsetLeft;
+  }
+
+  function index() {
+    return Math.max(0, Math.min(cards.length - 1, Math.round(list.scrollLeft / step())));
+  }
+
+  function sync() {
+    pager.hidden = !mobile.matches;
+    if (!mobile.matches) return;
+    const active = index();
+    const value = (active + 1) + ' / ' + cards.length;
+    if (counter.textContent !== value) counter.textContent = value;
+    previous.disabled = active === 0;
+    next.disabled = active === cards.length - 1;
+  }
+
+  function go(delta) {
+    list.scrollTo({ left: (index() + delta) * step(), behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
+
+  previous.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  list.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(list);
+  mobile.addEventListener('change', sync);
+  sync();
+}
 function setupMap() {
   const error = $('.map-error');
   if (!window.L) {
@@ -317,6 +354,7 @@ if ($('#calculator')) {
     }),
   );
   setupStories();
+  setupReviewSlider();
   $$('.questions button').forEach((button) =>
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
@@ -370,7 +408,7 @@ if ($('#calculator')) {
       { threshold: 0.06 },
     );
     $$(
-      '.section-head,.market-layout,.lot,.sheet,.notes article,.timeline li,.story-text,.fees>div,.news,.review-card,.questions article,.contact-details,.request-grid>div,.cost-story>div,.wordmark',
+      '.section-head,.market-layout,.lot,.sheet,.notes article,.timeline li,.story-text,.fees>div,.news,.review-grid,.questions article,.contact-details,.request-grid>div,.cost-story>div,.wordmark',
     ).forEach((el) => {
       el.classList.add('reveal', 'waiting');
       observer.observe(el);
