@@ -7,20 +7,20 @@
 <title>Матрёшка: наращивание ресниц, брови и перманент в Хабаровске</title>
 <meta name="description" content="Студия красоты «Матрёшка» на Краснореченской, 139 в Хабаровске: наращивание ресниц от 1 500 ₽, брови, перманентный макияж, цветные пряди. Рейтинг 5,0 в 2ГИС, ежедневно с 10:00 до 20:00.">
 <meta name="theme-color" content="#F4EDE4">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Матрёшка, студия красоты">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Матрёшка: засыпаете в кресле, просыпаетесь с ресницами">
 <meta property="og:description" content="Наращивание ресниц от 1 500 ₽, брови, перманент и цветные пряди на Краснореченской, 139. Рейтинг 5,0 в 2ГИС.">
-<meta property="og:image" content="https://staswebdesign-studio.github.io/matreshka/og.jpg?v=1">
+<meta property="og:image" content="https://demo.aresagency.ru/matreshka/og.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Студия красоты «Матрёшка» в Хабаровске">
 <link rel="preload" href="fonts/yeseva-one-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="js/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -34,6 +34,13 @@
     <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.94 0a12 12 0 1 0 .12 0h-.12Zm4.96 7.22c.1 0 .32.02.47.14.1.09.14.21.15.3.02.09.03.29.02.45-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.19-.79-.42-1.22.26-1.92.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.1.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.86-.44-.75-.24-1.35-.37-1.3-.79.03-.22.33-.44.9-.66 3.5-1.52 5.83-2.53 6.99-3.01 3.33-1.39 4.02-1.63 4.47-1.64Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 2.9 6.26 6.85.76-5.1 4.64 1.4 6.75L12 17.0l-6.05 3.41 1.4-6.75-5.1-4.64 6.85-.76Z"/></symbol>
+    <symbol id="i-rating" viewBox="0 0 136 24">
+      <use href="#i-star" width="24" height="24"/>
+      <use href="#i-star" x="28" width="24" height="24"/>
+      <use href="#i-star" x="56" width="24" height="24"/>
+      <use href="#i-star" x="84" width="24" height="24"/>
+      <use href="#i-star" x="112" width="24" height="24"/>
+    </symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M6.5 16v2.5M17.5 16v2.5M4 16v-4l2-5h12l2 5v4"/><circle cx="8" cy="13" r=".6"/><circle cx="16" cy="13" r=".6"/></g></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
@@ -48,8 +55,8 @@
 <header class="hdr" id="top">
   <div class="hdr__in wrap">
     <a href="#top" class="logo" aria-label="Матрёшка, студия красоты">
-      <svg class="logo__mark"><use href="#dollShape"/></svg>
-      <span class="logo__txt">Матрёшка<small>студия красоты</small></span>
+      <img class="logo__mark" src="img/matreshka.webp" width="370" height="474" alt="">
+      <span class="logo__txt"><img src="wordmark.svg" alt="Матрёшка" width="388" height="87"><small>Студия красоты</small></span>
     </a>
     <nav class="nav" aria-label="Разделы">
       <a href="#uslugi">Услуги</a>
@@ -70,7 +77,7 @@
   </div>
 </header>
 
-<div class="mnav" aria-hidden="true">
+<div class="mnav" data-lenis-prevent aria-hidden="true">
   <div class="mnav__in">
     <nav class="mnav__links">
       <a href="#uslugi">Услуги</a>
@@ -104,7 +111,7 @@
     <div class="hero__text">
       <p class="kicker"><span class="kicker__dot"></span>Студия красоты на Краснореченской, 139</p>
       <h1 class="h1">Засыпаете в&nbsp;кресле, <em>просыпаетесь с&nbsp;ресницами</em></h1>
-      <p class="hero__lead">Наращивание ресниц от&nbsp;стрелки до&nbsp;4D, брови, перманентный макияж и&nbsp;цветные пряди. Мягкое кресло, в&nbsp;котором клиентки засыпают на&nbsp;всю процедуру, и&nbsp;мастера, к&nbsp;которым ходят годами.</p>
+      <p class="hero__lead">Наращивание ресниц<span class="hero__range"> от&nbsp;стрелки до&nbsp;4D</span><span class="hero__price"> от&nbsp;1&nbsp;500&nbsp;₽</span>, брови, перманентный макияж и&nbsp;цветные пряди.<span class="hero__detail"> Мягкое кресло, в&nbsp;котором клиентки засыпают на&nbsp;всю процедуру, и&nbsp;мастера, к&nbsp;которым ходят годами.</span></p>
       <div class="hero__btns">
         <a class="btn btn--red js-book" href="#" data-msg="Здравствуйте! Хочу записаться на наращивание ресниц.">Записаться <svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--line" href="#ceny">Цены</a>
@@ -166,7 +173,7 @@
     </div>
     <div class="svc">
       <article class="svc__card svc__card--big reveal">
-        <div class="svc__img"><img src="img/lash-1.webp" alt="Наращенные ресницы, объём" loading="lazy" width="867" height="1000"></div>
+        <div class="svc__img"><img src="img/service-lashes.webp" alt="Изгиб наращённых ресниц крупным планом" loading="lazy" width="619" height="619"></div>
         <div class="svc__body">
           <span class="svc__num">01</span>
           <h3>Наращивание ресниц</h3>
@@ -175,7 +182,7 @@
         </div>
       </article>
       <article class="svc__card reveal">
-        <div class="svc__img"><img src="img/lash-7.webp" alt="Оформленные брови и ресницы" loading="lazy" width="740" height="940"></div>
+        <div class="svc__img"><img src="img/service-brows.webp" alt="Укладка бровей щёточкой" loading="lazy" width="619" height="619"></div>
         <div class="svc__body">
           <span class="svc__num">02</span>
           <h3>Брови</h3>
@@ -184,7 +191,7 @@
         </div>
       </article>
       <article class="svc__card reveal">
-        <div class="svc__img"><img src="img/brow-1.webp" alt="Чёткие брови и стрелка" loading="lazy" width="651" height="1000"></div>
+        <div class="svc__img"><img src="img/service-lips.webp" alt="Натуральный розовый оттенок перманентного макияжа губ" loading="lazy" width="619" height="619"></div>
         <div class="svc__body">
           <span class="svc__num">03</span>
           <h3>Перманентный макияж</h3>
@@ -193,7 +200,7 @@
         </div>
       </article>
       <article class="svc__card reveal">
-        <div class="svc__img"><img src="img/hair-1.webp" alt="Цветные пряди в волосах" loading="lazy" width="651" height="1000"></div>
+        <div class="svc__img"><img src="img/service-hair.webp" alt="Вишнёвые пряди в тёмных волосах" loading="lazy" width="619" height="619"></div>
         <div class="svc__body">
           <span class="svc__num">04</span>
           <h3>Волосы</h3>
@@ -231,18 +238,16 @@
         <button class="vol__doll" role="radio" data-v="2" aria-checked="false"><svg><use href="#dollShape"/></svg><span class="vol__name">3D</span><span class="vol__price">2 400 ₽</span></button>
         <button class="vol__doll" role="radio" data-v="3" aria-checked="false"><svg><use href="#dollShape"/></svg><span class="vol__name">4D</span><span class="vol__price">2 900 ₽</span></button>
         </div>
-        <p class="vol__hint">Каждая следующая фигурка на один слой ресниц пышнее</p>
+        <p class="vol__hint">Изображения показывают, как меняется густота ресниц</p>
       </div>
       <div class="vol__stage">
-        <svg class="eye" viewBox="0 0 400 220" aria-hidden="true">
-          <g class="eye__lashes"></g>
-          <path class="eye__lid" d="M30,140 C110,58 290,58 370,128"/>
-          <path class="eye__low" d="M30,140 C120,196 290,190 370,128"/>
-          <circle class="eye__iris" cx="200" cy="140" r="44"/>
-          <circle class="eye__pupil" cx="200" cy="140" r="19"/>
-          <circle class="eye__glint" cx="214" cy="126" r="7"/>
-        </svg>
-        <p class="vol__desc"></p>
+        <div class="vol__preview" aria-hidden="true">
+          <img src="img/volume-wing.webp" alt="" loading="lazy" width="619" height="619">
+          <img src="img/volume-2d.webp" alt="" loading="lazy" width="619" height="619" class="is-on">
+          <img src="img/volume-3d.webp" alt="" loading="lazy" width="619" height="619">
+          <img src="img/volume-4d.webp" alt="" loading="lazy" width="619" height="619">
+        </div>
+        <p class="vol__desc" aria-live="polite"></p>
       </div>
       <div class="vol__side">
         <p class="vol__label">2. Добавьте к&nbsp;визиту</p>
@@ -307,26 +312,20 @@
         <p class="eyebrow">Работы</p>
         <h2 class="h2">Ресницы, которые <em>«совсем не&nbsp;чувствуются»</em></h2>
       </div>
-      <div class="filters" role="tablist">
-        <button class="filter is-on" data-f="all">Все</button>
-        <button class="filter" data-f="lash">Ресницы</button>
-        <button class="filter" data-f="brow">Брови</button>
-        <button class="filter" data-f="hair">Волосы</button>
-      </div>
     </div>
     <div class="works">
-      <figure class="work" data-c="lash"><img src="img/lash-2.webp" alt="Наращивание ресниц, естественный объём" loading="lazy" width="700" height="840"></figure>
-      <figure class="work" data-c="lash"><img src="img/lash-3.webp" alt="Ресницы с лучиками" loading="lazy" width="549" height="1000"></figure>
-      <figure class="work" data-c="lash"><img src="img/lash-6.webp" alt="Наращенные ресницы, вид сбоку" loading="lazy" width="635" height="1000"></figure>
-      <figure class="work" data-c="brow"><img src="img/brow-1.webp" alt="Брови после оформления" loading="lazy" width="651" height="1000"></figure>
-      <figure class="work" data-c="lash"><img src="img/lash-7.webp" alt="Объёмные ресницы" loading="lazy" width="740" height="940"></figure>
-      <figure class="work" data-c="hair"><img src="img/hair-2.webp" alt="Наращивание волос в студии" loading="lazy" width="650" height="1000"></figure>
-      <figure class="work" data-c="lash"><img src="img/lash-4.webp" alt="Ресницы, эффект распахнутого взгляда" loading="lazy" width="705" height="1000"></figure>
-      <figure class="work" data-c="brow"><img src="img/brow-2.webp" alt="Естественные брови после укладки" loading="lazy" width="549" height="1000"></figure>
-      <figure class="work" data-c="lash"><img src="img/lash-8.webp" alt="Пышный объём ресниц" loading="lazy" width="1000" height="865"></figure>
-      <figure class="work" data-c="lash"><img src="img/lash-5.webp" alt="Ресницы, лёгкий объём" loading="lazy" width="705" height="1100"></figure>
-      <figure class="work" data-c="hair"><img src="img/hair-1.webp" alt="Блестящие цветные пряди" loading="lazy" width="651" height="1000"></figure>
-      <figure class="work" data-c="lash"><img src="img/lash-1.webp" alt="Ресницы крупным планом" loading="lazy" width="867" height="1000"></figure>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/lash-2.webp" alt="Наращивание ресниц, естественный объём" loading="lazy" width="700" height="840"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/lash-3.webp" alt="Ресницы с лучиками" loading="lazy" width="549" height="1000"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/lash-6.webp" alt="Наращенные ресницы, вид сбоку" loading="lazy" width="635" height="1000"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/brow-1.webp" alt="Брови после оформления" loading="lazy" width="651" height="1000"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/lash-7.webp" alt="Объёмные ресницы" loading="lazy" width="740" height="940"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/hair-2.webp" alt="Наращивание волос в студии" loading="lazy" width="650" height="1000"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/lash-4.webp" alt="Ресницы, эффект распахнутого взгляда" loading="lazy" width="705" height="1000"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/brow-2.webp" alt="Естественные брови после укладки" loading="lazy" width="549" height="1000"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/lash-8.webp" alt="Пышный объём ресниц" loading="lazy" width="1000" height="865"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/lash-5.webp" alt="Ресницы, лёгкий объём" loading="lazy" width="705" height="1100"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/hair-1.webp" alt="Блестящие цветные пряди" loading="lazy" width="651" height="1000"></button>
+      <button type="button" class="work" aria-haspopup="dialog"><img src="img/lash-1.webp" alt="Ресницы крупным планом" loading="lazy" width="867" height="1000"></button>
     </div>
   </div>
 </section>
@@ -411,17 +410,29 @@
       </div>
       <div class="rate">
         <b>5,0</b>
-        <span class="rate__stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+        <span class="rate__stars"><svg><use href="#i-rating"/></svg></span>
         <span>51 оценка в&nbsp;2ГИС</span>
       </div>
     </div>
     <div class="revs">
-      <article class="rev reveal"><p>Уже не&nbsp;первый год хожу в&nbsp;студию «Матрёшка», и&nbsp;каждый раз убеждаюсь, что это мой идеальный мастер! Ресницы получаются невероятно красивыми, при этом совсем не&nbsp;чувствуются и&nbsp;отлично держатся. Атмосфера уютная, чувствуешь себя как в&nbsp;гостях у&nbsp;хорошего друга.</p><footer><b>Валентина</b><span>октябрь 2026</span></footer></article>
-      <article class="rev reveal"><p>Давно делаю ресницы здесь, всё очень нравится. Большой выбор ресничек, есть даже цветные и&nbsp;ооочень длинные для любителей эффектных глаз. Удобное и&nbsp;мягкое кресло, в&nbsp;котором практически мгновенно засыпаешь и&nbsp;спишь всю процедуру.</p><footer><b>Владислава</b><span>май 2025</span></footer></article>
-      <article class="rev reveal"><p>Была на&nbsp;наращивании ресниц. Мастер очень внимательно выслушает и&nbsp;сделает всё по&nbsp;вашему запросу. Качество носки отличное при правильном уходе. А&nbsp;самое главное это кресло, на&nbsp;котором вы будете лежать, и&nbsp;после наращивания у&nbsp;вас не&nbsp;будет болеть спина.</p><footer><b>L S</b><span>май 2025</span></footer></article>
-      <article class="rev reveal"><p>Делала себе реснички, губки и&nbsp;межресничку тату, всё очень понравилось, не&nbsp;больно, хоть я&nbsp;и&nbsp;боялась. Рекомендую всем, кто хочет навести себе красоту.</p><footer><b>Инна</b><span>май 2025</span></footer></article>
-      <article class="rev reveal"><p>Пришлось срочно искать мастера, пришла по&nbsp;отзывам и&nbsp;не&nbsp;ошиблась. Мастер своего дела, отличная работа и&nbsp;очень удобное кресло.</p><footer><b>Александра</b><span>август 2026</span></footer></article>
-      <article class="rev reveal"><p>Ресницы всегда носятся легко, и&nbsp;самое главное, что ты их не&nbsp;ощущаешь. Если нет своего варианта для наращивания, мастер поможет. Подскажет, какой лучше цвет выбрать для перманента. Пользуюсь услугами не&nbsp;один год и&nbsp;очень довольна.</p><footer><b>Ника</b><span>май 2025</span></footer></article>
+      <article class="rev reveal">
+        <div class="rev__rating"><span class="rate__stars" aria-hidden="true"><svg><use href="#i-rating"/></svg></span> 5,0 в 2ГИС</div>
+        <p>Уже не&nbsp;первый год хожу в&nbsp;студию «Матрёшка», и&nbsp;каждый раз убеждаюсь, что это мой идеальный мастер! Ресницы получаются невероятно красивыми, при этом совсем не&nbsp;чувствуются и&nbsp;отлично держатся. Атмосфера уютная, чувствуешь себя как в&nbsp;гостях у&nbsp;хорошего друга.</p><footer><b>Валентина</b><span>октябрь 2026</span></footer></article>
+      <article class="rev reveal">
+        <div class="rev__rating"><span class="rate__stars" aria-hidden="true"><svg><use href="#i-rating"/></svg></span> 5,0 в 2ГИС</div>
+        <p>Давно делаю ресницы здесь, всё очень нравится. Большой выбор ресничек, есть даже цветные и&nbsp;ооочень длинные для любителей эффектных глаз. Удобное и&nbsp;мягкое кресло, в&nbsp;котором практически мгновенно засыпаешь и&nbsp;спишь всю процедуру.</p><footer><b>Владислава</b><span>май 2025</span></footer></article>
+      <article class="rev reveal">
+        <div class="rev__rating"><span class="rate__stars" aria-hidden="true"><svg><use href="#i-rating"/></svg></span> 5,0 в 2ГИС</div>
+        <p>Была на&nbsp;наращивании ресниц. Мастер очень внимательно выслушает и&nbsp;сделает всё по&nbsp;вашему запросу. Качество носки отличное при правильном уходе. А&nbsp;самое главное это кресло, на&nbsp;котором вы будете лежать, и&nbsp;после наращивания у&nbsp;вас не&nbsp;будет болеть спина.</p><footer><b>L S</b><span>май 2025</span></footer></article>
+      <article class="rev reveal">
+        <div class="rev__rating"><span class="rate__stars" aria-hidden="true"><svg><use href="#i-rating"/></svg></span> 5,0 в 2ГИС</div>
+        <p>Делала себе реснички, губки и&nbsp;межресничку тату, всё очень понравилось, не&nbsp;больно, хоть я&nbsp;и&nbsp;боялась. Рекомендую всем, кто хочет навести себе красоту.</p><footer><b>Инна</b><span>май 2025</span></footer></article>
+      <article class="rev reveal">
+        <div class="rev__rating"><span class="rate__stars" aria-hidden="true"><svg><use href="#i-rating"/></svg></span> 5,0 в 2ГИС</div>
+        <p>Пришлось срочно искать мастера, пришла по&nbsp;отзывам и&nbsp;не&nbsp;ошиблась. Мастер своего дела, отличная работа и&nbsp;очень удобное кресло.</p><footer><b>Александра</b><span>август 2026</span></footer></article>
+      <article class="rev reveal">
+        <div class="rev__rating"><span class="rate__stars" aria-hidden="true"><svg><use href="#i-rating"/></svg></span> 5,0 в 2ГИС</div>
+        <p>Ресницы всегда носятся легко, и&nbsp;самое главное, что ты их не&nbsp;ощущаешь. Если нет своего варианта для наращивания, мастер поможет. Подскажет, какой лучше цвет выбрать для перманента. Пользуюсь услугами не&nbsp;один год и&nbsp;очень довольна.</p><footer><b>Ника</b><span>май 2025</span></footer></article>
     </div>
     <a class="link-arr link-arr--big" href="https://2gis.ru/khabarovsk/firm/70000001100811274/tab/reviews" target="_blank" rel="noopener">Все отзывы в&nbsp;2ГИС <svg><use href="#i-arrow"/></svg></a>
   </div>
@@ -505,7 +516,7 @@
       <a class="btn btn--red js-book" href="#" data-msg="Здравствуйте! Хочу записаться в «Матрёшку».">Записаться в&nbsp;WhatsApp <svg><use href="#i-arrow"/></svg></a>
       <a class="btn btn--line-light" href="https://t.me/+79141896999" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
     </div>
-    <div class="final__word" aria-hidden="true">Матрёшка</div>
+    <div class="final__word" role="img" aria-label="Матрёшка"></div>
   </div>
 </section>
 
@@ -519,10 +530,18 @@
   </div>
 </footer>
 
+<dialog class="viewer" aria-label="Работы студии" data-lenis-prevent>
+  <div class="viewer__stage"></div>
+  <button class="viewer__close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+  <button class="viewer__prev" aria-label="Предыдущее фото"><svg><use href="#i-arrow"/></svg></button>
+  <span class="viewer__count" aria-live="polite"></span>
+  <button class="viewer__next" aria-label="Следующее фото"><svg><use href="#i-arrow"/></svg></button>
+</dialog>
+
 <a class="fab js-book" href="#" data-msg="Здравствуйте! Хочу записаться в «Матрёшку»." aria-label="Записаться в WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
 <script src="js/lenis.min.js"></script>
 <script src="js/leaflet.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

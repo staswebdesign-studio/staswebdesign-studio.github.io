@@ -44,12 +44,21 @@
   var burger = document.querySelector('.burger');
   var mnav = document.querySelector('.mnav');
   var setMenu = function (open) {
+    if (open) mnav.scrollTop = 0;
+    root.classList.toggle('scroll-locked', open);
     document.body.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     mnav.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (lenis) { open ? lenis.stop() : lenis.start(); }
   };
   burger.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
+
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', function (event) {
+    if (event.matches && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
 
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -75,7 +84,7 @@
     io.observe(el);
   });
 
-  /* Подбор объёма: ресницы рисуются на глазу */
+  /* Подбор объёма */
   var VOL = [
     { name: 'Стрелка', price: 1500, desc: '<b>Стрелка.</b> Ресницы удлиняются к внешнему уголку и вытягивают взгляд к виску.' },
     { name: '2D', price: 1900, desc: '<b>2D.</b> Две тонкие ресницы на одну свою: заметно, но естественно. Чаще берут на каждый день.' },
@@ -83,57 +92,10 @@
     { name: '4D', price: 2900, desc: '<b>4D.</b> Самый плотный объём для тех, кто любит эффектные глаза.' }
   ];
   var cur = 1;
-  var lashG = document.querySelector('.eye__lashes');
+  var previews = document.querySelectorAll('.vol__preview img');
   var desc = document.querySelector('.vol__desc');
   var totalEl = document.querySelector('.js-total');
   var volBtn = document.querySelector('.js-vol-book');
-  var NS = 'http://www.w3.org/2000/svg';
-  var bez = function (t) {
-    var p0 = [30, 140], p1 = [110, 58], p2 = [290, 58], p3 = [370, 128];
-    var u = 1 - t;
-    var x = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
-    var y = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
-    var dx = 3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]);
-    var dy = 3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]);
-    var l = Math.hypot(dx, dy);
-    return { x: x, y: y, nx: dy / l, ny: -dx / l };
-  };
-  var drawLashes = function (v) {
-    while (lashG.firstChild) lashG.removeChild(lashG.firstChild);
-    var count = [22, 30, 34, 38][v];
-    var strands = [1, 2, 3, 4][v];
-    var spread = [0, 7, 9, 11][v];
-    var width = [2.2, 1.6, 1.35, 1.2][v];
-    for (var i = 0; i < count; i++) {
-      var t = 0.05 + 0.92 * (i / (count - 1));
-      var b = bez(t);
-      var len = v === 0 ? 16 + 56 * Math.pow(t, 2.2) : 26 + 20 * t + (v - 1) * 3;
-      var lean = (t - 0.45) * 38; // ресницы смотрят в стороны от центра
-      for (var s = 0; s < strands; s++) {
-        var off = strands > 1 ? (s / (strands - 1) - 0.5) * 2 * spread : 0;
-        var ang = (lean + off) * Math.PI / 180;
-        var nx = b.nx * Math.cos(ang) - b.ny * Math.sin(ang);
-        var ny = b.nx * Math.sin(ang) + b.ny * Math.cos(ang);
-        var L = len * (1 - Math.abs(off) / 90);
-        var ex = b.x + nx * L + 6, ey = b.y + ny * L + 4;
-        var cx = b.x + nx * L * 0.62, cy = b.y + ny * L * 0.62 - 4;
-        var p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', 'M' + b.x.toFixed(1) + ',' + b.y.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1));
-        p.setAttribute('fill', 'none');
-        p.setAttribute('stroke', '#F4EDE4');
-        p.setAttribute('stroke-width', width);
-        p.setAttribute('stroke-linecap', 'round');
-        p.style.opacity = 0;
-        p.style.transition = 'opacity .5s ' + (i * 12) + 'ms';
-        lashG.appendChild(p);
-      }
-    }
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        lashG.querySelectorAll('path').forEach(function (p) { p.style.opacity = 0.95; });
-      });
-    });
-  };
   var adds = Array.prototype.slice.call(document.querySelectorAll('.chk input'));
   var update = function () {
     var sum = VOL[cur].price, extra = [];
@@ -150,7 +112,9 @@
     cur = v;
     document.querySelectorAll('.vol__doll').forEach(function (b) { b.setAttribute('aria-checked', +b.dataset.v === v ? 'true' : 'false'); });
     desc.innerHTML = VOL[v].desc;
-    drawLashes(v);
+    previews.forEach(function (img, index) {
+      img.classList.toggle('is-on', index === v);
+    });
     update();
   };
   document.querySelectorAll('.vol__doll').forEach(function (b) {
@@ -167,14 +131,71 @@
     });
   });
 
-  /* Фильтр работ */
-  document.querySelectorAll('.filter').forEach(function (f) {
-    f.addEventListener('click', function () {
-      document.querySelectorAll('.filter').forEach(function (x) { x.classList.toggle('is-on', x === f); });
-      document.querySelectorAll('.work').forEach(function (w) {
-        w.classList.toggle('is-hidden', f.dataset.f !== 'all' && w.dataset.c !== f.dataset.f);
-      });
+  /* Галерея работ */
+  var viewer = document.querySelector('.viewer');
+  var stage = viewer.querySelector('.viewer__stage');
+  var counter = viewer.querySelector('.viewer__count');
+  var works = Array.from(document.querySelectorAll('.work'));
+  var photos = works.map(function (button) { return button.querySelector('img'); });
+  var current = 0;
+  var startX, startY;
+
+  function showPhoto(index, direction) {
+    current = (index + photos.length) % photos.length;
+    var previous = stage.lastElementChild;
+    var photo = photos[current].cloneNode();
+    photo.loading = 'eager';
+    photo.draggable = false;
+    stage.replaceChildren(photo);
+    counter.textContent = (current + 1) + ' / ' + photos.length;
+    photos[(current + 1) % photos.length].loading = 'eager';
+    photos[(current + photos.length - 1) % photos.length].loading = 'eager';
+    if (!previous || reduce || !direction) return;
+
+    previous.setAttribute('aria-hidden', 'true');
+    stage.prepend(previous);
+    var timing = { duration: 400, easing: 'cubic-bezier(.22,.8,.24,1)' };
+    var center = { transform: 'translateX(0)' };
+    var outgoing = previous.animate([center, { transform: 'translateX(' + (-direction * 100) + '%)' }], timing);
+    outgoing.onfinish = function () { previous.remove(); };
+    photo.animate([{ transform: 'translateX(' + (direction * 100) + '%)' }, center], timing);
+  }
+
+  function step(direction) { showPhoto(current + direction, direction); }
+  works.forEach(function (button, index) {
+    button.addEventListener('click', function () {
+      if (lenis) lenis.stop();
+      root.classList.add('scroll-locked');
+      showPhoto(index, 0);
+      viewer.showModal();
     });
+  });
+  viewer.querySelector('.viewer__prev').addEventListener('click', function () { step(-1); });
+  viewer.querySelector('.viewer__next').addEventListener('click', function () { step(1); });
+  viewer.querySelector('.viewer__close').addEventListener('click', function () { viewer.close(); });
+  viewer.addEventListener('click', function (event) {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', function () {
+    stage.replaceChildren();
+    root.classList.remove('scroll-locked');
+    if (lenis) lenis.start();
+  });
+  viewer.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
+  });
+  stage.addEventListener('pointerdown', function (event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    startX = event.clientX;
+    startY = event.clientY;
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointerup', function (event) {
+    if (!stage.hasPointerCapture(event.pointerId)) return;
+    var dx = event.clientX - startX;
+    var dy = event.clientY - startY;
+    if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
   });
 
   /* Плавные аккордеоны */
@@ -204,7 +225,7 @@
     var ll = [48.417466, 135.107612];
     var map = L.map(mapEl, { center: window.innerWidth < 820 ? [48.4171, 135.1083] : [48.4174, 135.1092], zoom: 16, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, attributionControl: true });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-    var icon = L.divIcon({ className: 'map-pin', html: '<svg viewBox="0 0 100 130"><use href="#dollShape"/></svg>', iconSize: [44, 57], iconAnchor: [22, 57] });
+    var icon = L.icon({ iconUrl: 'img/matreshka.webp', className: 'map-pin', iconSize: [52, 67], iconAnchor: [26, 67] });
     L.marker(ll, { icon: icon, alt: 'Матрёшка' }).addTo(map);
     map.attributionControl.setPrefix(false);
   }
