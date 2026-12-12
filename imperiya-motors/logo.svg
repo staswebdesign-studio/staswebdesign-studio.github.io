@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 240" fill="#fff">
+  <title>Империя моторс</title>
+  <clipPath id="disc"><circle cx="120" cy="120" r="120"/></clipPath>
+  <g clip-path="url(#disc)">
+    <path fill="#c8161d" d="M0 0H240V240H0Z"/>
+    <path d="M16 230V48H56L120 144 184 48H224V230H189V97L120 163 51 97V230Z"/>
+    <circle cx="120" cy="56" r="28"/>
+  </g>
+  <g transform="translate(270 10)">
+    <g id="wordmark" fill-rule="evenodd">
+      <!-- ИМПЕРИЯ -->
+      <path id="i" d="M0 0H20V50L34 0H55V91H35V41L21 91H0Z"/>
+      <path id="m" transform="translate(63)" d="M0 0H31L38 47 45 0H76V91H55V31L46 91H30L21 31V91H0Z"/>
+      <path d="M147 0H204V91H180V18H171V91H147Z"/>
+      <path d="M212 0H253V18H236V35H251V52H236V73H255V91H212Z"/>
+      <path id="r" transform="translate(262)" d="M0 0H27Q42 0 48 6T54 27V34Q54 46 49 51T31 56H24V91H0ZM24 16V40H26Q32 40 32 33V23Q32 16 26 16Z"/>
+      <use href="#i" x="323"/>
+      <path d="M444 0V91H420V51H417Q411 51 411 60V91H387V65Q387 49 400 46Q387 44 387 29V23Q387 0 411 0ZM420 16H417Q410 16 410 24V29Q410 37 417 37H420Z"/>
+      <!-- МОТОРС -->
+      <g transform="translate(0 128)">
+        <use href="#m" x="-63"/>
+        <path id="o" transform="translate(84)" d="M28 0Q56 0 56 27V66Q56 93 28 93T0 66V27Q0 0 28 0ZM28 16Q24 16 24 23V70Q24 77 28 77T32 70V23Q32 16 28 16Z"/>
+        <path d="M146 1H200V19H185V92H161V19H146Z"/>
+        <use href="#o" x="122"/>
+        <use href="#r" x="8" y="1"/>
+        <path d="M386 37H362V23Q362 16 358 16T354 23V70Q354 77 358 77T362 70V54H386V65Q386 93 358 93T330 66V27Q330 0 358 0T386 28Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

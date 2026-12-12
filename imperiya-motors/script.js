@@ -187,8 +187,14 @@
     const pos = [48.41447, 135.110215];
     const map = L.map('map', { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView(pos, 15);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
-    const icon = L.divIcon({ className: '', html: '<div class="pin"><i></i></div>', iconSize: [48, 48], iconAnchor: [24, 24], popupAnchor: [0, -26] });
-    L.marker(pos, { icon }).addTo(map).bindPopup('<b>Империя моторс</b><br>Краснореченская, 90 лит 5А<br>Ежедневно с 9:00 до 19:00');
+    const icon = L.icon({
+      iconUrl: 'favicon.svg?v=2',
+      className: 'pin',
+      iconSize: [48, 48],
+      iconAnchor: [24, 24],
+      popupAnchor: [0, -26]
+    });
+    L.marker(pos, { icon, alt: 'Империя моторс' }).addTo(map).bindPopup('<b>Империя моторс</b><br>Краснореченская, 90 лит 5А<br>Ежедневно с 9:00 до 19:00');
     map.attributionControl.setPrefix(false);
   }
 

@@ -749,12 +749,9 @@ html{scrollbar-color:#9b978f var(--paper-2)}
 .hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .35s var(--ease),box-shadow .35s var(--ease),transform .4s var(--ease)}
 .hdr.solid{background:rgba(242,240,235,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .hdr-in{display:flex;align-items:center;gap:28px;height:76px}
-.logo{display:flex;align-items:center;gap:10px;line-height:1}
-.logo-mark{width:30px;height:30px;border-radius:50%;background:var(--check);background-size:15px 15px;box-shadow:inset 0 0 0 2px var(--red);flex:none}
-.logo-t{display:flex;flex-direction:column;font-family:var(--disp);text-transform:uppercase}
-.logo-t b{font-weight:600;font-size:21px;letter-spacing:.02em}
-.logo-t i{font-style:normal;font-weight:500;font-size:11px;letter-spacing:.28em;color:var(--red);margin-top:3px}
-.nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+.logo{display:flex;align-items:center;gap:6px;flex:none;color:var(--ink);transition:color .35s var(--ease)}
+.logo svg{width:78px;height:39px;fill:currentColor}
+.nav{display:flex;gap:clamp(16px,calc(10vw - 102px),26px);margin-left:auto;font-size:15px;font-weight:500}
 .nav a{position:relative;padding:6px 0;color:var(--ink-2);transition:color .2s}
 .nav a:hover{color:var(--ink)}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -988,8 +985,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .dot.off{background:var(--muted)}
 #map{border-radius:18px;overflow:hidden;min-height:480px;background:var(--paper-2);z-index:1}
 #map .leaflet-tile-pane{filter:grayscale(1) contrast(1.02) brightness(1.03) sepia(.08)}
-.pin{width:48px;height:48px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(200,22,29,.18),0 6px 16px rgba(0,0,0,.25)}
-.pin i{width:18px;height:18px;border-radius:3px;background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0);background-size:9px 9px}
+.pin{border-radius:50%;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.25)}
 .leaflet-popup-content-wrapper{border-radius:12px;font-family:var(--text)}
 .leaflet-popup-content{font-size:14px;line-height:1.5;margin:14px 16px}
 .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
@@ -1000,9 +996,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .fin{background:var(--ink);color:var(--paper);padding:clamp(80px,10vw,140px) 0 0;overflow:hidden;text-align:center}
 .fin .lead{margin:20px auto 36px;color:var(--on-night-2)}
 .fin .btns{margin:0 auto}
-.fin-logo{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:clamp(40px,11.6vw,190px);line-height:.85;letter-spacing:-.01em;margin-top:clamp(56px,8vw,110px);white-space:nowrap}
-.fin-logo span{color:var(--red)}
-.fin-strip{height:28px;background:conic-gradient(var(--paper) 25%,var(--ink) 0 50%,var(--paper) 0 75%,var(--ink) 0);background-size:28px 28px;margin-top:clamp(24px,3vw,40px)}
+.fin-logo{width:min(80%,860px);height:auto;margin:clamp(80px,10vw,156px) auto}
 
 /* footer */
 .ftr{background:var(--ink);color:var(--on-night-2);font-size:13.5px;padding:24px 0 28px;border-top:1px solid var(--night-line)}
@@ -1035,6 +1029,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .steps{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:980px){
+  body:not(.menu-open) .hdr:not(.solid) .logo{color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
   .hero{grid-template-columns:1fr;min-height:auto}
   .hero-ph{order:-1;height:56svh;min-height:380px;margin:0;border-radius:0}
   .hero-ph::after{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 60%,rgba(0,0,0,.4))}
@@ -1057,8 +1052,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .hdr-tel,.hdr .ico,.hdr .btn{display:none}
   .burger{display:block}
   .hdr-in{height:64px}
-  .hdr:not(.solid) .logo-t b{color:#fff}
-  .menu-open .hdr .logo-t b{color:var(--ink)}
   .hdr:not(.solid) .burger{background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
   .menu-open .hdr .burger{background:var(--ink)}
   .fab{display:grid}
