@@ -160,10 +160,10 @@ function renderPanel(anim){
     '<div class="panel__cols"><div><h4>Частые причины</h4><ul>' + s.causes.map(function(c){ return "<li>" + c + "</li>"; }).join("") + '</ul></div>' +
     '<div><h4>Что проверим</h4><ul>' + s.check.map(function(c){ return "<li>" + c + "</li>"; }).join("") + '</ul></div></div>' +
     '<div class="panel__money"><div><span>Диагностика</span><b>' + (s.from ? "от\u00a0" + rub(s.from) : "входит") + '</b></div><div><span>' + s.repNote + '</span><b>' + s.rep + '</b></div></div>' +
-    '<div class="panel__case"><b>Похожий случай: ' + s.kase.t + '</b>' + s.kase.x + '</div>' +
+    '<div class="panel__case"><b>Похожий случай: ' + s.kase.t + '</b>' + s.kase.x + '<svg class="rating" role="img" aria-label="5 из 5 звёзд"><use href="#five-stars"/></svg></div>' +
     '<div class="panel__form"><label class="field">Марка и модель<input type="text" data-car placeholder="Например, Toyota Noah" value="' + esc(form.car) + '"></label>' +
     '<label class="field">Коробка<select data-box>' + ["АКПП","Вариатор","DSG или робот","Не знаю"].map(function(o){ return "<option" + (o === form.box ? " selected" : "") + ">" + o + "</option>"; }).join("") + '</select></label></div>' +
-    '<a class="btn btn--amber" target="_blank" rel="noopener" data-sym-send data-cta href="#"><svg><use href="#i-wa"/></svg>Записаться с этим симптомом</a>' +
+    '<a class="btn btn--accent" target="_blank" rel="noopener" data-sym-send data-cta href="#"><svg><use href="#i-wa"/></svg>Записаться с этим симптомом</a>' +
     '<p class="agree">Нажимая кнопку, вы соглашаетесь с <a href="politika.html">политикой обработки персональных данных</a>.</p></div>';
   var car = $("[data-car]", panel), box = $("[data-box]", panel), send = $("[data-sym-send]", panel);
   function upd(){
@@ -245,16 +245,39 @@ if ("IntersectionObserver" in window && !reduce){
 
 /* ---------- курсор ---------- */
 if (window.matchMedia("(hover:hover) and (pointer:fine)").matches){
-  var cur = $(".cur"), x = -100, y = -100, cx = -100, cy = -100;
-  document.addEventListener("mousemove", function(e){ if (!e.clientX && !e.clientY) return; x = e.clientX; y = e.clientY; cur.classList.add("on"); }, {passive:true});
-  (function loop(){ cx += (x - cx) * .22; cy += (y - cy) * .22; cur.style.transform = "translate(" + cx + "px," + cy + "px)"; requestAnimationFrame(loop); })();
+  var cur = $(".cur"), x, y, cx, cy, frame;
+  function follow(){
+    cx += (x - cx) * .22;
+    cy += (y - cy) * .22;
+    var moving = Math.abs(x - cx) + Math.abs(y - cy) > .1;
+    if (!moving){ cx = x; cy = y; }
+    cur.style.transform = "translate(" + cx + "px," + cy + "px)";
+    frame = moving ? requestAnimationFrame(follow) : null;
+  }
+  function hideCursor(){
+    cur.classList.remove("on");
+    cancelAnimationFrame(frame);
+    frame = null;
+  }
+  document.addEventListener("mousemove", function(e){
+    x = e.clientX;
+    y = e.clientY;
+    if (!cur.classList.contains("on") || reduce){
+      cx = x;
+      cy = y;
+    }
+    if (!frame) follow();
+    cur.classList.add("on");
+  }, {passive:true});
+  document.documentElement.addEventListener("mouseleave", hideCursor);
+  window.addEventListener("blur", hideCursor);
+  document.addEventListener("visibilitychange", hideCursor);
   document.addEventListener("mouseover", function(e){
     var t = e.target;
     cur.classList.toggle("cta", !!t.closest("[data-cta]"));
     cur.classList.toggle("link", !t.closest("[data-cta]") && !!t.closest("a,button,input,select,label"));
     cur.classList.toggle("img", !t.closest("a,button") && !!t.closest("[data-img]"));
   });
-  document.addEventListener("mouseleave", function(){ x = y = -100; });
 }
 
 /* ---------- карта ---------- */
