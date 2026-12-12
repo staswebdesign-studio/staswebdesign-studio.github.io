@@ -354,7 +354,7 @@ p{margin:0}
 .leaflet-container{font-family:var(--text);background:var(--al-2)}
 .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04) sepia(.12)}
 .pin{width:56px;height:56px;position:relative}
-.pin span{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#111 url(img/at.webp) center/cover;border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.pin span{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#292929 url(favicon.svg) center/90% no-repeat;border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .pin::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(222,24,32,.28);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
 .leaflet-popup-content-wrapper{border-radius:10px;font-family:var(--text)}
