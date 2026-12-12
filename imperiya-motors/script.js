@@ -27,6 +27,13 @@
   /* Шапка */
   const hdr = $('#hdr');
   const fab = $('.fab');
+  const calc = $('.calc');
+  if (fab && calc) {
+    const calcObserver = new IntersectionObserver(([entry]) => {
+      fab.classList.toggle('over-calc', entry.isIntersecting);
+    });
+    calcObserver.observe(calc);
+  }
   const onScroll = () => { hdr.classList.toggle('solid', scrollY > 40); fab && fab.classList.toggle('hide', scrollY < innerHeight * .8); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -40,6 +47,7 @@
   burger.addEventListener('click', () => {
     const open = !document.body.classList.contains('menu-open');
     if (!open) return closeMenu();
+    mm.scrollTop = 0;
     document.body.classList.add('menu-open');
     burger.setAttribute('aria-expanded', 'true'); mm.setAttribute('aria-hidden', 'false');
     lenis && lenis.stop();
