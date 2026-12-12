@@ -287,13 +287,19 @@ html:has(.menu-open),html:has(.lb[open]){overflow:hidden}
 .gal figcaption{pointer-events:none}
 .gal figure.out{display:none}
 .gal img{width:100%;transition:transform 1s var(--ease)}
+.strands-crop{aspect-ratio:900/456;object-fit:cover;object-position:center bottom}
 .gal figure:hover img{transform:scale(1.03)}
 .gal figcaption{position:absolute;left:12px;bottom:12px;font-size:13px;background:rgba(251,245,244,.93);padding:6px 12px;border-radius:999px}
 
 .lb{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
 .lb::backdrop{background:rgba(26,16,20,.94)}
 .lb[open]{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;cursor:default}
-.lb__photo{display:block;width:auto;height:auto;max-width:min(calc(100% - 152px),1080px);max-height:calc(100% - 48px);border-radius:var(--r-sm);touch-action:pan-y pinch-zoom}
+.lb__photo{grid-area:1/1;display:block;width:auto;height:auto;max-width:min(calc(100% - 152px),1080px);max-height:calc(100% - 48px);border-radius:var(--r-sm);touch-action:pan-y pinch-zoom}
+.lb__photo.strands-crop{width:min(900px,calc((100dvh - 48px) * 900 / 456))}
+.lb__photo--in{animation:photo-in .34s var(--ease)}
+.lb__photo--out{pointer-events:none;animation:photo-out .34s var(--ease) both}
+@keyframes photo-in{from{opacity:0;transform:translateX(var(--slide-offset))}}
+@keyframes photo-out{to{opacity:0;transform:translateX(calc(-1 * var(--slide-offset)))}}
 .lb button{position:absolute;width:46px;height:46px;border:1px solid rgba(255,255,255,.4);border-radius:50%;background:rgba(26,16,20,.6);color:white;display:grid;place-items:center}
 body.has-cur .lb button{cursor:pointer}
 .lb button:hover{background:var(--accent-ink)}
@@ -305,6 +311,7 @@ body.has-cur .lb button{cursor:pointer}
 .lb__next{right:16px}
 @media (max-width:640px){
   .lb__photo{max-width:calc(100% - 24px);max-height:calc(100% - 144px)}
+  .lb__photo.strands-crop{width:min(900px,calc((100dvh - 144px) * 900 / 456))}
   .lb__prev,.lb__next{top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:none}
   .lb__prev{left:auto;right:calc(50% + 8px)}
   .lb__next{right:auto;left:calc(50% + 8px)}
