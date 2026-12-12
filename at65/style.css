@@ -370,7 +370,7 @@ p{margin:0}
 .final h2{max-width:16ch}
 .final p{color:#AEB4BB;margin-top:16px;max-width:50ch}
 .final .btns{min-width:min(520px,100%)}
-.final__logo{display:block;width:clamp(200px,26vw,340px);height:auto;margin:clamp(44px,6vw,80px) auto;border-radius:50%}
+.final__logo{display:block;width:min(78%,540px);height:auto;margin:clamp(48px,6vw,80px) auto}
 
 /* подвал */
 .ftr{background:var(--ink);color:#8C939B;font-size:13.5px;padding:26px 0 calc(26px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
