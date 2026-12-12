@@ -95,7 +95,7 @@ h3{font-size:24px;line-height:1.2}
 .logo{display:flex;align-items:center;gap:8px;flex:none}
 .logo__mark{width:43px;height:auto}
 .logo__txt{width:144px;display:flex;flex-direction:column;align-items:flex-end}
-.logo__txt small{font-size:10px;line-height:1;font-weight:600;letter-spacing:.025em;text-transform:uppercase;margin-top:-5px}
+.logo__txt small{font-size:10px;line-height:1;font-weight:600;letter-spacing:.025em;text-transform:uppercase;margin-top:2px}
 .nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:500}
 .nav a{position:relative;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
@@ -439,7 +439,7 @@ html:has(.viewer[open]) .cursor{display:none}
   .hdr__in{height:68px}
   .hero{padding-top:22px}
   .hero__in{grid-template-columns:minmax(0,1fr);gap:24px}
-  .hero__art{order:-1;width:min(78%, 26svh, 260px);aspect-ratio:100/130;display:grid;place-items:center}
+  .hero__art{order:-1;width:min(86%, 35svh, 340px);aspect-ratio:100/130;display:grid;place-items:center}
   .nest{width:79%}
   .hero__range,.hero__badge,.hero__quote{display:none}
   .hero__price{display:inline}
@@ -477,7 +477,7 @@ html:has(.viewer[open]) .cursor{display:none}
   .logo{gap:5px}
   .logo__mark{width:35px}
   .logo__txt{width:clamp(99px,31vw,135px)}
-  .logo__txt small{font-size:8px;margin-top:-3px}
+  .logo__txt small{font-size:8px}
   .mnav{padding-top:76px}
   .fab{display:grid}
   .svc{grid-template-columns:1fr}
@@ -533,7 +533,6 @@ html:has(.viewer[open]) .cursor{display:none}
   .hero{padding-top:16px}
 }
 @media (max-width:640px) and (max-height:680px){
-  .hero__art{width:clamp(112px,23svh,154px)}
   .hero__text .kicker{margin-bottom:12px}
   .hero__lead{margin-top:12px}
   .hero__btns{margin-top:14px}
@@ -541,7 +540,6 @@ html:has(.viewer[open]) .cursor{display:none}
 }
 @media (max-width:640px) and (max-height:560px){
   .hero__text .kicker{display:none}
-  .hero__art{width:22svh}
 }
 @media (max-width:1080px) and (orientation:landscape) and (max-height:540px){
   .hero__art{width:175px}
