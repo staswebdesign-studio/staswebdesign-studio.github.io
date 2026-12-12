@@ -69,11 +69,11 @@
       <a class="ico" href="https://t.me/+79940960096" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg><use href="#i-tg"/></svg></a>
       <a class="btn btn--main js-book" href="https://dikidi.net/1162548" target="_blank" rel="noopener">Записаться</a>
     </div>
-    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><i></i></button>
+    <button class="burger" id="burger" aria-controls="mnav" aria-label="Открыть меню" aria-expanded="false"><i></i></button>
   </div>
 </header>
 
-<div class="mnav" id="mnav" aria-hidden="true">
+<div class="mnav" id="mnav" data-lenis-prevent aria-hidden="true">
   <nav aria-label="Меню">
     <a href="#studio">Студия <span>атмосфера</span></a>
     <a href="#calc">Наращивание <span>расчёт прядей</span></a>
@@ -111,13 +111,10 @@
         <span class="fact"><svg><use href="#i-cup"/></svg>Чай и кофе с порога</span>
       </div>
     </div>
-    <div class="hv" id="hv">
-      <div class="hv__rail" aria-hidden="true"></div>
-      <div class="hv__strands"><svg id="strands" viewBox="0 0 240 640" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Донорские пряди разных оттенков"></svg></div>
-      <figure class="hv__photo"><img src="img/hero.webp" width="1017" height="1200" alt="Гостья студии с гладким тёмным каре на фоне надписи «Все свои»"></figure>
-      <div class="hv__tag"><small>Горячее наращивание</small><b>от 40 ₽ <span>за прядь</span></b></div>
-      <div class="hv__label" id="shade" aria-live="polite"><i style="background:#cdbfa9"></i><span>Пепельный блонд</span></div>
-    </div>
+    <figure class="hv">
+      <img src="img/hero.webp" width="1017" height="1200" alt="Гостья студии с гладким тёмным каре на фоне надписи «Все свои»">
+      <figcaption class="hv__tag"><small>Горячее наращивание</small><b>от 40 ₽ <span>за прядь</span></b></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -249,8 +246,6 @@
       </div>
       <aside class="bill rv-in" aria-live="polite">
         <h3>Ваш расчёт</h3>
-        <div class="bill__strands" id="billStrands" aria-hidden="true"></div>
-        <p class="bill__hint" id="billHint">Одна прядь на рисунке: 10 прядей на голове</p>
         <ul id="billList"></ul>
         <div class="bill__total"><span>Итого</span><b id="total">от 4 000 ₽</b></div>
         <p class="bill__time" id="time">Около 3 часов в кресле</p>
@@ -265,21 +260,16 @@
 
 <section class="sec" id="length">
   <div class="wrap len">
-    <div class="len__fig rv-in">
-      <svg viewBox="0 0 300 470" aria-hidden="true">
-        <defs>
-          <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2620"/><stop offset=".55" stop-color="#7a4f38"/><stop offset="1" stop-color="#c49a68"/></linearGradient>
-        </defs>
-        <path d="M134 118c0 18-2 28-14 33-30 10-58 15-66 50-6 35 2 95 16 125 8 30 2 70 0 110M166 118c0 18 2 28 14 33 30 10 58 15 66 50 6 35-2 95-16 125-8 30-2 70 0 110" fill="none" stroke="#C9B2B9" stroke-width="1.5"/>
-        <g id="lenLines" stroke="#C9B2B9" stroke-dasharray="3 5" stroke-width="1"></g>
-        <path id="hairPath" fill="url(#hairG)"/>
-      </svg>
-      <div class="len__marks" id="lenMarks"></div>
-    </div>
-    <div class="rv-in">
+    <figure class="len__fig rv-in">
+      <img src="img/melir.webp" width="900" height="1038" loading="lazy" alt="Мягкие переходы светлых оттенков на волосах после мелирования в студии">
+    </figure>
+    <div class="len__intro rv-in">
       <p class="kicker">Цена под вашу длину</p>
-      <h2>Цена зависит от длины: найдите свою на&nbsp;рисунке</h2>
+      <h2>Сколько стоит окрашивание и&nbsp;уход</h2>
       <p class="lead" style="margin-top:20px">Чем длиннее волосы, тем больше уходит состава и времени. Выберите длину, и цены на окрашивание и уход пересчитаются сразу.</p>
+    </div>
+    <div class="len__options rv-in">
+      <div class="len__marks" id="lenMarks" role="group" aria-label="Длина волос"></div>
       <div class="len__rows" id="lenRows"></div>
       <div class="len__foot">
         <a class="btn btn--main js-book" href="https://dikidi.net/1162548" target="_blank" rel="noopener">Записаться<svg><use href="#i-arrow"/></svg></a>
@@ -319,18 +309,18 @@
       <button data-f="cut">Стрижки и уход</button>
     </div>
     <div class="gal" id="gal">
-      <figure data-c="ext"><img src="img/strands.webp" width="900" height="496" alt="Донорские пряди пепельного оттенка с капсулами" loading="lazy"><figcaption>Пряди, подобранные в тон</figcaption></figure>
-      <figure data-c="color"><img src="img/ash.webp" width="900" height="1038" alt="Пепельное окрашивание на длинных волосах" loading="lazy"><figcaption>Пепельный блонд</figcaption></figure>
-      <figure data-c="cut"><img src="img/bob-blonde.webp" width="900" height="1038" alt="Светлое каре сзади" loading="lazy"><figcaption>Каре</figcaption></figure>
-      <figure data-c="color"><img src="img/copper.webp" width="900" height="1038" alt="Медное каре" loading="lazy"><figcaption>Медь</figcaption></figure>
-      <figure data-c="ext"><img src="img/roots.webp" width="900" height="496" alt="Наращённые волосы у корней, капсул не видно" loading="lazy"><figcaption>Капсулы у корней</figcaption></figure>
-      <figure data-c="color"><img src="img/blonde-pair.webp" width="1000" height="728" alt="Светлые волосы: локоны и прямые после окрашивания" loading="lazy"><figcaption>Блонд с мягким переходом</figcaption></figure>
-      <figure data-c="color"><img src="img/melir.webp" width="900" height="1038" alt="Мелирование на волосах до плеч" loading="lazy"><figcaption>Мелирование</figcaption></figure>
-      <figure data-c="cut"><img src="img/bob-black.webp" width="726" height="1200" alt="Гладкое чёрное каре" loading="lazy"><figcaption>Гладкость и блеск</figcaption></figure>
-      <figure data-c="color"><img src="img/dark-out.webp" width="1200" height="723" alt="Три этапа работы с тёмным цветом" loading="lazy"><figcaption>Работа с тёмным цветом</figcaption></figure>
-      <figure data-c="ext"><img src="img/capsules.webp" width="1000" height="1197" alt="Процесс наращивания: ряды капсул" loading="lazy"><figcaption>Ряды капсул</figcaption></figure>
-      <figure data-c="color"><img src="img/blonde.webp" width="900" height="1038" alt="Длинный холодный блонд" loading="lazy"><figcaption>Холодный блонд</figcaption></figure>
-      <figure data-c="cut"><img src="img/bob-sand.webp" width="900" height="1116" alt="Ровный срез каре" loading="lazy"><figcaption>Ровный срез</figcaption></figure>
+      <figure data-c="ext"><button type="button" aria-haspopup="dialog"><img src="img/strands.webp" width="900" height="496" alt="Донорские пряди пепельного оттенка с капсулами" loading="lazy"></button><figcaption>Пряди, подобранные в тон</figcaption></figure>
+      <figure data-c="color"><button type="button" aria-haspopup="dialog"><img src="img/ash.webp" width="900" height="1038" alt="Пепельное окрашивание на длинных волосах" loading="lazy"></button><figcaption>Пепельный блонд</figcaption></figure>
+      <figure data-c="cut"><button type="button" aria-haspopup="dialog"><img src="img/bob-blonde.webp" width="900" height="1038" alt="Светлое каре сзади" loading="lazy"></button><figcaption>Каре</figcaption></figure>
+      <figure data-c="color"><button type="button" aria-haspopup="dialog"><img src="img/copper.webp" width="900" height="1038" alt="Медное каре" loading="lazy"></button><figcaption>Медь</figcaption></figure>
+      <figure data-c="ext"><button type="button" aria-haspopup="dialog"><img src="img/roots.webp" width="900" height="496" alt="Наращённые волосы у корней, капсул не видно" loading="lazy"></button><figcaption>Капсулы у корней</figcaption></figure>
+      <figure data-c="color"><button type="button" aria-haspopup="dialog"><img src="img/blonde-pair.webp" width="1000" height="728" alt="Светлые волосы: локоны и прямые после окрашивания" loading="lazy"></button><figcaption>Блонд с мягким переходом</figcaption></figure>
+      <figure data-c="color"><button type="button" aria-haspopup="dialog"><img src="img/melir.webp" width="900" height="1038" alt="Мелирование на волосах до плеч" loading="lazy"></button><figcaption>Мелирование</figcaption></figure>
+      <figure data-c="cut"><button type="button" aria-haspopup="dialog"><img src="img/bob-black.webp" width="726" height="1200" alt="Гладкое чёрное каре" loading="lazy"></button><figcaption>Гладкость и блеск</figcaption></figure>
+      <figure data-c="color"><button type="button" aria-haspopup="dialog"><img src="img/dark-out.webp" width="1200" height="723" alt="Три этапа работы с тёмным цветом" loading="lazy"></button><figcaption>Работа с тёмным цветом</figcaption></figure>
+      <figure data-c="ext"><button type="button" aria-haspopup="dialog"><img src="img/capsules.webp" width="1000" height="1197" alt="Процесс наращивания: ряды капсул" loading="lazy"></button><figcaption>Ряды капсул</figcaption></figure>
+      <figure data-c="color"><button type="button" aria-haspopup="dialog"><img src="img/blonde.webp" width="900" height="1038" alt="Длинный холодный блонд" loading="lazy"></button><figcaption>Холодный блонд</figcaption></figure>
+      <figure data-c="cut"><button type="button" aria-haspopup="dialog"><img src="img/bob-sand.webp" width="900" height="1116" alt="Ровный срез каре" loading="lazy"></button><figcaption>Ровный срез</figcaption></figure>
     </div>
   </div>
 </section>
@@ -504,7 +494,12 @@
   <a class="btn btn--main" href="https://dikidi.net/1162548" target="_blank" rel="noopener">Записаться онлайн</a>
   <a class="ico" href="https://wa.me/79940960096" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 </div>
-<div class="lb" id="lb" role="dialog" aria-label="Фото"><button aria-label="Закрыть"><svg><use href="#i-x"/></svg></button><img alt=""></div>
+<dialog class="lb" id="lb" aria-label="Фотографии работ" data-lenis-prevent>
+  <img class="lb__photo" alt="">
+  <button type="button" class="lb__close" aria-label="Закрыть" autofocus><svg><use href="#i-x"/></svg></button>
+  <button type="button" class="lb__prev" aria-label="Предыдущее фото"><svg><use href="#i-arrow"/></svg></button>
+  <button type="button" class="lb__next" aria-label="Следующее фото"><svg><use href="#i-arrow"/></svg></button>
+</dialog>
 <div class="cur" id="cur" aria-hidden="true"></div>
 
 <script src="js/lenis.min.js"></script>
@@ -512,3 +507,5 @@
 <script src="script.js"></script>
 </body>
 </html>
+
+<!-- ares-demo-run=e66e1dd7afda54a69689d0e7fadbdf24 -->

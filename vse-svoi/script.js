@@ -12,55 +12,6 @@
   };
   var WA = 'https://wa.me/79940960096?text=';
 
-  /* ---------- hero strands ---------- */
-  var shades = [
-    ['Чёрный', '#171012', '#3b2c2e', 470],
-    ['Горький шоколад', '#2b1a15', '#5e3d2e', 560],
-    ['Каштан', '#43271b', '#8f5d3e', 400],
-    ['Медь', '#6e2d14', '#c56a3c', 520],
-    ['Карамель', '#6f4a2c', '#c79d6a', 600],
-    ['Медовый блонд', '#8d6a42', '#dfc190', 440],
-    ['Пепельный блонд', '#857a6a', '#d8cdba', 580],
-    ['Платина', '#b2a796', '#f0e9de', 500],
-    ['Розовая прядь', '#a8415f', '#ecb9c9', 380]
-  ];
-  var sv = $('#strands');
-  var label = $('#shade');
-  if (sv) {
-    var defs = el('defs', {}, sv);
-    var w = 24, gap = (240 - w * shades.length) / (shades.length - 1);
-    shades.forEach(function (s, i) {
-      var gid = 'sg' + i;
-      var lg = el('linearGradient', { id: gid, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-      el('stop', { offset: 0, 'stop-color': s[1] }, lg);
-      el('stop', { offset: .45, 'stop-color': s[2] }, lg);
-      el('stop', { offset: 1, 'stop-color': s[2], 'stop-opacity': .85 }, lg);
-      var x = i * (w + gap), L = s[3];
-      var g = el('g', { class: 'strand', tabindex: 0, role: 'button', 'aria-label': s[0], 'data-i': i }, sv);
-      var sw = el('g', { class: 'sw' }, g);
-      var body = el('g', { class: 'body' }, sw);
-      body.style.transitionDelay = (0.15 + i * 0.07) + 's';
-      var d = 'M' + (x + 1) + ' 16 C' + x + ' ' + (L * .55) + ' ' + (x + 3) + ' ' + (L * .86) + ' ' + (x + w / 2 - 3.5) + ' ' + L +
-        ' Q' + (x + w / 2) + ' ' + (L + 7) + ' ' + (x + w / 2 + 3.5) + ' ' + L + ' C' + (x + w - 3) + ' ' + (L * .86) + ' ' + (x + w) + ' ' + (L * .55) + ' ' + (x + w - 1) + ' 16 Z';
-      el('path', { d: d, fill: 'url(#' + gid + ')' }, body);
-      for (var k = 0; k < 3; k++) {
-        var hx = x + 6 + k * 5;
-        el('path', { d: 'M' + hx + ' 20 C' + hx + ' ' + (L * .5) + ' ' + (hx + 1) + ' ' + (L * .75) + ' ' + (x + w / 2) + ' ' + (L - 20), stroke: '#fff', 'stroke-opacity': .16 - k * .03, 'stroke-width': 1, fill: 'none' }, body);
-      }
-      el('rect', { x: x + 1, y: 6, width: w - 2, height: 12, rx: 4, fill: '#B0436A' }, sw);
-      el('rect', { x: x + 1, y: 6, width: w - 2, height: 4, rx: 2, fill: '#fff', 'fill-opacity': .18 }, sw);
-      var pick = function () {
-        if (!label) return;
-        label.querySelector('i').style.background = s[2];
-        label.querySelector('span').textContent = s[0] + (i === 8 ? ', цветные пряди от 200 ₽' : '');
-      };
-      g.addEventListener('mouseenter', pick);
-      g.addEventListener('click', pick);
-      g.addEventListener('focus', pick);
-    });
-    requestAnimationFrame(function () { requestAnimationFrame(function () { $('#hv').classList.add('is-ready'); }); });
-  }
-
   /* ---------- final strands ---------- */
   var fs = $('#finalStrands');
   if (fs) {
@@ -193,14 +144,6 @@
     range.style.setProperty('--p', ((st.n - 20) / 280 * 100) + '%');
     $('#removeCtl').classList.toggle('hide', st.mode !== 'ext');
     $$('#presets .chip').forEach(function (c) { c.classList.toggle('on', +c.dataset.n === st.n); });
-    // strands drawing
-    var bs = $('#billStrands'), cnt = Math.round(st.n / 10), html = '';
-    for (var i = 0; i < cnt + st.color; i++) {
-      var h = 34 + ((i * 53) % 30);
-      var pink = i >= cnt;
-      html += '<i style="height:' + h + 'px;animation-delay:' + (i * 12) + 'ms' + (pink ? ';background:linear-gradient(180deg,#B0436A,#ecb9c9)' : '') + '"></i>';
-    }
-    bs.innerHTML = html;
     var msg = 'Здравствуйте! Посчитала на сайте:\n' + lines.map(function (l) { return '• ' + l[0] + ': ' + fmt(l[1]) + ' ₽'; }).join('\n') + '\nИтого от ' + fmt(total) + ' ₽ за работу. Хочу записаться на консультацию.';
     $('#sendWa').href = WA + encodeURIComponent(msg.replace(/ /g, ' '));
   }
@@ -234,52 +177,29 @@
   }
 
   /* ---------- length ---------- */
-  var LEN = [
-    ['До плеч', 178], ['Ниже плеч', 228], ['По лопатки', 282], ['По талию', 338], ['По поясницу', 404]
-  ];
+  var LEN = ['До плеч', 'Ниже плеч', 'По лопатки', 'По талию', 'По поясницу'];
   var LROWS = [
     ['Окрашивание тон в тон', 'один оттенок по всей длине', [3500, 4500, 5500, 7000, 8500]],
     ['Кератиновое выпрямление', 'гладкость и блеск', [5000, 6000, 7000, 8500, 10000]],
     ['Ботокс для волос', 'плотность, меньше пушистости', [5000, 6000, 7000, 8500, 10000]],
     ['Коллаген и пилинг кожи головы', 'восстановление и чистая кожа головы', [3500, 4000, 4500, 6000, 7500]]
   ];
-  var hp = $('#hairPath'), marks = $('#lenMarks'), rowsEl = $('#lenRows'), lines = $('#lenLines');
-  var curY = LEN[2][1], li = 2;
-  function hair(Y) {
-    return 'M104 70 C98 18 202 18 196 70 C198 ' + (Y * .55) + ' 214 ' + (Y - 30) + ' 212 ' + Y + ' C190 ' + (Y + 10) + ' 172 ' + (Y + 4) + ' 150 ' + (Y + 13) + ' C128 ' + (Y + 4) + ' 110 ' + (Y + 10) + ' 88 ' + Y + ' C86 ' + (Y - 30) + ' 102 ' + (Y * .55) + ' 104 70Z';
-  }
-  function setLen(i, instant) {
-    li = i;
-    var from = curY, to = LEN[i][1], t0 = performance.now(), D = instant ? 1 : 700;
-    (function step(t) {
-      var p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
-      curY = from + (to - from) * e;
-      hp.setAttribute('d', hair(curY));
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
+  var marks = $('#lenMarks'), rowsEl = $('#lenRows');
+  function setLen(i) {
     $$('button', marks).forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
     rowsEl.innerHTML = LROWS.map(function (r) {
       return '<div class="len__row"><div><b>' + r[0] + '</b><span>' + r[1] + '</span></div><span class="price">от ' + fmt(r[2][i]) + ' ₽</span></div>';
     }).join('');
   }
-  if (hp) {
-    LEN.forEach(function (l, i) {
-      el('line', { x1: 30, x2: 270, y1: l[1], y2: l[1] }, lines);
+  if (marks) {
+    LEN.forEach(function (length, i) {
       var b = document.createElement('button');
-      b.textContent = l[0];
-      b.style.top = (l[1] / 470 * 100) + '%';
+      b.type = 'button';
+      b.textContent = length;
       b.addEventListener('click', function () { setLen(i); });
       marks.appendChild(b);
     });
-    var widest = 0;
-    $$('button', marks).forEach(function (b) { widest = Math.max(widest, b.scrollWidth); });
-    marks.style.width = (widest + 8) + 'px';
-    $('.len__fig svg').addEventListener('click', function (e) {
-      var r = this.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * 470, best = 0;
-      LEN.forEach(function (l, i) { if (Math.abs(l[1] - y) < Math.abs(LEN[best][1] - y)) best = i; });
-      setLen(best);
-    });
-    setLen(2, true);
+    setLen(2);
   }
 
   /* ---------- gallery ---------- */
@@ -290,16 +210,50 @@
       $$('#gal figure').forEach(function (fig) { fig.classList.toggle('out', f !== 'all' && fig.dataset.c !== f); });
     });
   });
-  var lb = $('#lb');
+  var lb = $('#lb'), photo = $('.lb__photo', lb);
+  var galleryItems = [], galleryIndex = 0, swipeStart = null;
+  function showPhoto(index) {
+    galleryIndex = (index + galleryItems.length) % galleryItems.length;
+    var img = galleryItems[galleryIndex].querySelector('img');
+    photo.alt = img.alt;
+    photo.src = img.src;
+  }
   $$('#gal figure').forEach(function (fig) {
-    fig.addEventListener('click', function () {
-      var img = fig.querySelector('img');
-      lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt;
-      lb.classList.add('on');
+    $('button', fig).addEventListener('click', function () {
+      galleryItems = $$('#gal figure:not(.out)');
+      showPhoto(galleryItems.indexOf(fig));
+      lb.showModal();
+      if (lenis) lenis.stop();
     });
   });
-  lb.addEventListener('click', function () { lb.classList.remove('on'); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { lb.classList.remove('on'); closeMenu(); } });
+  $('.lb__prev', lb).addEventListener('click', function () { showPhoto(galleryIndex - 1); });
+  $('.lb__next', lb).addEventListener('click', function () { showPhoto(galleryIndex + 1); });
+  $('.lb__close', lb).addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb) lb.close();
+  });
+  lb.addEventListener('close', function () {
+    swipeStart = null;
+    if (lenis) lenis.start();
+  });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    showPhoto(galleryIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+  photo.addEventListener('touchstart', function (e) {
+    swipeStart = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  photo.addEventListener('touchcancel', function () { swipeStart = null; });
+  photo.addEventListener('touchend', function (e) {
+    if (!swipeStart) return;
+    var dx = e.changedTouches[0].clientX - swipeStart.clientX;
+    var dy = e.changedTouches[0].clientY - swipeStart.clientY;
+    swipeStart = null;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+      showPhoto(galleryIndex + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
 
   /* ---------- accordion ---------- */
   $$('.acc__q').forEach(function (q) {
@@ -322,6 +276,7 @@
   function closeMenu() {
     body.classList.remove('menu-open');
     burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Открыть меню');
     $('#mnav').setAttribute('aria-hidden', 'true');
     if (lenis) lenis.start();
   }
@@ -329,9 +284,21 @@
     var open = !body.classList.contains('menu-open');
     if (!open) return closeMenu();
     body.classList.add('menu-open');
+    $('#mnav').scrollTop = 0;
+    burger.setAttribute('aria-label', 'Закрыть меню');
     burger.setAttribute('aria-expanded', 'true');
     $('#mnav').setAttribute('aria-hidden', 'false');
     if (lenis) lenis.stop();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('menu-open')) {
+      closeMenu();
+      burger.focus();
+    }
+  });
+  matchMedia('(max-width:1020px)').addEventListener('change', function (e) {
+    if (!e.matches && body.classList.contains('menu-open')) closeMenu();
   });
 
   /* ---------- smooth scroll ---------- */
@@ -382,7 +349,7 @@
       var t = e.target;
       c.classList.toggle('is-img', !!t.closest('.gal figure'));
       c.classList.toggle('is-btn', !!t.closest('.btn, input, .range'));
-      c.classList.toggle('is-link', !t.closest('.btn') && !!t.closest('a, button, .strand, label'));
+      c.classList.toggle('is-link', !t.closest('.btn') && !!t.closest('a, button, label'));
     });
     document.addEventListener('mouseleave', function () { c.classList.remove('vis'); });
     (function loop() {
