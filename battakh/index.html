@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fae9e7">
+<title>Баттах | Экспресс-парикмахерская в Якутске</title>
+<meta name="description" content="Стрижки для всей семьи на Лермонтова, 94/2. Посмотрите цены, посчитайте стоимость визита и договоритесь о времени. Каждый день с 10:00 до 19:00.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Баттах">
+<meta property="og:title" content="Баттах | Экспресс-парикмахерская в Якутске">
+<meta property="og:description" content="Стрижки для всей семьи на Лермонтова, 94/2. Посмотрите цены, посчитайте стоимость визита и договоритесь о времени. Каждый день с 10:00 до 19:00.">
+<meta property="og:image" content="https://demo.aresagency.ru/battakh/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Баттах. Стрижки для всей семьи в Якутске">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js/leaflet.css"><script defer src="js/lenis.min.js"></script><script defer src="js/leaflet.js"></script><script defer src="script.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+</svg>
+<a class="skip" href="#top">К содержанию</a>
+<header class="head"><div class="wrap bar">
+ <a class="brand" href="#top"><img src="brand.svg" width="202" height="48" alt="Баттах"><span>экспресс-парикмахерская</span></a>
+ <nav class="nav" aria-label="Основное меню"><a href="#prices">Услуги и цены</a><a href="#color">Окрашивание</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+ <div class="bar-actions"><a class="phone" href="tel:+79050948059">+7 905 094-80-59</a>
+ <a class="messenger round" aria-label="WhatsApp" href="https://wa.me/79050948059?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%C2%AB%D0%91%D0%B0%D1%82%D1%82%D0%B0%D1%85%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B9%D1%82%D0%B8%3F" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg></a>
+ <a class="messenger round" aria-label="Telegram" href="https://t.me/+79050948059" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-tg"/></svg></a>
+ <button class="btn small dark book" aria-haspopup="dialog">Записаться <svg class="ico up" aria-hidden="true"><use href="#i-arrow"/></svg></button><button
+            id="burger"
+            class="burger"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mm"
+          >
+            <i></i><i></i>
+          </button></div>
+</div></header>
+<aside id="mm" class="mm" inert aria-label="Мобильное меню" data-lenis-prevent>
+ <nav><a href="#prices">Услуги и цены</a><a href="#color">Окрашивание</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+ <div class="mm-c"><div class="staff-phones"><a class="phone" href="tel:+79050948059">+7 905 094-80-59</a><span>Ежедневно с 10:00 до 19:00</span></div>
+ <p>Якутск, ул. Лермонтова, 94/2, 1 этаж</p><div class="pair"><a class="btn dark" href="https://t.me/+79050948059" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn" href="https://wa.me/79050948059?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%C2%AB%D0%91%D0%B0%D1%82%D1%82%D0%B0%D1%85%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B9%D1%82%D0%B8%3F" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></div></div>
+</aside>
+<div class="page-scroll">
+<main id="top">
+<section class="hero" data-ares-scene aria-labelledby="title">
+ <div class="album" role="group" aria-label="Стрижки и цены" aria-roledescription="карусель">
+  <div class="shot active"><img draggable="false" fetchpriority="high" src="img/bob.webp" width="1254" height="1254" alt="Образ с коротким тёмным каре"></div>
+  <div class="shot" aria-hidden="true"><img draggable="false" src="img/men.webp" width="887" height="887" alt="Короткая мужская стрижка с плавным переходом"></div>
+  <div class="shot" aria-hidden="true"><img draggable="false" src="img/kids.webp" width="887" height="887" alt="Детская стрижка с чёлкой"></div>
+  <div class="caption">
+   <a class="look" href="#women" aria-label="Женская стрижка, от 1 000 ₽. Перейти к ценам" aria-live="polite" aria-atomic="true"><span>Женская стрижка</span><strong>от 1 000 ₽</strong></a>
+   <div class="view-controls"><button class="round zoom" aria-label="Рассмотреть стрижку" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/><path class="vertical" d="M10 7v6"/></svg></button><div class="arrows"><button class="round prev" aria-label="Предыдущая стрижка"><svg class="ico back" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="round next" data-ares-preview aria-label="Следующая стрижка"><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+   <div class="meter" aria-hidden="true"><i></i></div>
+  </div>
+ </div>
+ <div class="wrap intro"><div class="copy">
+  <a class="place" href="#contacts"><svg class="ico " aria-hidden="true"><use href="#i-pin"/></svg>Якутск, ул. Лермонтова, 94/2</a>
+  <h1 id="title">Стрижки для<br>всей семьи<svg class="heart" viewBox="0 0 90 82" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M36 73C26 57 -3 24 10 14C22 4 34 31 35 41C44 13 73 -6 81 8C91 27 43 61 32 76"/></svg></h1>
+  <p>Ежедневно с 10:00 до 19:00.<span class="walk-in">Хотите прийти без записи? <a href="tel:+79050948059">Позвоните</a>.</span></p>
+  <div class="pair"><button class="btn book" aria-haspopup="dialog"><svg class="ico " aria-hidden="true"><use href="#i-cal"/></svg>Записаться</button><a class="btn outline" href="#prices">Услуги и цены <svg class="ico down" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="proof">
+   <a href="#reviews"><b><svg class="ico " aria-hidden="true"><use href="#i-star"/></svg>4,9</b><span><span class="rating-name">Рейтинг в 2ГИС</span><small>307 отзывов<span class="rating-tail"> в 2ГИС</span></small></span></a>
+   <a href="https://2gis.ru/yakutsk/firm/70000001031666454" target="_blank" rel="noopener"><svg viewBox="0 0 60 54" class="award" aria-hidden="true" fill="currentColor"><g id="laurel"><path d="M24 49Q-6 32 16 7Q-3 32 24 49"/><path d="M12 13Q11 6 20 2Q19 9 12 13M8 21Q3 15 8 9Q11 14 8 21M7 29Q1 26 1 17Q7 21 7 29M10 37Q3 36 1 28Q9 31 10 37M16 44Q7 45 5 38Q13 39 16 44M25 49Q18 54 12 47Q19 46 25 49M9 22Q11 14 18 13Q15 19 9 22M9 30Q9 23 15 20Q15 26 9 30M12 37Q10 31 16 27Q16 34 12 37M17 42Q14 37 19 33Q20 39 17 42M24 47Q18 43 23 38Q26 43 24 47"/></g><use href="#laurel" transform="translate(60 0) scale(-1 1)"/><path d="M30 13l3.1 6.7 7.3 1-5.3 5.1 1.3 7.3-6.4-3.6-6.4 3.6 1.3-7.3-5.3-5.1 7.3-1z"/></svg><span>Лучшая парикмахерская<small>Премия 2ГИС 2026</small></span></a>
+  </div>
+ </div></div>
+</section>
+<section class="wrap section" id="prices"><h2>Сколько стоит стрижка</h2>
+<p class="lead">Добавьте стрижки для всей семьи, чтобы узнать общую сумму. Для двух одинаковых стрижек нажмите плюс дважды.</p>
+<div class="costs"><div class="rates"><article id="women"><h3>Женские стрижки</h3><div class="item" data-cost="1000" data-min="0" data-name="Женская, короткие волосы"><span>Короткие волосы</span><strong>1 000 ₽</strong>
+   <div class="step"><button class="minus" aria-label="Убрать стрижку «Женская, короткие волосы»" disabled><svg class="ico " aria-hidden="true"><use href="#i-minus"/></svg></button><span>0</span><button class="plus" aria-label="Добавить стрижку «Женская, короткие волосы»"><svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="item" data-cost="1500" data-min="0" data-name="Женская, средняя длина"><span>Средняя длина</span><strong>1 500 ₽</strong>
+   <div class="step"><button class="minus" aria-label="Убрать стрижку «Женская, средняя длина»" disabled><svg class="ico " aria-hidden="true"><use href="#i-minus"/></svg></button><span>0</span><button class="plus" aria-label="Добавить стрижку «Женская, средняя длина»"><svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="item" data-cost="2000" data-min="1" data-name="Женская, длинные волосы"><span>Длинные волосы</span><strong>от 2 000 ₽</strong>
+   <div class="step"><button class="minus" aria-label="Убрать стрижку «Женская, длинные волосы»" disabled><svg class="ico " aria-hidden="true"><use href="#i-minus"/></svg></button><span>0</span><button class="plus" aria-label="Добавить стрижку «Женская, длинные волосы»"><svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></article><article id="men"><h3>Мужские стрижки</h3><div class="item" data-cost="700" data-min="1" data-name="Мужская, модельная"><span>Модельная</span><strong>от 700 ₽</strong>
+   <div class="step"><button class="minus" aria-label="Убрать стрижку «Мужская, модельная»" disabled><svg class="ico " aria-hidden="true"><use href="#i-minus"/></svg></button><span>0</span><button class="plus" aria-label="Добавить стрижку «Мужская, модельная»"><svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="item" data-cost="600" data-min="1" data-name="Мужская, спортивная"><span>Спортивная</span><strong>от 600 ₽</strong>
+   <div class="step"><button class="minus" aria-label="Убрать стрижку «Мужская, спортивная»" disabled><svg class="ico " aria-hidden="true"><use href="#i-minus"/></svg></button><span>0</span><button class="plus" aria-label="Добавить стрижку «Мужская, спортивная»"><svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></div></div><div class="item" data-cost="200" data-min="0" data-name="Мужская, одной насадкой"><span>Одной насадкой</span><strong>200 ₽</strong>
+   <div class="step"><button class="minus" aria-label="Убрать стрижку «Мужская, одной насадкой»" disabled><svg class="ico " aria-hidden="true"><use href="#i-minus"/></svg></button><span>0</span><button class="plus" aria-label="Добавить стрижку «Мужская, одной насадкой»"><svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></article><article id="child"><h3>Детские стрижки</h3><div class="item" data-cost="600" data-min="0" data-name="Детская модельная"><span>Детская модельная</span><strong>600 ₽</strong>
+   <div class="step"><button class="minus" aria-label="Убрать стрижку «Детская модельная»" disabled><svg class="ico " aria-hidden="true"><use href="#i-minus"/></svg></button><span>0</span><button class="plus" aria-label="Добавить стрижку «Детская модельная»"><svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></div></div></article><p class="note">Цены из прайса от 11 сентября 2026 года. «От» означает минимальную цену. Точную сумму уточните у мастера до стрижки.</p>
+</div>
+<aside class="bill" id="bill">
+<div class="bill-top"><h3>Ваш визит</h3><button id="clear" hidden>Сбросить</button></div>
+<div aria-live="polite" aria-atomic="true"><ul id="selection"></ul>
+<p id="empty">Добавьте стрижки из прайса, чтобы увидеть общую сумму.</p>
+<div class="sum">Итого <strong id="total">0 ₽</strong></div></div>
+<a class="btn send" target="_blank" rel="noopener" href="https://wa.me/79050948059?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%C2%AB%D0%91%D0%B0%D1%82%D1%82%D0%B0%D1%85%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B9%D1%82%D0%B8%3F"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg>Записаться в WhatsApp</a>
+<small>Откроется чат с текстом сообщения. Время визита подтвердит мастер.</small>
+</aside></div>
+<a hidden class="mini" href="#bill">Ваш визит <strong></strong><svg class="ico down" aria-hidden="true"><use href="#i-arrow"/></svg></a></section>
+<section class="color" id="color"><div class="wrap split">
+ <img loading="lazy" width="1200" height="800" src="img/color.webp" alt="Оттенки прядей от шоколадного до медного и золотистого">
+ <div><h2>Сложное окрашивание</h2>
+ <p>Сфотографируйте волосы при дневном свете так, чтобы были видны корни и кончики. Подберите фото с оттенком, который вам нравится.</p><p>Пришлите оба снимка в WhatsApp и расскажите, когда в последний раз красили волосы. Обсудите с мастером цвет, стоимость и время визита.</p>
+ <a class="btn dark" target="_blank" rel="noopener" href="https://wa.me/79050948059?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%BB%D0%BE%D0%B6%D0%BD%D0%BE%D0%B5%20%D0%BE%D0%BA%D1%80%D0%B0%D1%88%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5.%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%B8%20%D0%B2%D0%BE%D0%BB%D0%BE%D1%81%20%D0%B8%20%D0%B6%D0%B5%D0%BB%D0%B0%D0%B5%D0%BC%D0%BE%D0%B3%D0%BE%20%D0%BE%D1%82%D1%82%D0%B5%D0%BD%D0%BA%D0%B0%3F"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg>Обсудить окрашивание</a></div>
+</div></section>
+<section class="section wrap reviews" id="reviews"><div class="row"><h2>«Ходим сюда уже<br>всей семьёй»</h2><div class="arrows"><button class="round prev" aria-label="Предыдущий отзыв"><svg class="ico back" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="round next"  aria-label="Следующий отзыв"><svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+<div class="track" tabindex="0" aria-label="Отзывы гостей" role="group"><figure><figcaption><span>Г</span><div>Галина Порядина<small>19 апреля 2026 · 2ГИС</small></div></figcaption><blockquote>Отличный мастер и настоящий профессионал! Ходим сюда уже всей семьей: и я, и муж, и дети. Огромный плюс, что мастер умеет найти подход к каждому и всегда понимает, какой результат нужен.</blockquote></figure><figure><figcaption><span>А</span><div>Ахмед Борисов<small>17 декабря 2025 · 2ГИС</small></div></figcaption><blockquote>Отличная парикмахерская. Постоянно стригусь здесь. Ребенка тоже вожу сюда. Друзьям тоже рекомендовал. Стригут быстро и профессионально.</blockquote></figure><figure><figcaption><span>О</span><div>Ольга Уон'ка<small>31 октября 2026 · 2ГИС</small></div></figcaption><blockquote>Как хотела стрижку так и получилась, спасибо большое ❤️ след раз тоже приду</blockquote></figure><figure><figcaption><span>T</span><div>Tuy .<small>24 июня 2026 · 2ГИС</small></div></figcaption><blockquote>все понравилось! пришла без записи, но предварительно уточнилась по телефону. мастер Лилия учла мои пожелания, постригли именно так как я хотела. я довольна и стрижка радует каждый день 😍✨</blockquote></figure><figure><figcaption><span>Д</span><div>Данил Адамов<small>4 сентября 2025 · 2ГИС</small></div></figcaption><blockquote>Приятный сервис, отличная стрижка, персонал профессиональный</blockquote></figure><figure><figcaption><span>A</span><div>A G<small>19 августа 2025 · 2ГИС</small></div></figcaption><blockquote>Мастер Лилия, спасибо Вам за качественную работу. Ушла довольная стрижкой - аккуратно, быстро и недорого. Отдельная благодарность за внимательное отношение. Еще вернусь)</blockquote></figure></div><div class="row"><a class="textlink" href="https://2gis.ru/yakutsk/firm/70000001031666454/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС <svg class="ico up" aria-hidden="true"><use href="#i-arrow"/></svg></a><span id="counter" aria-live="polite"></span></div></section>
+<section class="faq" id="faq"><div class="wrap split"><div><h2>Перед визитом</h2>
+<p>Собираетесь зайти сегодня? Позвоните, и мы подскажем, когда подойти.</p><a class="phone" href="tel:+79050948059">+7 905 094-80-59</a></div>
+<div class="questions"><article><h3><button aria-expanded="false" aria-controls="answer0">Можно прийти без записи?<svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="fold" id="answer0" inert><div><p>Перед выходом позвоните или <a href="https://wa.me/79050948059?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D1%81%D0%B5%D0%B3%D0%BE%D0%B4%D0%BD%D1%8F%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B9%D1%82%D0%B8%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83%20%D0%B1%D0%B5%D0%B7%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%3F" target="_blank" rel="noopener">напишите нам</a>. Уточним, свободен ли мастер и можно ли подойти без записи сегодня.</p></div></div></article><article><h3><button aria-expanded="false" aria-controls="answer1">Как записаться вместе с ребёнком?<svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="fold" id="answer1" inert><div><p>Выберите в прайсе взрослую и детскую стрижки. Напишите в WhatsApp, сколько лет ребёнку и когда вам удобно прийти вместе. Мастер согласует с вами время.</p></div></div></article><article><h3><button aria-expanded="false" aria-controls="answer2">Как объяснить, какую стрижку я хочу?<svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="fold" id="answer2" inert><div><p>Покажите мастеру фото, где хорошо видны форма и длина. Расскажите, что хочется сохранить и как вы обычно укладываете волосы дома.</p></div></div></article><article><h3><button aria-expanded="false" aria-controls="answer3">Как определить цену женской стрижки?<svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="fold" id="answer3" inert><div><p>Для коротких волос стрижка стоит 1 000 ₽, для средней длины 1 500 ₽, для длинных от 2 000 ₽. Если сомневаетесь, пришлите фото волос мастеру перед визитом.</p></div></div></article><article><h3><button aria-expanded="false" aria-controls="answer4">Как можно оплатить?<svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="fold" id="answer4" inert><div><p>Принимаем наличные и перевод с карты.</p></div></div></article><article><h3><button aria-expanded="false" aria-controls="answer5">Вы работаете в выходные?<svg class="ico " aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="fold" id="answer5" inert><div><p>Да, ждём вас и в субботу, и в воскресенье с 10:00 до 19:00. В праздничные дни уточните часы работы по телефону.</p></div></div></article></div></div></section>
+<section id="contacts" class="section wrap split"><div><h2>На Лермонтова, 94/2</h2>
+<p>Якутск, Сайсарский округ, 1 этаж.<br>От остановки «103-й квартал» около 150 м.</p>
+<div class="hours"><svg class="ico " aria-hidden="true"><use href="#i-clock"/></svg>Ежедневно с 10:00 до 19:00</div>
+<div class="hours"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg><a class="phone" href="tel:+79050948059">+7 905 094-80-59</a></div>
+<a class="btn dark" href="https://2gis.ru/yakutsk/firm/70000001031666454" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-pin"/></svg>Открыть в 2ГИС</a></div>
+<div class="mapbox">
+ <div id="map" role="region" aria-label="Карта проезда"></div>
+ <div class="map-error"><div><svg class="ico " aria-hidden="true"><use href="#i-bus"/></svg><span>103-й квартал</span></div><small>150 м пешком</small><div><svg class="ico " aria-hidden="true"><use href="#i-pin"/></svg><span>Баттах · 1 этаж</span></div>
+ <button class="textlink" id="showMap">Показать карту <svg class="ico " aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+</div></section>
+<section class="finish"><div class="wrap"><h2>Когда вам удобно?</h2><p>Напишите нам, чтобы выбрать время для стрижки.</p><div class="pair"><a class="btn dark" href="https://t.me/+79050948059" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-tg"/></svg>Telegram</a><a class="btn" href="https://wa.me/79050948059?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%C2%AB%D0%91%D0%B0%D1%82%D1%82%D0%B0%D1%85%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B9%D1%82%D0%B8%3F" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></div>
+<a class="big" href="#top" aria-label="Баттах, наверх"><img src="brand.svg" width="202" height="48" alt="Баттах"></a></div></section>
+</main>
+<footer><div class="wrap"><span>© Баттах, 2026</span><a href="politika.html">Политика обработки персональных данных</a><a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта</a></div></footer>
+</div>
+<dialog aria-labelledby="bookTitle" data-lenis-prevent>
+ <button class="round close" aria-label="Закрыть"><svg class="ico " aria-hidden="true"><use href="#i-x"/></svg></button>
+ <h2 id="bookTitle">Запись на стрижку</h2>
+ <p id="bookingInfo">Напишите или позвоните мастеру, чтобы выбрать время или уточнить, можно ли прийти без записи.</p>
+ <div class="booking-links"><a class="btn send" href="https://wa.me/79050948059?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%C2%AB%D0%91%D0%B0%D1%82%D1%82%D0%B0%D1%85%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BF%D0%BE%D0%B4%D0%BE%D0%B9%D1%82%D0%B8%3F" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+ <a class="btn dark tg" href="https://t.me/+79050948059" target="_blank" rel="noopener"><svg class="ico " aria-hidden="true"><use href="#i-tg"/></svg>Написать в Telegram</a>
+ <a class="btn outline" href="tel:+79050948059"><svg class="ico " aria-hidden="true"><use href="#i-phone"/></svg>+7 905 094-80-59</a></div>
+ <small>Ежедневно с 10:00 до 19:00 по Якутску</small>
+</dialog>
+</body></html>
+<!-- ares-demo-run=79e36f99586548009ab385f7124a6a52 -->
