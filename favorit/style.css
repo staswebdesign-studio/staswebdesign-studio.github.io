@@ -229,7 +229,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .ticket__sum span{font-size:15px;color:rgba(255,253,249,.7)}
 .ticket__sum b{font:400 44px/1 var(--serif);color:var(--paper)}
 .ticket__per{margin:0 0 30px;font-size:14px;color:rgba(255,253,249,.6);min-height:1.6em}
-.ticket__note a{text-decoration:underline;text-underline-offset:2px}
+.ticket__note a{color:rgba(255,253,249,.8)}
+.ticket__note a:hover{color:var(--sun)}
 .ticket__note{margin:14px 0 0;font-size:12.5px;color:rgba(255,253,249,.5);text-align:center}
 
 /* Путь */
@@ -306,7 +307,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .viewer__prev{left:12px}.viewer__next{right:12px}
 .viewer__caption{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));width:100%;margin:0;padding:0 20px;text-align:center;font-size:15px}
 .calc__form{overflow:clip}
-.gal figure{margin:0;border-radius:16px;overflow:hidden;break-inside:avoid;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;break-inside:avoid;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.gal figure.reveal:not(.in){transition:none}
 .gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s var(--ease)}
 .gal figure:hover img{transform:scale(1.04)}
 
@@ -380,11 +382,18 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .foot{background:var(--ink);color:rgba(255,253,249,.5);font-size:13px;border-top:1px solid var(--line-l)}
 .foot__in{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:26px;padding-bottom:30px;align-items:center}
 .foot__in p{margin:0}
-.foot__in>:not(.dev){font-size:clamp(14px,1vw,16px);line-height:1.5;color:rgba(255,253,249,.73)}
-.foot__in a:not(.dev){text-decoration:underline;text-underline-offset:3px}
+.doc + .foot .foot__in p{font-size:clamp(14px,1vw,16px);line-height:1.5;color:rgba(255,253,249,.73)}
+.foot--main .foot__in{justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.foot--main a{transition:color .25s}
+@media(min-width:1000px){
+  .foot--main{font-size:clamp(11px,1.09vw,13px)}
+}
+@media(max-width:999px){
+  .foot--main .foot__in{flex-direction:column;align-items:flex-start;text-wrap:balance}
+}
 @media(min-width:761px){.foot__in{row-gap:14px;padding-block:32px}}
 .foot a:hover{color:var(--paper)}
-.foot .dev{margin-left:auto}
+.doc + .foot .dev{margin-left:auto}
 
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--sun);color:var(--ink);display:none;place-items:center;box-shadow:0 14px 30px -10px rgba(21,23,58,.6);transition:transform .4s var(--ease),opacity .3s}
 .fab svg{width:26px;height:26px}
@@ -491,17 +500,17 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
   .cont__map{min-height:340px}
   .final__btns{grid-template-columns:1fr;width:100%;max-width:340px}
   .foot__in{flex-direction:column;align-items:flex-start;gap:10px;padding-block:24px max(18px,env(safe-area-inset-bottom))}
-  .foot .dev{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;margin-top:4px;border:1px solid rgba(255,253,249,.5);border-radius:99px;color:var(--paper)}
-  .final::before{background:radial-gradient(circle at 50% 57%,rgba(243,193,47,.27) 0%,rgba(243,193,47,.13) 25%,rgba(243,193,47,.04) 48%,transparent 72%)}
+  .doc + .foot .dev{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;margin-top:4px;border:1px solid rgba(255,253,249,.5);border-radius:99px;color:var(--paper);margin-left:0}
+  .foot--main .foot__in{padding-bottom:max(48px,env(safe-area-inset-bottom))}
+  .final::before{background:radial-gradient(ellipse 86% 46% at 50% 54%,rgba(243,193,47,.32),rgba(243,193,47,.17) 38%,rgba(243,193,47,.06) 70%,transparent 100%)}
   .final__btns .btn--sun{box-shadow:none}
-  .final__logo{margin-top:68px}
+  .final__logo{margin-top:clamp(100px,27vw,128px)}
   #who{display:flex;flex-wrap:nowrap;width:100%}
   #who button{flex:1;white-space:nowrap;padding:10px clamp(2px,1vw,8px);font-size:clamp(11.5px,3.35vw,14px)}
   .viewer__stage{inset:62px 0 74px}
   .viewer__prev,.viewer__next{width:40px;height:40px;background:rgba(21,23,58,.65)}
   .mnav__in{padding-bottom:max(20px,env(safe-area-inset-bottom))}
   .dance__list button{transition:background .28s,color .28s}
-  .foot .dev{margin-left:0}
   .fab{display:grid}
 }
 @media (orientation:landscape) and (max-height:520px) and (max-width:1180px){

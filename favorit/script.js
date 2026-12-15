@@ -220,14 +220,19 @@
   var more=document.getElementById('galleryMore');
   var viewer=document.getElementById('viewer'), stage=viewer.querySelector('.viewer__stage');
   var index=0, slideRequest=0, opener=null, swipe=null;
-  function renderGallery(animate){
+  function renderGallery(animate,refilter){
     matching=figures.filter(function(fig){return filter==='all'||fig.dataset.g===filter});
     function update(){
       figures.forEach(function(fig){
         var position=matching.indexOf(fig);
         var visible=position>=0 && position<shown;
-        if(visible && animate)appear(fig.querySelector('button'));
+        if(!visible || refilter)fig.classList.remove('in');
         fig.hidden=!visible;
+        if(!visible)io.unobserve(fig);
+        else if(!fig.classList.contains('in')){
+          fig.style.transitionDelay=(position%4)*45+'ms';
+          io.observe(fig);
+        }
       });
       more.hidden=matching.length<=pageSize;
       more.textContent=shown>=matching.length?'Свернуть':'Показать ещё';
@@ -236,6 +241,7 @@
     if(lenis)lenis.resize();
   }
   figures.forEach(function(fig){
+    fig.classList.add('reveal');
     var button=document.createElement('button');
     var image=fig.querySelector('img');
     button.type='button';
@@ -255,7 +261,7 @@
     b.addEventListener('click',function(){
       if(filter===b.dataset.f)return;
       document.querySelectorAll('#gFilter button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});
-      filter=b.dataset.f;shown=pageSize;renderGallery(true);
+      filter=b.dataset.f;shown=pageSize;renderGallery(true,true);
     });
   });
   more.addEventListener('click',function(){
