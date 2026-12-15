@@ -502,7 +502,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
   .foot__in{flex-direction:column;align-items:flex-start;gap:10px;padding-block:24px max(18px,env(safe-area-inset-bottom))}
   .doc + .foot .dev{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;margin-top:4px;border:1px solid rgba(255,253,249,.5);border-radius:99px;color:var(--paper);margin-left:0}
   .foot--main .foot__in{padding-bottom:max(48px,env(safe-area-inset-bottom))}
-  .final::before{background:radial-gradient(ellipse 86% 90% at 50% 0%,rgba(243,193,47,.32),rgba(243,193,47,.17) 38%,rgba(243,193,47,.06) 70%,transparent 100%)}
+  .final::before{background:radial-gradient(ellipse 94% 98% at 50% 0%,rgba(243,193,47,.28),rgba(243,193,47,.15) 38%,rgba(243,193,47,.05) 70%,transparent 100%)}
   .final__btns .btn--sun{box-shadow:none}
   .final__logo{margin-top:clamp(100px,27vw,128px)}
   #who{display:flex;flex-wrap:nowrap;width:100%}
