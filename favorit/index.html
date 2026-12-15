@@ -13,15 +13,16 @@
 <meta property="og:title" content="Фаворит: с первого шага до пьедестала">
 <meta property="og:description" content="Спортивные бальные танцы для детей с 4 лет и латина для взрослых на Шеронова, 6 в Хабаровске. Рейтинг 5,0 в 2ГИС.">
 <meta property="og:url" content="https://demo.aresagency.ru/favorit/">
-<meta property="og:image" content="https://demo.aresagency.ru/favorit/og.jpg?v=1">
+<meta property="og:image" content="https://demo.aresagency.ru/favorit/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Танцевальный центр «Фаворит», Хабаровск: пара в жёлтом платье на паркете">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image:alt" content="Танцевальный центр «Фаворит», Хабаровск: спортивные бальные танцы">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="img/hero-favorit.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/bona-nova-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="js/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -30,8 +31,7 @@
 <header class="hdr" id="hdr">
   <div class="hdr__in wrap">
     <a href="#top" class="logo" aria-label="Фаворит, на главную">
-      <span class="logo__word">Фаворит</span>
-      <span class="logo__sub">танцевальный центр</span>
+      <img src="img/logo.svg" alt="Фаворит, танцевальный центр" width="340" height="80">
     </a>
     <nav class="nav" aria-label="Меню">
       <a href="#napravleniya">Направления</a>
@@ -50,12 +50,12 @@
         <svg viewBox="0 0 24 24"><use href="#i-tg"/></svg>
       </a>
       <a class="btn btn--ink btn--sm hdr__cta" href="#podbor">Пробное занятие</a>
-      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+      <button class="burger" id="burger" aria-controls="mnav" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<div class="mnav" id="mnav" aria-hidden="true">
+<div class="mnav" id="mnav" data-lenis-prevent inert aria-hidden="true">
   <div class="mnav__in">
     <nav class="mnav__links">
       <a href="#napravleniya"><i>01</i>Направления</a>
@@ -101,7 +101,7 @@
 
     <div class="hero__stage">
       <figure class="hero__big" data-cursor="photo">
-        <img src="img/hero-pair.webp" alt="Пара «Фаворита» в жёлтом бальном платье танцует стандарт" width="1080" height="1129" fetchpriority="high">
+        <img src="img/hero-favorit.webp" alt="Пара «Фаворита» на паркете, партнёрша в жёлтом бальном платье" width="1122" height="1402" fetchpriority="high">
         <figcaption class="tag tag--sun">Сейчас: турниры</figcaption>
       </figure>
       <figure class="hero__small" data-cursor="photo">
@@ -179,10 +179,10 @@
       <div class="calc__form">
         <fieldset class="calc__row">
           <legend>Кто будет танцевать</legend>
-          <div class="seg" role="radiogroup" id="who">
-            <button type="button" class="on" data-who="kid">Ребёнок</button>
-            <button type="button" data-who="adult">Я сам(а)</button>
-            <button type="button" data-who="both">Ребёнок и я</button>
+          <div class="seg" role="group" aria-label="Кто будет танцевать" id="who">
+            <button type="button" class="on" data-who="kid" aria-pressed="true">Ребёнок</button>
+            <button type="button" data-who="adult" aria-pressed="false">Я сам(а)</button>
+            <button type="button" data-who="both" aria-pressed="false">Ребёнок и я</button>
           </div>
         </fieldset>
 
@@ -276,15 +276,15 @@
     </div>
     <div class="dance reveal">
       <div class="dance__side">
-        <div class="seg seg--prog" role="tablist">
-          <button type="button" class="on" data-prog="st">Стандарт</button>
-          <button type="button" data-prog="la">Латина</button>
+        <div class="seg seg--prog" role="group" aria-label="Танцевальная программа">
+          <button type="button" class="on" data-prog="st" aria-pressed="true">Стандарт</button>
+          <button type="button" data-prog="la" aria-pressed="false">Латина</button>
         </div>
         <ul class="dance__list" id="danceList"></ul>
       </div>
       <div class="dance__card">
         <figure class="dance__ph" data-cursor="photo">
-          <img id="danceImg" src="img/standard.webp" alt="Пара танцует стандарт" loading="lazy" width="1100" height="951">
+          <img id="danceImg" style="object-position:50% 24%" src="img/dance-waltz.webp" alt="Пара танцует стандарт" loading="lazy" width="967" height="1450">
         </figure>
         <div class="dance__info">
           <div class="beat"><span class="beat__dot" id="beat"></span><span class="beat__txt"><b id="dBpm">87</b> ударов в минуту</span></div>
@@ -298,6 +298,7 @@
         </div>
       </div>
     </div>
+    <a class="photo-credit" href="fotografii.html">Авторы фотографий</a>
   </div>
 </section>
 
@@ -357,27 +358,47 @@
         <span class="num">№&nbsp;06</span>
         <h2 class="h2">Наши на&nbsp;паркете</h2>
       </div>
-      <div class="seg seg--filter" id="gFilter">
-        <button type="button" class="on" data-f="all">Все</button>
-        <button type="button" data-f="t">Турниры</button>
-        <button type="button" data-f="z">В зале</button>
-        <button type="button" data-f="n">Награды</button>
+      <div class="seg seg--filter" id="gFilter" role="group" aria-label="Категории фотографий">
+        <button type="button" class="on" data-f="all" aria-pressed="true">Все</button>
+        <button type="button" data-f="t" aria-pressed="false">Турниры</button>
+        <button type="button" data-f="z" aria-pressed="false">В зале</button>
+        <button type="button" data-f="n" aria-pressed="false">Награды</button>
       </div>
     </div>
     <div class="gal" id="gal">
       <figure data-g="t" data-cursor="photo"><img src="img/stage-blue.webp" alt="Пара на турнире на фоне синего занавеса" loading="lazy" width="1100" height="1426"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/tournament-coral.webp" alt="Танцовщица в коралловом платье на паркете" loading="lazy" width="1440" height="2379"></figure>
       <figure data-g="z" data-cursor="photo"><img src="img/class-line.webp" alt="Дети отрабатывают руки в зале" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/duet-bw.webp" alt="Чёрно-белый снимок юной пары на паркете" loading="lazy" width="1280" height="2116"></figure>
       <figure data-g="n" data-cursor="photo"><img src="img/champions.webp" alt="Взрослые пары с медалями" loading="lazy" width="1100" height="1268"></figure>
-      <figure data-g="t" data-cursor="photo"><img src="img/stage-pink.webp" alt="Латина на турнире" loading="lazy" width="1100" height="1690"></figure>
+      <figure data-g="n" data-cursor="photo"><img src="img/regional-podium.webp" alt="Призёры чемпионата и первенства Хабаровского края" loading="lazy" width="1440" height="1785"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/stage-pink.webp?v=2" alt="Латина на турнире" loading="lazy" width="975" height="1613"></figure>
+      <figure data-g="n" data-cursor="photo"><img src="img/medals-team.webp" alt="Юные танцоры с дипломами и медалями" loading="lazy" width="1440" height="1339"></figure>
       <figure data-g="z" data-cursor="photo"><img src="img/smile.webp" alt="Девочки улыбаются на занятии" loading="lazy" width="1100" height="951"></figure>
+      <figure data-g="n" data-cursor="photo"><img src="img/studio-awards.webp" alt="Группа с медалями в зале центра" loading="lazy" width="1440" height="1004"></figure>
       <figure data-g="n" data-cursor="photo"><img src="img/cska-cup.webp" alt="Пара на Кубке ЦСКА «Вальс Победы»" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="n" data-cursor="photo"><img src="img/podium-pair.webp" alt="Пара с кубком на пьедестале" loading="lazy" width="960" height="1190"></figure>
       <figure data-g="z" data-cursor="photo"><img src="img/little-latin.webp" alt="Маленькая танцовщица в костюме для латины" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/standard.webp" alt="Пара в синем костюме исполняет стандарт" loading="lazy" width="1100" height="951" style="object-position:25% 50%"></figure>
       <figure data-g="t" data-cursor="photo"><img src="img/kneel.webp" alt="Пара в финальной позе на турнире" loading="lazy" width="1100" height="950"></figure>
+      <figure data-g="t" data-cursor="photo"><img src="img/hearts.webp" alt="Участники турнира «Фаворита»" loading="lazy" width="1100" height="951"></figure>
       <figure data-g="n" data-cursor="photo"><img src="img/khabarovsk-cup.webp" alt="Ученики «Фаворита» на кубке «Хабаровск»" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/first-lessons.webp" alt="Первые занятия в танцевальном центре" loading="lazy" width="1100" height="951"></figure>
       <figure data-g="t" data-cursor="photo"><img src="img/line-up.webp" alt="Юные танцоры в ряд перед выступлением" loading="lazy" width="1100" height="712"></figure>
-      <figure data-g="z" data-cursor="photo"><img src="img/kids-pair.webp" alt="Детская пара в зале" loading="lazy" width="1100" height="1690"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/kids-group.webp" alt="Детская группа «Фаворита» в зале" loading="lazy" width="1100" height="1268"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/kids-pair.webp?v=2" alt="Детская пара в зале" loading="lazy" width="975" height="1612"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/latina-team.webp" alt="Группа латины в зале" loading="lazy" width="1100" height="1268"></figure>
       <figure data-g="t" data-cursor="photo"><img src="img/latin-blue.webp" alt="Латина, синее платье" loading="lazy" width="1066" height="1383"></figure>
+      <figure data-g="z" data-cursor="photo"><img src="img/razryad.webp" alt="Ученики «Фаворита» в танцевальном зале" loading="lazy" width="1100" height="949"></figure>
     </div>
+    <div class="gal__actions"><button type="button" class="btn btn--line" id="galleryMore" aria-controls="gal">Показать ещё</button></div>
+    <dialog class="viewer" id="viewer" aria-label="Просмотр фотографий" data-lenis-prevent>
+      <button class="viewer__close" type="button" aria-label="Закрыть просмотр" autofocus>×</button>
+      <div class="viewer__stage"></div>
+      <button class="viewer__prev" type="button" aria-label="Предыдущая фотография">‹</button>
+      <button class="viewer__next" type="button" aria-label="Следующая фотография">›</button>
+      <p class="viewer__caption" aria-live="polite"></p>
+    </dialog>
   </div>
 </section>
 
@@ -435,14 +456,14 @@
       </div>
     </div>
     <div class="revs" id="revs">
-      <blockquote class="rev reveal"><p>Занимаюсь уже 6 лет, получил много медалей и кубков. Спасибо Арине Игоревне и Наталье Валерьевне, лучшие тренеры!</p><footer>Тимур <span>ученик, 2026</span></footer></blockquote>
-      <blockquote class="rev reveal"><p>Отличный клуб. Дочка занимается с удовольствием. На каждую тренировку бежит аж пятки сверкают.</p><footer>Анна <span>мама ученицы</span></footer></blockquote>
-      <blockquote class="rev reveal"><p>Лучший клуб города. Прекрасный тренерский состав, дружелюбная атмосфера, хорошо построены уроки. Хорошие руководители: видно, что это не просто бизнес, а любимое дело, в которое вкладывают душу.</p><footer>Искра</footer></blockquote>
-      <blockquote class="rev reveal"><p>Занимаемся 2 года индивидуально + в паре + растяжка, результатом довольны. Хороший тренерский состав, отзывчивые и вовлечённые, приятная атмосфера, удобное расписание и местоположение.</p><footer>Инна</footer></blockquote>
-      <blockquote class="rev reveal"><p>Сильнейший тренерский состав, очень качественные тренировки. Заинтересованные педагоги и руководители найдут подход к любому ребёнку и родителю. Низкий поклон!</p><footer>Александра</footer></blockquote>
-      <blockquote class="rev reveal"><p>Клуб очень хороший! Танцую в Фаворите уже 5 лет!</p><footer>Софа <span>ученица</span></footer></blockquote>
-      <blockquote class="rev reveal"><p>Ребёнок занимается два года, достойный результат, я довольна. Прекрасный сильный тренерский состав. Индивидуальный подход к каждому воспитаннику и родителю. Огромная благодарность!</p><footer>Ксения</footer></blockquote>
-      <blockquote class="rev reveal"><p>Хорошая школа. Отличные тренера. Сыну очень нравятся занятия.</p><footer>Екатерина <span>мама ученика</span></footer></blockquote>
+      <blockquote class="rev reveal"><div class="rev__rating" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></div><p>Занимаюсь уже 6 лет, получил много медалей и кубков. Спасибо Арине Игоревне и Наталье Валерьевне, лучшие тренеры!</p><footer>Тимур <span>ученик, 2026</span></footer></blockquote>
+      <blockquote class="rev reveal"><div class="rev__rating" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></div><p>Отличный клуб. Дочка занимается с удовольствием. На каждую тренировку бежит аж пятки сверкают.</p><footer>Анна <span>мама ученицы</span></footer></blockquote>
+      <blockquote class="rev reveal"><div class="rev__rating" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></div><p>Лучший клуб города. Прекрасный тренерский состав, дружелюбная атмосфера, хорошо построены уроки. Хорошие руководители: видно, что это не просто бизнес, а любимое дело, в которое вкладывают душу.</p><footer>Искра</footer></blockquote>
+      <blockquote class="rev reveal"><div class="rev__rating" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></div><p>Занимаемся 2 года индивидуально + в паре + растяжка, результатом довольны. Хороший тренерский состав, отзывчивые и вовлечённые, приятная атмосфера, удобное расписание и местоположение.</p><footer>Инна</footer></blockquote>
+      <blockquote class="rev reveal"><div class="rev__rating" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></div><p>Сильнейший тренерский состав, очень качественные тренировки. Заинтересованные педагоги и руководители найдут подход к любому ребёнку и родителю. Низкий поклон!</p><footer>Александра</footer></blockquote>
+      <blockquote class="rev reveal"><div class="rev__rating" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></div><p>Клуб очень хороший! Танцую в Фаворите уже 5 лет!</p><footer>Софа <span>ученица</span></footer></blockquote>
+      <blockquote class="rev reveal"><div class="rev__rating" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></div><p>Ребёнок занимается два года, достойный результат, я довольна. Прекрасный сильный тренерский состав. Индивидуальный подход к каждому воспитаннику и родителю. Огромная благодарность!</p><footer>Ксения</footer></blockquote>
+      <blockquote class="rev reveal"><div class="rev__rating" role="img" aria-label="Оценка 5 из 5"><span aria-hidden="true">★★★★★</span></div><p>Хорошая школа. Отличные тренера. Сыну очень нравятся занятия.</p><footer>Екатерина <span>мама ученика</span></footer></blockquote>
     </div>
     <a class="btn btn--line-light" href="https://2gis.ru/khabarovsk/firm/70000001035948915/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
   </div>
@@ -496,7 +517,7 @@
 
 <a class="fab" id="fab" href="https://wa.me/79142032199?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute;top:0;left:0" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -507,6 +528,6 @@
 
 <script src="js/lenis.min.js"></script>
 <script src="js/leaflet.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
