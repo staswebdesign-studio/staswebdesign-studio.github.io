@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff8e9">
+<title>ИнсАрт | Цирковая школа в Хабаровске</title>
+<meta name="description" content="Акробатика, воздушная гимнастика и жонглирование для детей от 4 лет и взрослых на Ленина, 37. Группы, цены и запись на пробное занятие.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ИнсАрт | Цирковая школа в Хабаровске">
+<meta property="og:description" content="Акробатика, воздушная гимнастика и жонглирование для детей от 4 лет и взрослых на Ленина, 37. Группы, цены и запись на пробное занятие.">
+<meta property="og:site_name" content="Цирковая школа ИнсАрт">
+<meta property="og:image" content="https://demo.aresagency.ru/insart/og.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Цирковая школа ИнсАрт в Хабаровске. Парная акробатика">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/golos-text-cyrillic-wght-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="img/06.webp" fetchpriority="high">
+<link rel="stylesheet" href="js/leaflet.css">
+<link rel="stylesheet" href="style.css">
+
+<script defer src="js/lenis.min.js"></script><script defer src="js/leaflet.js"></script><script defer src="script.js"></script>
+</head><body id="top">
+<svg width="0" height="0" style="position:absolute;top:0;left:0" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 1 1 8.32 4.6M20.4 3.6A11.8 11.8 0 0 0 1.85 17.83L.18 23.9l6.22-1.63a11.8 11.8 0 0 0 5.64 1.44h.01A11.8 11.8 0 0 0 20.4 3.6"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.24 1.06-.87 1.32-1.76.82l-4.86-3.58-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.02-8.15c.39-.35-.09-.54-.6-.2L6.37 13.1l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.54L20.55 2.8c.87-.32 1.63.2 1.35 1.5z"/></symbol>
+<symbol id="i-place" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 23S3 14 3 10a9 9 0 1 1 18 0c0 4-9 13-9 13M12 6a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 12 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></svg>
+
+
+<a class="skip" href="#main">К содержанию</a>
+<header class="head"><div class="wrap bar">
+<a class="brand" translate="no" href="#top" aria-label="ИнсАрт, на главную"><img src="img/tent.svg" width="54" height="52" alt=""><span>ИнсАрт</span></a>
+<nav class="nav" aria-label="Основное меню"><a href="#directions">Направления</a><a href="#prices">Цены</a><a href="#schedule">Расписание</a><a href="#photos">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<div class="bar-actions"><a class="phone" href="tel:+79242163343">+7 924 216-33-43</a><a class="round " aria-label="WhatsApp" href="https://wa.me/79242163343" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-wa"/></svg></a><a class="round " aria-label="Telegram" href="https://t.me/grishin_iko" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-tg"/></svg></a><button type="button" class="btn hot small" data-book aria-haspopup="dialog">Записаться<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button id="burger" class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mm"><i></i><i></i></button>
+</div></div></header>
+<aside id="mm" class="mm" inert aria-label="Мобильное меню" data-lenis-prevent>
+<nav><a href="#directions">Направления</a><a href="#prices">Цены</a><a href="#schedule">Расписание</a><a href="#photos">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<div class="mm-c"><div class="staff-phones"><a class="phone" href="tel:+79242163343">+7 924 216-33-43</a><span>С понедельника по субботу с 9:00 до 22:00</span></div>
+<div class="pair"><a class="btn " aria-label="WhatsApp" href="https://wa.me/79242163343" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn " aria-label="Telegram" href="https://t.me/grishin_iko" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-tg"/></svg>Telegram</a></div><p>Хабаровск, ул. Ленина, 37, 1 этаж</p></div>
+</aside>
+<div class="page-scroll"><main id="main">
+<section class="hero">
+<div class="wrap mast">
+<div class="intro">
+<a class="place" href="#contacts"><svg aria-hidden="true" class="icon"><use href="#i-place"/></svg>Хабаровск, ул. Ленина, 37</a>
+<h1 aria-label="Цирковая школа ИнсАрт">Цирковая<br>школа<br><span>ИнсАрт<svg viewBox="0 0 340 30" aria-hidden="true"><path d="M4 24Q123 -6 333 8Q339 9 336 12Q167 7 6 29Z M60 27Q170 9 301 15Q305 17 300 19Q169 19 60 30Z" fill="currentColor"/></svg></span></h1>
+<p>Акробатика<span>, воздушная гимнастика</span> и&nbsp;жонглирование для детей от&nbsp;4&nbsp;лет и&nbsp;взрослых.</p>
+<div class="pair"><button type="button" class="btn hot " data-book aria-haspopup="dialog">Пробное занятие<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><a class="btn" href="#prices">Группы и цены</a></div>
+<a class="rating" href="#reviews"><span class="stars" aria-hidden="true"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></span><b>5,0 в 2ГИС</b><span>32 оценки</span></a>
+</div>
+<figure class="stage" data-ares-scene aria-label="Номера школы" aria-roledescription="Карусель">
+<svg class="act" viewBox="0 0 640 620" role="img" aria-label="Акробатка стоит на плече и ладони партнёра">
+<defs>
+<clipPath id="ring"><circle cx="320" cy="313" r="242"/></clipPath>
+<clipPath id="rim"><path d="M0 0H640V340H560A242 242 0 0 1 80 340H0Z"/></clipPath>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<circle cx="320" cy="313" r="257" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="8 9"/>
+<g clip-path="url(#ring)">
+<circle class="light" cx="320" cy="313" r="242" fill="var(--blue)"/>
+<path class="ray" fill="white" opacity=".105" d="M320 313L320.00 55.00 364.80 58.92ZM320 313L408.24 70.56 449.00 89.57ZM320 313L485.84 115.36 517.64 147.16ZM320 313L543.43 184.00 562.44 224.76ZM320 313L574.08 268.20 578.00 313.00ZM320 313L574.08 357.80 562.44 401.24ZM320 313L543.43 442.00 517.64 478.84ZM320 313L485.84 510.64 449.00 536.43ZM320 313L408.24 555.44 364.80 567.08ZM320 313L320.00 571.00 275.20 567.08ZM320 313L231.76 555.44 191.00 536.43ZM320 313L154.16 510.64 122.36 478.84ZM320 313L96.57 442.00 77.56 401.24ZM320 313L65.92 357.80 62.00 313.00ZM320 313L65.92 268.20 77.56 224.76ZM320 313L96.57 184.00 122.36 147.16ZM320 313L154.16 115.36 191.00 89.57ZM320 313L231.76 70.56 275.20 58.92Z"/>
+<path d="M65 64H575V565H65Z" filter="url(#paper)" opacity=".23"/>
+</g>
+<g fill="var(--gold)"><path d="M90.64 159.53 109.98 181.64 138.10 173.14 123.05 198.37 139.82 222.49 111.18 215.97 93.42 239.37 90.77 210.12 63.03 200.47 90.03 188.90Z"/><path d="M520.73 408.22 521.70 425.68 538.00 432.00 521.70 438.32 520.73 455.78 509.68 442.22 492.77 446.69 502.25 432.00 492.77 417.31 509.68 421.78Z"/></g>
+<g fill="var(--red)"><path d="M65.05 409.42 72.32 420.54 85.45 418.50 77.13 428.85 83.12 440.71 70.70 435.99 61.27 445.36 61.92 432.08 50.10 426.01 62.93 422.53Z"/><path d="M569.25 330.55 574.14 355.25 598.65 360.99 576.67 373.27 578.78 398.36 560.31 381.24 537.10 391.01 547.67 368.15 531.21 349.10 556.21 352.09Z"/></g>
+<path d="M188 243Q205 245 206 265Q209 246 227 243Q209 241 207 220Q204 241 188 243M424 377Q444 380 446 405Q448 380 469 377Q448 375 446 349Q444 375 424 377M163 362Q173 362 175 376Q176 362 187 362Q176 360 175 348Q173 360 163 362" fill="var(--paper)"/>
+<g class="stamp" transform="rotate(12 514 122)">
+<path d="M514.00 46.00 525.75 55.39 539.99 50.58 547.82 63.42 562.85 63.78 565.82 78.52 579.82 84.00 577.56 98.87 588.85 108.80 581.64 122.00 588.85 135.20 577.56 145.13 579.82 160.00 565.82 165.48 562.85 180.22 547.82 180.58 539.99 193.42 525.75 188.61 514.00 198.00 502.25 188.61 488.01 193.42 480.18 180.58 465.15 180.22 462.18 165.48 448.18 160.00 450.44 145.13 439.15 135.20 446.36 122.00 439.15 108.80 450.44 98.87 448.18 84.00 462.18 78.52 465.15 63.78 480.18 63.42 488.01 50.58 502.25 55.39Z " fill="var(--gold)"/>
+<circle cx="514" cy="122" r="59" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="514" y="143" font-size="59" text-anchor="middle" font-weight="900" letter-spacing="-2" fill="currentColor">4+</text>
+</g>
+<g class="pose active" >
+ 
+ <g transform="translate(50 -113) scale(.91)">
+ <defs><path id="fig0" fill-rule="evenodd" clip-rule="evenodd" d="M 307 159 Q 321 143 334 152 Q 344 155 343 174 L 342 203 345 213 Q 355 216 358 224 Q 365 237 357 241 L 348 242 346 256 346 271 349 282 Q 356 304 359 332 L 365 351 388 408 Q 399 413 397 427 L 390 433 382 432 376 443 Q 362 450 350 451 L 309 456 293 458 288 473 288 489 282 507 281 528 283 551 274 554 277 570 269 589 264 625 Q 259 648 236 667 L 233 709 Q 237 718 229 733 Q 217 765 203 758 Q 195 756 209 722 L 214 714 213 699 194 708 Q 176 743 164 738 Q 157 735 166 713 L 174 699 Q 174 675 184 673 L 197 675 205 656 201 628 201 592 197 571 201 542 Q 179 526 165 495 Q 161 482 188 469 L 194 462 218 446 234 438 231 426 Q 215 422 215 410 Q 216 391 235 388 L 244 387 250 394 257 396 258 403 263 412 259 414 262 425 257 430 261 437 267 437 274 418 273 415 Q 276 384 282 360 L 285 303 289 281 286 266 293 241 281 211 Q 278 188 302 194 Z
+M 284 435 L 287 417 298 373 311 339 318 309 322 307 342 350 356 370 374 414 377 426 354 432 310 438 294 436 Z
+M 184 489 L 207 480 217 482 214 500 213 521 201 525 Z"/><clipPath id="cut0"><use href="#fig0" clip-rule="evenodd"/></clipPath></defs>
+ <use href="#fig0" fill="var(--paper)" stroke="var(--paper)" stroke-width="10" stroke-linejoin="round"/>
+ <image width="600" height="800" href="img/06.webp" clip-path="url(#cut0)"/>
+ </g></g><g class="pose" >
+ <path d="M399 58L419 552" stroke="var(--paper)" stroke-width="24" stroke-linecap="round"/><path d="M399 58L419 552" stroke="var(--ink)" stroke-width="14" stroke-linecap="round"/>
+ <g transform="translate(-69 -252) scale(1.27)">
+ <defs><path id="fig1" fill-rule="evenodd" clip-rule="evenodd" d="M 323 238 Q 324 221 337 225 Q 343 225 345 248 L 356 252 360 257 366 254 368 265 363 270 353 263 348 271 346 283 343 288 348 301 347 314 354 316 368 309 370 291 375 286 382 286 379 298 377 309 381 314 385 314 385 319 376 322 365 330 349 332 346 340 350 366 353 380 373 437 376 448 365 454 351 458 326 462 320 465 318 490 317 501 314 512 312 532 310 551 308 580 305 605 Q 312 626 302 630 L 292 631 296 608 289 544 289 526 278 510 262 497 243 482 224 466 214 463 205 453 204 431 Q 207 419 214 428 L 217 442 224 455 235 461 269 454 279 453 288 447 Q 280 439 285 429 Q 293 420 301 429 L 303 439 301 448 308 450 311 430 311 400 315 375 309 361 312 345 304 344 299 326 291 321 278 315 279 310 286 306 299 301 305 289 316 263 321 252 325 249 Z
+M 317 448 L 323 412 332 374 346 398 364 445 353 449 324 451 Z M 268 472 L 281 468 282 488 272 481 Z"/><clipPath id="cut1"><use href="#fig1" clip-rule="evenodd"/></clipPath></defs>
+ <use href="#fig1" fill="var(--paper)" stroke="var(--paper)" stroke-width="8" stroke-linejoin="round"/>
+ <image width="600" height="800" href="img/08.webp" clip-path="url(#cut1)"/>
+ </g></g><g class="pose" clip-path="url(#rim)">
+ 
+ <g transform="translate(88 -428) scale(1.33)">
+ <defs><path id="fig2" fill-rule="evenodd" clip-rule="evenodd" d="M 166 459 L 176 455 168 450 171 444 167 438 170 431 169 423 175 413 177 401 184 396 Q 192 378 216 388 L 223 393 232 397 241 413 244 423 241 438 236 450 226 464 226 470 Q 245 467 254 489 L 263 521 271 582 264 584 267 620 277 626 270 634 277 669 273 674 277 690 Q 301 734 308 764 L 297 769 Q 281 756 275 716 L 264 671 256 667 247 694 241 694 223 800 179 800 186 684 179 684 163 800 107 800 111 752 119 740 129 662 136 610 144 578 110 588 94 585 102 615 105 621 94 623 90 616 91 611 82 579 72 564 74 557 52 520 46 480 Q 50 473 60 480 L 70 493 83 550 86 558 82 518 74 476 78 463 94 462 99 499 94 544 96 566 108 565 117 570 124 565 130 509 Q 129 469 166 459 Z M 251 637 L 255 637 255 653 252 659 Z"/><clipPath id="cut2"><use href="#fig2" clip-rule="evenodd"/></clipPath></defs>
+ <use href="#fig2" fill="var(--paper)" stroke="var(--paper)" stroke-width="8" stroke-linejoin="round"/>
+ <image width="450" height="800" href="img/09.webp" clip-path="url(#cut2)"/>
+ </g></g><g stroke="var(--red)" fill="none" stroke-width="6" stroke-linecap="round">
+<path d="M272 61l-21 -19M294 45l-9 -27M316 33l3 -22"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke="var(--ink)" stroke-width="3.5"><path d="M450 531q25 -13 36 -28M461 542q32 -17 44 -38"/></g></svg>
+<figcaption class="controls"><button class="round back" type="button" data-move="-1" aria-label="Назад, номера школы"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><div aria-live="polite"><b id="actName">Парная акробатика</b><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div><button class="round next" type="button" data-ares-preview data-move="1" aria-label="Вперёд, номера школы"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button></figcaption>
+</figure>
+</div>
+<div class="strip" aria-hidden="true"><div><span>Акробатика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Воздушная гимнастика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Жонглирование</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Эквилибристика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Паркур</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Трикинг</span></div></div>
+</section>
+<section class="section wrap split" id="directions">
+<div><h2>Что хочется попробовать?</h2><p class="sub">Можно начать с кувырка на полу, взяться за булавы или подняться в воздух на полотнах.</p>
+<div class="folds"><article class="fold">
+<h3><button type="button" aria-controls="dir0" aria-expanded="true">Акробатика<span></span></button></h3>
+<div id="dir0" class="answer" ><div><p>От первых кувырков на полу до сальто вперёд и назад. В паре учимся держать равновесие и поддерживать партнёра.</p><button class="textlink" data-book aria-haspopup="dialog" data-interest="Акробатика">На пробное <svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><div class="poster"><img loading="lazy" src="img/03.webp" width="600" height="800" alt="Команда ИнсАрт с парной поддержкой и двумя стойками на предплечьях"><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg> Команда ИнсАрт</span></div></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="dir1" aria-expanded="false">Воздушная гимнастика<span></span></button></h3>
+<div id="dir1" class="answer" inert><div><p>Можно выбрать воздушное кольцо, полотна, ремни или трапецию. На кольце есть жёсткая опора, а на полотнах фигуры строятся за счёт обмоток тканью.</p><button class="textlink" data-book aria-haspopup="dialog" data-interest="Воздушная гимнастика">На пробное <svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><div class="poster"><img loading="lazy" src="img/04.webp" width="600" height="800" alt="Команда школы на стадионе"><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg> Команда ИнсАрт</span></div></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="dir2" aria-expanded="false">Жонглирование<span></span></button></h3>
+<div id="dir2" class="answer" inert><div><p>Подбрасываем булаву так, чтобы после оборота поймать её за ручку. С несколькими булавами учимся держать ритм бросков.</p><button class="textlink" data-book aria-haspopup="dialog" data-interest="Жонглирование">На пробное <svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><div class="poster"><img loading="lazy" src="img/09.webp" width="450" height="800" alt="Артистка с булавами"><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg> Булавы жонглёра</span></div></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="dir3" aria-expanded="false">Эквилибристика<span></span></button></h3>
+<div id="dir3" class="answer" inert><div><p>Здесь главное удержать равновесие. В школе можно попробовать ходьбу по канату и езду на моноцикле, велосипеде с одним колесом.</p><button class="textlink" data-book aria-haspopup="dialog" data-interest="Эквилибристика">На пробное <svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><div class="poster"><img loading="lazy" src="img/06.webp" width="600" height="800" alt="Баланс в паре"><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg> Баланс в паре</span></div></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="dir4" aria-expanded="false">Паркур и трикинг<span></span></button></h3>
+<div id="dir4" class="answer" inert><div><p>В паркуре учимся преодолевать препятствия, а в трикинге соединяем прыжки и вращения. В школе также есть боевая акробатика и спортивная гимнастика.</p><button class="textlink" data-book aria-haspopup="dialog" data-interest="Паркур и трикинг">На пробное <svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><div class="poster"><img loading="lazy" src="img/04.webp" width="600" height="800" alt="Команда школы на стадионе"><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg> Команда ИнсАрт</span></div></div></div>
+</article></div></div>
+<div class="poster"><img loading="lazy" src="img/03.webp" width="600" height="800" alt="Команда ИнсАрт с парной поддержкой и двумя стойками на предплечьях"><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg> Команда ИнсАрт</span></div>
+</section>
+<section class="school band"><div class="wrap split">
+<div class="snapshot"><img loading="lazy" src="img/02.webp" width="600" height="800" alt="Участники школы на Фестивале семьи"></div>
+<div><h2>На одной площадке с&nbsp;артистами</h2>
+<p>В «ИнсАрте» тренируются дети с&nbsp;четырёх лет и взрослые. Кто-то приходит за первым сальто, а кто-то уже выступает в цирке и ищет зал на время гастролей в Хабаровске.</p>
+<p>С тренерами можно обсудить конкретный трюк, подобрать реквизит и договориться об индивидуальных занятиях.</p>
+<a href="https://t.me/circus_insart" target="_blank" rel="noopener" class="textlink"><svg aria-hidden="true" class="icon"><use href="#i-tg"/></svg>Жизнь школы в Telegram<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a></div>
+</div></section>
+<section class="wrap section trial"><h2>Как попасть на&nbsp;пробное</h2>
+<div class="thirds"><div><h3>Выберите группу</h3><p>Для ребёнка подберите группу по возрасту. Для себя можно выбрать взрослую группу или занятие с тренером один на один.</p></div>
+<div><h3>Напишите тренеру</h3><p>Расскажите, чему хочется научиться и есть ли опыт. Согласуйте время и стоимость первого занятия. Спросите, что взять с собой.</p></div>
+<div><h3>Приходите в зал</h3><p>Дождитесь подтверждения записи. Мы на первом этаже дома 37 по улице Ленина, рядом с остановкой «Волочаевская».</p></div></div>
+<button type="button" class="btn hot " data-book aria-haspopup="dialog">Записаться на пробное<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+</section>
+<section class="blue block" id="prices"><div class="wrap section"><h2>Группы и цены</h2>
+<p class="sub">Укажите число участников в каждой группе. Расчёт для всей семьи по ценам из 2ГИС от&nbsp;8&nbsp;октября 2024&nbsp;года.</p>
+<div class="calc">
+<div class="price-list"><div class="price-row"><div><h3>Дошкольники 4+</h3><span>4 000&nbsp;₽</span></div>
+<div class="step" data-price="4000"><button type="button" data-step="-1" aria-label="Уменьшить количество, Дошкольники 4+">−</button>
+<output aria-label="Дошкольники 4+">1</output>
+<button type="button" data-step="1" aria-label="Увеличить количество, Дошкольники 4+">+</button></div></div><div class="price-row"><div><h3>Дети 7+</h3><span>6 000&nbsp;₽</span></div>
+<div class="step" data-price="6000"><button type="button" data-step="-1" aria-label="Уменьшить количество, Дети 7+">−</button>
+<output aria-label="Дети 7+">0</output>
+<button type="button" data-step="1" aria-label="Увеличить количество, Дети 7+">+</button></div></div><div class="price-row"><div><h3>Взрослые</h3><span>6 000&nbsp;₽</span></div>
+<div class="step" data-price="6000"><button type="button" data-step="-1" aria-label="Уменьшить количество, Взрослые">−</button>
+<output aria-label="Взрослые">0</output>
+<button type="button" data-step="1" aria-label="Увеличить количество, Взрослые">+</button></div></div><div class="ind"><h3>Индивидуальные занятия</h3><button type="button" class="textlink" data-book aria-haspopup="dialog" data-interest="Индивидуальные занятия">Обсудить с тренером<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button></div></div>
+<aside class="ticket">
+<header><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg> Ваши группы <svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></header>
+<div id="lines"></div><div class="total" aria-live="polite">Итого <b id="sum">4 000 ₽</b></div>
+<p>Спросите у тренера, актуальны ли цены, сколько занятий входит в стоимость и сколько стоит пробное занятие.</p>
+<a href="#schedule" class="btn hot">Выбрать день<svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+</aside>
+</div>
+</div></section>
+<section class="band" id="schedule"><div class="section wrap split">
+<div><h2>Часы работы</h2>
+<p class="hours">С 9:00 до 22:00</p><p>С понедельника по субботу, по предварительной записи. </p></div>
+<div class="when"><h3>Расписание вашей группы</h3>
+<p>Отметьте удобные дни. Тренер подскажет, когда занимается ваша группа, и согласует с вами время пробного занятия.</p>
+<div class="days" role="group" aria-label="Удобные дни"><button type="button" aria-pressed="false" data-day="Пн">Пн</button><button type="button" aria-pressed="false" data-day="Вт">Вт</button><button type="button" aria-pressed="false" data-day="Ср">Ср</button><button type="button" aria-pressed="false" data-day="Чт">Чт</button><button type="button" aria-pressed="false" data-day="Пт">Пт</button><button type="button" aria-pressed="false" data-day="Сб">Сб</button></div>
+<button type="button" class="btn hot ask" data-book aria-haspopup="dialog">Запросить расписание<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button></div>
+</div></section>
+<section class="wrap section gallery" id="photos">
+<div class="row"><h2>Фестиваль семьи</h2><div class="pager photo-pager"><button class="round back" type="button" data-move="-1" aria-label="Назад, фотографии"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><button class="round next" type="button"  data-move="1" aria-label="Вперёд, фотографии"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button></div></div>
+<div class="rail" id="album"><button type="button" aria-haspopup="dialog" data-photo="0" aria-label="Открыть фото. Команда школы на стадионе"><img loading="lazy" src="img/04.webp" style="object-position:center 50%" width="600" height="800" alt="Команда школы на стадионе"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="1" aria-label="Открыть фото. Артистка с булавами"><img loading="lazy" src="img/09.webp" style="object-position:center 85%" width="450" height="800" alt="Артистка с булавами"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="2" aria-label="Открыть фото. Парная поддержка"><img loading="lazy" src="img/05.webp" style="object-position:center 40%" width="600" height="800" alt="Парная поддержка"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="3" aria-label="Открыть фото. Акробаты на фестивале"><img loading="lazy" src="img/03.webp" style="object-position:center 43%" width="600" height="800" alt="Акробаты на фестивале"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="4" aria-label="Открыть фото. Пирамида втроём"><img loading="lazy" src="img/08.webp" style="object-position:center 50%" width="600" height="800" alt="Пирамида втроём"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="5" aria-label="Открыть фото. Команда с артисткой в красном"><img loading="lazy" src="img/02.webp" style="object-position:center 52%" width="600" height="800" alt="Команда с артисткой в красном"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="6" aria-label="Открыть фото. Баланс в паре"><img loading="lazy" src="img/06.webp" style="object-position:center 78%" width="600" height="800" alt="Баланс в паре"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button></div></section>
+<section class="reviews band" id="reviews"><div class="wrap section"><div class="row">
+<h2>«Уже научился делать сальто»</h2>
+<div class="rating"><span class="stars" aria-hidden="true"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></span><b>5,0 в 2ГИС</b><span>32 оценки</span></div></div>
+<div id="review-list"><blockquote><p>Вожу туда своего сына, он в восторге! Уже научился делать сальто…</p><footer><b>Apple User</b><small>11 октября 2024</small></footer></blockquote><blockquote><p>Опытный и классный тренер, отличная атмосфера, пришел что бы меня научили делать заднее сальто в итоге научился и заднее и переднее сальто делать. Все очень круто, рекомендую!!!</p><footer><b>Maxim Cergeev</b><small>16 ноября 2024</small></footer></blockquote><blockquote><p>Хотите попробовать в жизни что-то новое? Обязательно приходите на тренировку в цирковую студию InsArt! Крутая атмосфера превосходные тренера, там будет интересно как взрослым так и детям!</p><footer><b>Софья Василищенко</b><small>22 ноября 2019</small></footer></blockquote><blockquote><p>Классная цирковая студия, хорошие и опытные преподаватели. Атмосфера ништяк, дружная команда. Много различных реквизитов ремни, полотна, эквилибр, булавы и т.д., Всему научат покажут и расскажут…</p><footer><b>Дарья Михайлова-Спильная</b><small>5 декабря 2025</small></footer></blockquote><blockquote><p>Весь тренерский состав - люди отзывчивые, которые могут откликнутся на любую просьбу и помочь в любой ситуации!</p><footer><b>Юлия Безбородова</b><small>14 декабря 2025</small></footer></blockquote><blockquote><p>Ребята профессионалы своего дела! Атмосфера позитива, внимательности, доброжелательности каждый раз, к вам снова хочется приходить и работать над собой, каждая тренировка бальзам на душу и праздник для тела:)</p><footer><b>Каролина Багрий</b><small>3 декабря 2024</small></footer></blockquote></div>
+<div class="review-pager pager" hidden><button class="round back" type="button" data-move="-1" aria-label="Назад, отзывы"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><span aria-live="polite" class="review-index">1 / 6</span><button class="round next" type="button"  data-move="1" aria-label="Вперёд, отзывы"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button></div>
+<a class="textlink" href="https://2gis.ru/khabarovsk/firm/70000001035599788/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a>
+</div></section><section class="wrap section split faq"><div><h2>Что спрашивают до&nbsp;первой встречи</h2><a class="textlink" href="https://t.me/grishin_iko" target="_blank" rel="noopener">Задать вопрос в Telegram<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a></div><div class="folds"><article class="fold">
+<h3><button type="button" aria-controls="faq0" aria-expanded="true">Можно с четырёх лет?<span></span></button></h3>
+<div id="faq0" class="answer" ><div><p>Да, у нас есть группа для дошкольников от четырёх лет. Для детей от семи лет предусмотрена отдельная группа.</p></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="faq1" aria-expanded="false">А если я взрослый и раньше не занимался?<span></span></button></h3>
+<div id="faq1" class="answer" inert><div><p>Во взрослую группу приходят и за первым сальто. При записи скажите тренеру, что начинаете с нуля, и расскажите, что хочется попробовать.</p></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="faq2" aria-expanded="false">Обязательно выбирать снаряд заранее?<span></span></button></h3>
+<div id="faq2" class="answer" inert><div><p>Можно написать, что вам интересна воздушная гимнастика. Тренер расскажет про кольцо, трапецию, полотна и ремни, поможет определиться с выбором.</p></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="faq3" aria-expanded="false">Сколько стоит пробное занятие?<span></span></button></h3>
+<div id="faq3" class="answer" inert><div><p>Цены на этой странице относятся к групповым занятиям. В сообщение для тренера мы уже включили вопрос о стоимости пробного.</p></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="faq4" aria-expanded="false">Можно заниматься во время гастролей?<span></span></button></h3>
+<div id="faq4" class="answer" inert><div><p>Да, у нас тренируются артисты, которые приезжают в Хабаровск. Заранее обсудите с тренером, какое оборудование вам понадобится и когда вы свободны от репетиций.</p></div></div>
+</article><article class="fold">
+<h3><button type="button" aria-controls="faq5" aria-expanded="false">Как оплатить занятия?<span></span></button></h3>
+<div id="faq5" class="answer" inert><div><p>В школе принимаем наличные и перевод с карты. На сайте оплачивать ничего не нужно.</p></div></div>
+</article></div></section>
+<section class="wrap split contacts" id="contacts">
+<div><h2>Ждём на&nbsp;Ленина,&nbsp;37</h2><p>Хабаровск, Центральный район, 1&nbsp;этаж. От&nbsp;остановки «Волочаевская» всего 40&nbsp;метров.</p>
+<p>С понедельника по субботу с&nbsp;9:00 до&nbsp;22:00<br>По предварительной записи</p>
+<a class="phone" href="tel:+79242163343">+7 924 216-33-43</a><div class="pair"><a class="btn " aria-label="WhatsApp" href="https://wa.me/79242163343" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn " aria-label="Telegram" href="https://t.me/grishin_iko" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-tg"/></svg>Telegram</a></div>
+<a class="textlink" href="https://2gis.ru/khabarovsk/firm/70000001035599788" target="_blank" rel="noopener">Открыть в 2ГИС<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a></div>
+<div class="map-wrap"><div id="map" role="region" aria-label="Карта проезда"></div>
+<a class="map-error" href="https://www.openstreetmap.org/?mlat=48.473911&amp;mlon=135.078385#map=17/48.473911/135.078385" target="_blank" rel="noopener"><img height="64" width="68" src="img/tent.svg" alt="">Ленина, 37<span>Показать карту OpenStreetMap</span></a>
+</div>
+</section>
+<section class="blue final"><div class="wrap"><h2>Попробуем вместе?</h2><button type="button" class="btn hot " data-book aria-haspopup="dialog">Записаться на пробное<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<a href="#top" class="wordmark" aria-label="ИнсАрт, наверх"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>ИнсАрт<svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></a></div></section>
+</main>
+<footer class="blue foot"><div class="wrap"><span>© ИнсАрт, 2026</span><a href="politika.html">Политика обработки персональных данных</a><a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта</a></div></footer></div>
+<dialog id="booking" aria-labelledby="booktitle" data-lenis-prevent>
+<button type="button" class="close round" aria-label="Закрыть"><svg aria-hidden="true" class="icon"><use href="#i-cross"/></svg></button>
+<h2 id="booktitle">Пробное занятие</h2>
+<p>Выберите мессенджер и отправьте сообщение тренеру. Текст можно изменить в чате.</p>
+<blockquote id="message" tabindex="0"></blockquote><div class="pair"><a class="btn send" aria-label="WhatsApp" href="https://wa.me/79242163343" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn send" aria-label="Telegram" href="https://t.me/grishin_iko" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-tg"/></svg>Telegram</a></div>
+<div class="call">Или позвоните <a class="phone" href="tel:+79242163343">+7 924 216-33-43</a></div>
+<a href="politika.html" class="legal">Политика обработки персональных данных</a>
+</dialog>
+<dialog id="viewer" aria-label="Просмотр фотографий" data-lenis-prevent><button type="button" class="round close" aria-label="Закрыть"><svg aria-hidden="true" class="icon"><use href="#i-cross"/></svg></button>
+<img src="img/04.webp" alt="Команда школы на стадионе" width="600" height="800">
+<div class="pager" aria-live="polite"><button class="round back" type="button" data-move="-1" aria-label="Назад, фото крупно"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><span aria-live="polite"></span><button class="round next" type="button"  data-move="1" aria-label="Вперёд, фото крупно"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button></div>
+</dialog>
+</body></html>
+<!-- ares-demo-run=cb138cbfd75b44eca910055ec23c1dd5 -->
