@@ -686,7 +686,7 @@ html:has(dialog[open]){overflow:hidden}
 .contact-links{margin-top:16px;gap:12px}
 .contact-links .btn{width:auto;margin:0;padding:0 20px;min-height:50px}
 .finish .btn{background:white;color:var(--deep);box-shadow:0 8px 36px #60b6ff78;transition:box-shadow .3s,transform .25s}
-.finish .btn.dark{background:#1b58d8;color:white;border:1px solid #78adff}
+.finish .btn.dark{background:#1b58d8;color:white}
 .finish .btn:hover{box-shadow:0 7px 42px #99daffb0;transform:translateY(-3px)}
 footer a:hover{color:white}
 footer a:focus-visible,.finish a:focus-visible{outline-color:#a6d9ff}
