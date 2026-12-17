@@ -4,7 +4,7 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobileLayout = matchMedia('(max-width: 1000px)');
-const inlinePhotos = matchMedia('(max-width: 760px), (max-width: 1000px) and (orientation: portrait)');
+const stackedClasses = matchMedia('(max-width: 760px), (max-width: 1000px) and (orientation: portrait)');
 const pageScroll = $('.page-scroll');
 const waLink = (text) => 'https://wa.me/79242453160?text=' + encodeURIComponent(text);
 const rub = (value) => Math.round(value).toLocaleString('ru-RU') + ' ₽';
@@ -42,6 +42,7 @@ function setMenu(open, restore = false, focusFirst = true) {
   burger.setAttribute('aria-expanded', String(open));
   burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   if (open) {
+    menu.scrollTop = 0;
     lenis?.stop();
     if (focusFirst) menu.querySelector('a').focus({ preventScroll: true });
   } else {
@@ -108,49 +109,39 @@ window.addEventListener('popstate', (event) => {
   });
 });
 
-function toggleImage(list, active) {
-  list.forEach((image, index) => {
-    image.classList.toggle('active', index === active);
-    image.setAttribute('aria-hidden', String(index !== active));
-  });
-}
 function setupMarkets() {
   const buttons = $$('[data-market]');
-  const images = $$('[data-scenery]');
-  const gallery = $('.market-images');
-  function placePhotos() {
-    images.forEach((image) => {
-      if (inlinePhotos.matches) {
-        document.querySelector('#panel-' + image.dataset.scenery + ' > div').prepend(image);
-      } else if (image.parentElement !== gallery) {
-        gallery.append(image);
-      }
+  const goals = $$('[data-goal]');
+  function choose(index) {
+    buttons.forEach((button, i) => {
+      const active = i === index;
+      button.closest('article').classList.toggle('active', active);
+      button.setAttribute('aria-expanded', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).inert = !active;
+      goals[i].setAttribute('aria-pressed', String(active));
     });
+    $('#fit-choice').dataset.choice = index;
+    training[index].checked = true;
+    draft();
   }
-  placePhotos();
-  inlinePhotos.addEventListener('change', placePhotos);
-  buttons.forEach((button, index) =>
+  buttons.forEach((button, index) => {
     button.addEventListener('click', (event) => {
       if (button.getAttribute('aria-expanded') === 'true') return;
-      buttons.forEach((other) => {
-        const active = other === button;
-        other.closest('article').classList.toggle('active', active);
-        other.setAttribute('aria-expanded', String(active));
-        document.getElementById(other.getAttribute('aria-controls')).inert = !active;
-      });
-      toggleImage(images, index);
-      training[index].checked = true;
-      draft();
-      if(inlinePhotos.matches){
-        const container = $('.market-index');
-        if(container.getBoundingClientRect().top < $('.head').offsetHeight) {
-          const offset = Array.from(buttons).slice(0,index).reduce((n,b)=>n+b.offsetHeight+1,0);
-          window.scrollTo({top:scrollY+container.getBoundingClientRect().top+offset-$('.head').offsetHeight,
+      choose(index);
+      if (stackedClasses.matches) {
+        const top = $('.market-index').getBoundingClientRect().top - $('.head').offsetHeight;
+        if (top < 0) {
+          const offset = buttons.slice(0,index).reduce((n,b) => n + b.offsetHeight + 1, 0);
+          window.scrollTo({top:scrollY + top + offset,
             behavior: reduced.matches || !event.detail ? 'instant' : 'smooth'});
         }
       }
-    }),
-  );
+    });
+    goals[index].addEventListener('click', () => {
+      choose(index);
+      if (stackedClasses.matches) scrollToSection($('.market-index'));
+    });
+  });
 }
 
 function setupMap() {
@@ -208,48 +199,6 @@ function updateHead(){
 window.addEventListener('scroll',updateHead,{passive:true});
 updateHead();
 
-const spots=$$('.spot');
-const info=$('#detail');
-const details=[
-  ['Опорная ручка','Помогает держать равновесие на первых шагах.', '22% 46%', 5.2],
-  ['Кроссовки','Возьмите чистую пару для занятий в зале.', '69% 62%', 4.6],
-  ['Полотно батута','Пружинит под ногами даже при обычном шаге.', '37% 87%', 2.9]
-];
-let currentSpot=null;
-function showDetail(button,restore=false){
-  const previous=currentSpot;
-  currentSpot=button===currentSpot?null:button;
-  spots.forEach(s=>s.setAttribute('aria-expanded',String(currentSpot===s)));
-  info.hidden=!currentSpot;
-  if(!currentSpot){
-    if(restore)previous?.focus({preventScroll:true});
-    return;
-  }
-  const [title,description,focus,scale]=details[spots.indexOf(currentSpot)];
-  info.querySelector('strong').textContent=title;
-  info.querySelector('p').textContent=description;
-  info.style.setProperty('--origin', ['8%', '85%', '45%'][spots.indexOf(currentSpot)]);
-  info.style.setProperty('--magnify',scale * 100 + '%');
-  info.style.setProperty('--focus',focus);
-  if(!reduced.matches && !document.documentElement.classList.contains('keyboard')) {
-    const zoom=info.querySelector('.zoom');
-    zoom.getAnimations().forEach(animation=>animation.cancel());
-    zoom.animate([{transform:'scale(.94)',opacity:.6},{transform:'scale(1)',opacity:1}],
-      {duration:180,easing:'cubic-bezier(.23,1,.32,1)'});
-  }
-}
-spots.forEach(button=>button.addEventListener('click',()=>showDetail(button)));
-$('#detail .close').addEventListener('click',()=>showDetail(null,true));
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape' && currentSpot)showDetail(null,true);
-});
-document.addEventListener('click',e=>{
- if(currentSpot && !e.target.closest('.spot,#detail'))showDetail(null);
-});
-document.addEventListener('focusin',e=>{
- if(currentSpot && !e.target.closest('.spot,#detail'))showDetail(null);
-});
-
 const checklist=$$('.checklist input');
 function packed(){
  const count=checklist.filter(input=>input.checked).length;
@@ -266,6 +215,8 @@ function estimate(n){
 }
 function bookingText(program,days,times,n){
  const lines=['Здравствуйте! Хочу записаться на занятие в Life Balance. Направление «'+program+'».'];
+ if(program==='Детский джампинг')lines.push('Идёт ли сейчас набор в детскую группу?');
+ if(program==='Джампинг с силовой нагрузкой')lines.push('Проводите ли вы сейчас такие занятия?');
  if(days.length)lines.push('Удобные дни: '+days.join(', ')+'.');
  if(times.length)lines.push('Удобное время: '+times.map(t=>'с '+t).join(' или ')+'.');
  if(program==='Джампинг' && n>1)lines.push('Планирую '+n+' '+(n===4?'занятия':'занятий')+' в месяц. Ориентир по калькулятору '+estimate(n)+'.');
@@ -319,3 +270,231 @@ $('#quick .close').addEventListener('click',()=>quick.close());
 $('#quick .under').addEventListener('click',()=>{quick.close();lenis?.start()});
 quick.addEventListener('click',e=>{if(e.target===quick)quick.close()});
 quick.addEventListener('close',()=>lenis?.start());
+
+function setupRhythm() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  const panel = $('.rhythm');
+  const listen = $('#listen');
+  const tempo = $('#tempo');
+  const speeds = [100, 120, 140];
+  let audio, timer, index = 0, count = 0;
+  panel.hidden = false;
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    listen.setAttribute('aria-pressed', 'false');
+    listen.querySelector('span').textContent = 'Слушать ритм';
+  }
+  function beat() {
+    if (count >= 16) return stop();
+    const t = audio.currentTime;
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    const accent = count % 4 === 0;
+    tone.frequency.setValueAtTime(accent ? 360 : 620, t);
+    tone.frequency.exponentialRampToValueAtTime(accent ? 65 : 250, t + .07);
+    gain.gain.setValueAtTime(.001, t);
+    gain.gain.exponentialRampToValueAtTime(accent ? .23 : .09, t + .005);
+    gain.gain.exponentialRampToValueAtTime(.001, t + .16);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(t);
+    tone.stop(t + .17);
+    count++;
+    timer = setTimeout(beat, 60000 / speeds[index]);
+  }
+  listen.addEventListener('click', () => {
+    if (timer) return stop();
+    try {
+      audio ??= new Audio();
+      if (audio.state === 'suspended') audio.resume().catch(stop);
+      count = 0;
+      listen.setAttribute('aria-pressed', 'true');
+      listen.querySelector('span').textContent = 'Остановить';
+      beat();
+    } catch {
+      stop();
+      panel.hidden = true;
+    }
+  });
+  tempo.addEventListener('click', () => {
+    index = (index + 1) % speeds.length;
+    const bpm = speeds[index];
+    tempo.textContent = bpm + ' BPM';
+    tempo.setAttribute('aria-label', 'Сменить темп, сейчас ' + bpm + ' ударов в минуту');
+    panel.style.setProperty('--beat', 60 / bpm + 's');
+    count = 0;
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  window.addEventListener('pagehide', stop);
+  burger.addEventListener('click', stop);
+  $$('.quick-open').forEach(button => button.addEventListener('click', stop));
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) stop();
+  }).observe(panel);
+}
+setupRhythm();
+
+function setupCursor() {
+  const cursor = $('.cursor');
+  const enabled = matchMedia('(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference)');
+  let x, y, destX, destY, raf;
+  function follow() {
+    x += (destX - x) * .24;
+    y += (destY - y) * .24;
+    cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    raf = Math.abs(destX - x) + Math.abs(destY - y) > .3 ? requestAnimationFrame(follow) : null;
+  }
+  function hide() {
+    cancelAnimationFrame(raf);
+    raf = null;
+    cursor.classList.remove('visible');
+  }
+  document.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse') return;
+    destX = event.clientX;
+    destY = event.clientY;
+    if (!cursor.classList.contains('visible')) {
+      x = destX;
+      y = destY;
+      cursor.classList.add('visible');
+    }
+    cursor.classList.toggle('over', !!event.target.closest('button,a,label,.leaflet-marker-icon'));
+    if (!raf) follow();
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', hide);
+  enabled.addEventListener('change', hide);
+  window.addEventListener('blur', hide);
+  document.addEventListener('keydown', hide);
+}
+setupCursor();
+
+// The direct album link remains available even when 2GIS restricts cross-origin requests.
+const albumURL = 'https://api.photo.2gis.com/3.0/objects/70000001067123876/albums/all/media';
+function photoList(payload) {
+  const items = payload.result?.items || payload.items || [];
+  const photos = new Map();
+  for (const item of items) {
+    if (item.type === 'video' || item.media_type === 'video') continue;
+    const data = item.photo || item.media || item;
+    const source = data.original_url || data.url || data.preview_url;
+    if (typeof source !== 'string') continue;
+    try {
+      const url = new URL(source, albumURL);
+      if (url.protocol !== 'https:' || !/(^|\.)2gis\.(com|ru)$/i.test(url.hostname)) continue;
+      // Prefer featured entries and larger originals. Keep album order for ties.
+      const quality = Math.min(1600, Number(data.width) || 0, Number(data.height) || 0);
+      photos.set(url.href, (item.is_primary ? 2000 : 0) + quality);
+    } catch { /* Ignore invalid media entries. */ }
+  }
+  return [...photos.keys()].sort((a,b) => photos.get(b) - photos.get(a));
+}
+
+function setupGallery(urls) {
+  const grid = $('.photo-grid');
+  const more = $('#more-photos');
+  const dialog = $('#viewer');
+  const photo = dialog.querySelector('img');
+  const viewport = $('.view-photo');
+  const zoom = $('#zoom');
+  let shown = 0, current = 0, startX, startY;
+  const failed = new Set();
+  function setZoom(on) {
+    viewport.classList.toggle('zoomed', on);
+    zoom.setAttribute('aria-pressed', String(on));
+    zoom.textContent = on ? 'Уменьшить' : 'Увеличить';
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+  }
+  function show(index) {
+    const step = index < current ? -1 : 1;
+    if (failed.size === urls.length) {
+      if (dialog.open) dialog.close();
+      return;
+    }
+    current = (index + urls.length) % urls.length;
+    while (failed.has(current)) current = (current + step + urls.length) % urls.length;
+    setZoom(false);
+    photo.src = urls[current];
+    photo.alt = 'Life Balance, фото ' + (current + 1);
+    const position = current + 1 - [...failed].filter(i => i < current).length;
+    $('#photo-count').textContent = position + ' / ' + (urls.length - failed.size);
+    for (const step of [-1, 1]) {
+      const preload = new Image();
+      preload.src = urls[(current + step + urls.length) % urls.length];
+    }
+  }
+  function addBatch() {
+    const end = Math.min(shown + 10, urls.length);
+    for (; shown < end; shown++) {
+      const index = shown;
+      const button = document.createElement('button');
+      const img = new Image();
+      button.setAttribute('aria-label', 'Открыть фото студии ' + (index + 1));
+      button.setAttribute('aria-haspopup', 'dialog');
+      img.alt = 'Life Balance, фото ' + (index + 1);
+      img.onload = () => {
+        grid.hidden = false;
+        $('.album-link').hidden = true;
+        more.hidden = shown === urls.length;
+      };
+      img.onerror = () => {
+        button.remove();
+        failed.add(index);
+        if (dialog.open && index === current) show(current + 1);
+        if (failed.size === shown && shown < urls.length) addBatch();
+        if (failed.size === urls.length) {
+          grid.hidden = true;
+          $('.album-link').hidden = false;
+          more.hidden = true;
+        }
+      };
+      img.src = urls[index];
+      button.append(img);
+      grid.append(button);
+      button.addEventListener('click', () => {
+        lenis?.stop();
+        dialog.showModal();
+        show(index);
+      });
+    }
+    more.hidden = grid.hidden || shown === urls.length;
+  }
+  more.addEventListener('click', addBatch);
+  $('#next').addEventListener('click', () => show(current + 1));
+  $('#prev').addEventListener('click', () => show(current - 1));
+  $('#next').hidden = $('#prev').hidden = urls.length < 2;
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => lenis?.start());
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  zoom.addEventListener('click', () => setZoom(!viewport.classList.contains('zoomed')));
+  photo.addEventListener('click', () => zoom.click());
+  viewport.addEventListener('touchstart', e => {
+    startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    startY = e.touches[0].clientY;
+  }, {passive:true});
+  viewport.addEventListener('touchend', e => {
+    if (startX == null || viewport.classList.contains('zoomed')) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  }, {passive:true});
+  addBatch();
+}
+const galleryObserver = new IntersectionObserver(async ([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  try {
+    const response = await fetch(albumURL + '?page_size=53&locale=ru_RU', {
+      credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(7000)
+    });
+    if (!response.ok) return;
+    const urls = photoList(await response.json());
+    if (urls.length) setupGallery(urls);
+  } catch { /* The album still opens directly on 2GIS. */ }
+}, {rootMargin:'500px'});
+galleryObserver.observe($('#gallery'));
