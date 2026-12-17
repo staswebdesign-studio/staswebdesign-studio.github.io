@@ -448,42 +448,101 @@ for(const letter of $$('.wordmark button')){
 
 function setupEntrances(){
   if(reduced.matches || !Element.prototype.animate || !window.IntersectionObserver)return;
-  const ease = 'cubic-bezier(.25,.55,.3,1)';
-  // Prepare only elements below the fold. Never hide content already on screen.
-  const targets = $$('main h2,.fold,.split>.poster,.snapshot,.thirds>div,.price-row,.ticket,.when,.rail,#review-list,.contacts .pair,.final .btn,.wordmark button')
+
+  const ease = 'cubic-bezier(.22,.61,.26,1)';
+  const settle = 'cubic-bezier(.25,.75,.32,1.18)';
+  function play(el, frames, duration, delay=0, easing=ease){
+    el.animate(frames,{id:'entrance',duration,delay,easing,fill:'backwards'});
+  }
+
+  // Use individual transforms so the poster's tilt and the buttons' feedback survive.
+  function enter(el, index){
+    let from = {translate:'0 38px'};
+    let duration = 760;
+    let delay = 0;
+    let easing = ease;
+    if(el.matches('h2')){
+      from = {translate:'-26px 10px',rotate:'-1.5deg',scale:.94};
+    }else if(el.matches('.fold,.price-row')){
+      from = {translate:'-34px 0'};
+      duration = 650;
+      delay = Math.min(index,3)*65;
+    }else if(el.matches('.poster,.snapshot,.ticket')){
+      from = {translate:'0 54px',rotate:el.matches('.snapshot')?'7deg':'-8deg',scale:.86};
+      duration = 960;
+    }else if(el.matches('.thirds>div,.hours,.final .btn')){
+      from = {translate:'0 38px',scale:.83};
+      delay = index*105;
+      easing = settle;
+    }else if(el.matches('.wordmark button')){
+      from = {translate:'0 32%',rotate:index%2?'9deg':'-9deg',scale:.72};
+      duration = 820;
+      delay = index*80;
+      easing = settle;
+    }else if(el.matches('blockquote')){
+      from = {translate:'0 36px',scale:.92};
+      delay = (index%3)*85;
+      el.querySelectorAll('.stars svg').forEach((star,i)=>{
+        play(star,[{transform:'scale(.1) rotate(-65deg)',opacity:0},
+                   {transform:'scale(1) rotate(0deg)',opacity:1}],
+          440,delay+230+i*80,settle);
+      });
+    }else if(el.matches('.rail')){
+      // Keep the snap positions fixed while the photos come into view.
+      el.querySelectorAll('button:nth-child(-n+3)').forEach((card,i)=>{
+        play(card,[{translate:'0 42px'},{translate:'0 0'}],780,i*110);
+        play(card.querySelector('img'),[{scale:1.16},{scale:1}],1100,i*110);
+      });
+      from = {translate:'0 0'};
+    }else if(el.matches('.map-wrap')){
+      const pin = el.querySelector('.pin-label');
+      if(pin)play(pin,[{transform:'translateY(-54px) scale(.65)',opacity:0},
+                       {transform:'translateY(0) scale(1)',opacity:1}],700,320,settle);
+    }
+    play(el,[{...from,opacity:0},{translate:'0 0',rotate:'0deg',scale:1,opacity:1}],
+      duration,delay,easing);
+  }
+
+  // Hide only below-the-fold content, before the first scroll. Reveal once, inside the viewport.
+  const targets = $$('main h2,.fold,.split>.poster,.answer:not([inert]) .poster,.snapshot,.thirds>div,.price-row,.ticket,.hours,.when,.rail,#review-list blockquote,.contacts .pair,.map-wrap,.final .btn,.wordmark button')
     .filter(el=>el.getBoundingClientRect().top >= innerHeight);
   const reveal = el=>{
     entrances.unobserve(el);
     el.classList.remove('awaiting-entrance');
   };
+  const inset = Math.min(88,Math.round(innerHeight*.1));
   const entrances = new IntersectionObserver(entries=>{
-    let count=0;
+    const siblings = new Map();
     for(const entry of entries){
-      if(!entry.isIntersecting || !entry.target.classList.contains('awaiting-entrance'))continue;
       const el = entry.target;
+      if(!entry.isIntersecting || !el.classList.contains('awaiting-entrance'))continue;
       reveal(el);
-      if(instantFeedback() || entry.boundingClientRect.top < innerHeight * .35)continue;
-      const delay = Math.min(count++,3)*35;
-      const from = el.matches('.fold,.price-row') ? '-10px 0' : '0 14px';
-      el.animate([{opacity:0,translate:from},{opacity:1,translate:'0 0'}],
-        {duration:480,delay,easing:ease,fill:'backwards',id:'entrance'});
+      if(reduced.matches || entry.boundingClientRect.bottom <= 0)continue;
+      const index = siblings.get(el.parentElement) || 0;
+      siblings.set(el.parentElement,index+1);
+      enter(el,index);
     }
-  },{rootMargin:'0px 0px 36px'});
+  },{rootMargin:'0px 0px -'+inset+'px'});
   targets.forEach(el=>{
     el.classList.add('awaiting-entrance');
     entrances.observe(el);
   });
   document.addEventListener('focusin',event=>{
-    const target = event.target.closest('.awaiting-entrance');
-    if(target)reveal(target);
+    let el = event.target.closest('.awaiting-entrance');
+    while(el){
+      reveal(el);
+      el = el.parentElement.closest('.awaiting-entrance');
+    }
   });
   reduced.addEventListener('change',()=>{
     if(!reduced.matches)return;
     $$('.awaiting-entrance').forEach(reveal);
     document.getAnimations().filter(a=>a.id==='entrance').forEach(a=>a.cancel());
   });
-  $('.ray').animate([{rotate:'-20deg'},{rotate:'0deg'}],{duration:1000,easing:ease,id:'entrance'});
-  $('h1 svg').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
-    {duration:620,easing:ease,id:'entrance'});
+  play($('.ray'),[{rotate:'-36deg'},{rotate:'0deg'}],1250);
+  play($('h1 svg'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],670,100);
+  play($('.stamp'),[{transform:'translate(514px,122px) rotate(-24deg) scale(.4) translate(-514px,-122px)',opacity:0},
+                   {transform:'translate(514px,122px) rotate(12deg) scale(1) translate(-514px,-122px)',opacity:1}],
+    800,180,settle);
 }
 setupEntrances();
