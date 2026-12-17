@@ -18,9 +18,9 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/golos-text-cyrillic-wght-normal.woff2" crossorigin>
 <link rel="preload" as="image" href="img/06.webp" fetchpriority="high">
 <link rel="stylesheet" href="js/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 
-<script defer src="js/lenis.min.js"></script><script defer src="js/leaflet.js"></script><script defer src="script.js"></script>
+<script defer src="js/lenis.min.js"></script><script defer src="js/leaflet.js"></script><script defer src="script.js?v=2"></script>
 </head><body id="top">
 <svg width="0" height="0" style="position:absolute;top:0;left:0" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -36,7 +36,7 @@
 
 <a class="skip" href="#main">К содержанию</a>
 <header class="head"><div class="wrap bar">
-<a class="brand" translate="no" href="#top" aria-label="ИнсАрт, на главную"><img src="img/tent.svg" width="54" height="52" alt=""><span>ИнсАрт</span></a>
+<a class="brand" translate="no" href="#top" aria-label="ИнсАрт, на главную"><img src="img/tent.svg" width="54" height="52" alt=""><img class="lettering" src="img/insart.svg" width="602" height="154" alt="ИнсАрт"></a>
 <nav class="nav" aria-label="Основное меню"><a href="#directions">Направления</a><a href="#prices">Цены</a><a href="#schedule">Расписание</a><a href="#photos">Фото</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
 <div class="bar-actions"><a class="phone" href="tel:+79242163343">+7 924 216-33-43</a><a class="round " aria-label="WhatsApp" href="https://wa.me/79242163343" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-wa"/></svg></a><a class="round " aria-label="Telegram" href="https://t.me/grishin_iko" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-tg"/></svg></a><button type="button" class="btn hot small" data-book aria-haspopup="dialog">Записаться<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
 <button id="burger" class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mm"><i></i><i></i></button>
@@ -105,7 +105,8 @@ M 317 448 L 323 412 332 374 346 398 364 445 353 449 324 451 Z M 268 472 L 281 46
 <figcaption class="controls"><button class="round back" type="button" data-move="-1" aria-label="Назад, номера школы"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><div aria-live="polite"><b id="actName">Парная акробатика</b><span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div><button class="round next" type="button" data-ares-preview data-move="1" aria-label="Вперёд, номера школы"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button></figcaption>
 </figure>
 </div>
-<div class="strip" aria-hidden="true"><div><span>Акробатика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Воздушная гимнастика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Жонглирование</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Эквилибристика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Паркур</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Трикинг</span></div></div>
+<div class="strip"><div class="track" aria-hidden="true"><div class="loop"><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Акробатика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Воздушная гимнастика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Жонглирование</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Эквилибристика</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Паркур</span><span><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>Трикинг</span></div></div>
+<button type="button" class="pause" aria-label="Приостановить бегущую строку" hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button></div>
 </section>
 <section class="section wrap split" id="directions">
 <div><h2>Что хочется попробовать?</h2><p class="sub">Можно начать с кувырка на полу, взяться за булавы или подняться в воздух на полотнах.</p>
@@ -170,12 +171,65 @@ M 317 448 L 323 412 332 374 346 398 364 445 353 449 324 451 Z M 268 472 L 281 46
 <button type="button" class="btn hot ask" data-book aria-haspopup="dialog">Запросить расписание<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button></div>
 </div></section>
 <section class="wrap section gallery" id="photos">
-<div class="row"><h2>Фестиваль семьи</h2><div class="pager photo-pager"><button class="round back" type="button" data-move="-1" aria-label="Назад, фотографии"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><button class="round next" type="button"  data-move="1" aria-label="Вперёд, фотографии"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button></div></div>
-<div class="rail" id="album"><button type="button" aria-haspopup="dialog" data-photo="0" aria-label="Открыть фото. Команда школы на стадионе"><img loading="lazy" src="img/04.webp" style="object-position:center 50%" width="600" height="800" alt="Команда школы на стадионе"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="1" aria-label="Открыть фото. Артистка с булавами"><img loading="lazy" src="img/09.webp" style="object-position:center 85%" width="450" height="800" alt="Артистка с булавами"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="2" aria-label="Открыть фото. Парная поддержка"><img loading="lazy" src="img/05.webp" style="object-position:center 40%" width="600" height="800" alt="Парная поддержка"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="3" aria-label="Открыть фото. Акробаты на фестивале"><img loading="lazy" src="img/03.webp" style="object-position:center 43%" width="600" height="800" alt="Акробаты на фестивале"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="4" aria-label="Открыть фото. Пирамида втроём"><img loading="lazy" src="img/08.webp" style="object-position:center 50%" width="600" height="800" alt="Пирамида втроём"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="5" aria-label="Открыть фото. Команда с артисткой в красном"><img loading="lazy" src="img/02.webp" style="object-position:center 52%" width="600" height="800" alt="Команда с артисткой в красном"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button><button type="button" aria-haspopup="dialog" data-photo="6" aria-label="Открыть фото. Баланс в паре"><img loading="lazy" src="img/06.webp" style="object-position:center 78%" width="600" height="800" alt="Баланс в паре"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button></div></section>
+<div class="row"><h2>Жизнь школы</h2><div class="pager photo-pager"><button class="round back" type="button" data-move="-1" aria-label="Назад, фотографии"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><button class="round next" type="button"  data-move="1" aria-label="Вперёд, фотографии"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button></div></div>
+<div class="rail" id="album">
+<button type="button" aria-haspopup="dialog" data-photo="0" aria-label="Открыть фото. Команда школы на стадионе"><img loading="lazy" src="img/04.webp" style="object-position:center 50%" width="600" height="800" alt="Команда школы на стадионе"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="1" aria-label="Открыть фото. Артистка с булавами"><img loading="lazy" src="img/09.webp" style="object-position:center 85%" width="450" height="800" alt="Артистка с булавами"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="2" aria-label="Открыть фото. Воздушная гимнастка на полотнах"><img loading="lazy" src="img/circus-286.webp" style="object-position:62% center" width="800" height="571" alt="Воздушная гимнастка на полотнах"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="3" aria-label="Открыть фото. Двое учеников на воздушном кольце"><img loading="lazy" src="img/training-8.webp" width="1440" height="1785" alt="Двое учеников на воздушном кольце"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="4" aria-label="Открыть фото. Парная поддержка"><img loading="lazy" src="img/05.webp" style="object-position:center 40%" width="600" height="800" alt="Парная поддержка"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="5" aria-label="Открыть фото. Тренер помогает ученице на занятии"><img loading="lazy" src="img/training-24.webp" width="997" height="1395" alt="Тренер помогает ученице на занятии"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="6" aria-label="Открыть фото. Номер с красными крыльями в свете прожектора"><img loading="lazy" src="img/circus-285.webp" style="object-position:50% center" width="800" height="571" alt="Номер с красными крыльями в свете прожектора"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="7" aria-label="Открыть фото. Команда у красно-белого шапито"><img loading="lazy" src="img/circus-257.webp" style="object-position:50% center" width="600" height="800" alt="Команда у красно-белого шапито"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="8" aria-label="Открыть фото. Шпагат на синих полотнах"><img loading="lazy" src="img/training-26.webp" width="997" height="1395" alt="Шпагат на синих полотнах"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="9" aria-label="Открыть фото. Акробаты на фестивале"><img loading="lazy" src="img/03.webp" style="object-position:center 43%" width="600" height="800" alt="Акробаты на фестивале"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="10" aria-label="Открыть фото. Акробатическая пирамида на игровой площадке"><img loading="lazy" src="img/circus-218.webp" style="object-position:61% center" width="600" height="800" alt="Акробатическая пирамида на игровой площадке"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="11" aria-label="Открыть фото. Жонглирование булавами в зале"><img loading="lazy" src="img/training-37.webp" width="997" height="1395" alt="Жонглирование булавами в зале"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="12" aria-label="Открыть фото. Пирамида втроём"><img loading="lazy" src="img/08.webp" style="object-position:center 50%" width="600" height="800" alt="Пирамида втроём"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="13" aria-label="Открыть фото. Переворот на воздушных полотнах"><img loading="lazy" src="img/training-19.webp" width="997" height="1395" alt="Переворот на воздушных полотнах"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="14" aria-label="Открыть фото. Участники фестиваля на сцене с наградами"><img loading="lazy" src="img/circus-251.webp" style="object-position:50% center" width="600" height="800" alt="Участники фестиваля на сцене с наградами"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="15" aria-label="Открыть фото. Выпускники цирковой смены с дипломами"><img loading="lazy" src="img/circus-208.webp" style="object-position:50% center" width="600" height="800" alt="Выпускники цирковой смены с дипломами"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="16" aria-label="Открыть фото. Команда с артисткой в красном"><img loading="lazy" src="img/02.webp" style="object-position:center 52%" width="600" height="800" alt="Команда с артисткой в красном"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="17" aria-label="Открыть фото. Прогиб на воздушном кольце"><img loading="lazy" src="img/training-32.webp" width="997" height="1395" alt="Прогиб на воздушном кольце"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="18" aria-label="Открыть фото. Участники команды в кругу"><img loading="lazy" src="img/circus-249.webp" style="object-position:50% center" width="800" height="600" alt="Участники команды в кругу"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="19" aria-label="Открыть фото. Баланс в паре"><img loading="lazy" src="img/06.webp" style="object-position:center 78%" width="600" height="800" alt="Баланс в паре"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+<button type="button" aria-haspopup="dialog" data-photo="20" aria-label="Открыть фото. Акробатка на плече партнёра на стадионе"><img loading="lazy" src="img/circus-279.webp" style="object-position:50% center" width="600" height="800" alt="Акробатка на плече партнёра на стадионе"><svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
+</div></section>
 <section class="reviews band" id="reviews"><div class="wrap section"><div class="row">
 <h2>«Уже научился делать сальто»</h2>
 <div class="rating"><span class="stars" aria-hidden="true"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></span><b>5,0 в 2ГИС</b><span>32 оценки</span></div></div>
-<div id="review-list"><blockquote><p>Вожу туда своего сына, он в восторге! Уже научился делать сальто…</p><footer><b>Apple User</b><small>11 октября 2024</small></footer></blockquote><blockquote><p>Опытный и классный тренер, отличная атмосфера, пришел что бы меня научили делать заднее сальто в итоге научился и заднее и переднее сальто делать. Все очень круто, рекомендую!!!</p><footer><b>Maxim Cergeev</b><small>16 ноября 2024</small></footer></blockquote><blockquote><p>Хотите попробовать в жизни что-то новое? Обязательно приходите на тренировку в цирковую студию InsArt! Крутая атмосфера превосходные тренера, там будет интересно как взрослым так и детям!</p><footer><b>Софья Василищенко</b><small>22 ноября 2019</small></footer></blockquote><blockquote><p>Классная цирковая студия, хорошие и опытные преподаватели. Атмосфера ништяк, дружная команда. Много различных реквизитов ремни, полотна, эквилибр, булавы и т.д., Всему научат покажут и расскажут…</p><footer><b>Дарья Михайлова-Спильная</b><small>5 декабря 2025</small></footer></blockquote><blockquote><p>Весь тренерский состав - люди отзывчивые, которые могут откликнутся на любую просьбу и помочь в любой ситуации!</p><footer><b>Юлия Безбородова</b><small>14 декабря 2025</small></footer></blockquote><blockquote><p>Ребята профессионалы своего дела! Атмосфера позитива, внимательности, доброжелательности каждый раз, к вам снова хочется приходить и работать над собой, каждая тренировка бальзам на душу и праздник для тела:)</p><footer><b>Каролина Багрий</b><small>3 декабря 2024</small></footer></blockquote></div>
+<div id="review-list">
+<blockquote>
+<div class="stars" role="img" aria-label="5 из 5 звёзд"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></div>
+<p>Вожу туда своего сына, он в восторге! Уже научился делать сальто…</p>
+<footer><span class="avatar" aria-hidden="true">AU</span><div><b>Apple User</b><small>11 октября 2024</small></div></footer>
+</blockquote>
+<blockquote>
+<div class="stars" role="img" aria-label="5 из 5 звёзд"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></div>
+<p>Опытный и классный тренер, отличная атмосфера, пришел что бы меня научили делать заднее сальто в итоге научился и заднее и переднее сальто делать. Все очень круто, рекомендую!!!</p>
+<footer><span class="avatar" aria-hidden="true">MC</span><div><b>Maxim Cergeev</b><small>16 ноября 2024</small></div></footer>
+</blockquote>
+<blockquote>
+<div class="stars" role="img" aria-label="5 из 5 звёзд"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></div>
+<p>Хотите попробовать в жизни что-то новое? Обязательно приходите на тренировку в цирковую студию InsArt! Крутая атмосфера превосходные тренера, там будет интересно как взрослым так и детям!</p>
+<footer><span class="avatar" aria-hidden="true">СВ</span><div><b>Софья Василищенко</b><small>22 ноября 2019</small></div></footer>
+</blockquote>
+<blockquote>
+<div class="stars" role="img" aria-label="5 из 5 звёзд"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></div>
+<p>Классная цирковая студия, хорошие и опытные преподаватели. Атмосфера ништяк, дружная команда. Много различных реквизитов ремни, полотна, эквилибр, булавы и т.д., Всему научат покажут и расскажут…</p>
+<footer><span class="avatar" aria-hidden="true">ДМ</span><div><b>Дарья Михайлова-Спильная</b><small>5 декабря 2025</small></div></footer>
+</blockquote>
+<blockquote>
+<div class="stars" role="img" aria-label="5 из 5 звёзд"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></div>
+<p>Весь тренерский состав - люди отзывчивые, которые могут откликнутся на любую просьбу и помочь в любой ситуации!</p>
+<footer><span class="avatar" aria-hidden="true">ЮБ</span><div><b>Юлия Безбородова</b><small>14 декабря 2025</small></div></footer>
+</blockquote>
+<blockquote>
+<div class="stars" role="img" aria-label="5 из 5 звёзд"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></div>
+<p>Ребята профессионалы своего дела! Атмосфера позитива, внимательности, доброжелательности каждый раз, к вам снова хочется приходить и работать над собой, каждая тренировка бальзам на душу и праздник для тела:)</p>
+<footer><span class="avatar" aria-hidden="true">КБ</span><div><b>Каролина Багрий</b><small>3 декабря 2024</small></div></footer>
+</blockquote>
+</div>
 <div class="review-pager pager" hidden><button class="round back" type="button" data-move="-1" aria-label="Назад, отзывы"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><span aria-live="polite" class="review-index">1 / 6</span><button class="round next" type="button"  data-move="1" aria-label="Вперёд, отзывы"><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button></div>
 <a class="textlink" href="https://2gis.ru/khabarovsk/firm/70000001035599788/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a>
 </div></section><section class="wrap section split faq"><div><h2>Что спрашивают до&nbsp;первой встречи</h2><a class="textlink" href="https://t.me/grishin_iko" target="_blank" rel="noopener">Задать вопрос в Telegram<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a></div><div class="folds"><article class="fold">
@@ -203,13 +257,49 @@ M 317 448 L 323 412 332 374 346 398 364 445 353 449 324 451 Z M 268 472 L 281 46
 <a class="phone" href="tel:+79242163343">+7 924 216-33-43</a><div class="pair"><a class="btn " aria-label="WhatsApp" href="https://wa.me/79242163343" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn " aria-label="Telegram" href="https://t.me/grishin_iko" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#i-tg"/></svg>Telegram</a></div>
 <a class="textlink" href="https://2gis.ru/khabarovsk/firm/70000001035599788" target="_blank" rel="noopener">Открыть в 2ГИС<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a></div>
 <div class="map-wrap"><div id="map" role="region" aria-label="Карта проезда"></div>
-<a class="map-error" href="https://www.openstreetmap.org/?mlat=48.473911&amp;mlon=135.078385#map=17/48.473911/135.078385" target="_blank" rel="noopener"><img height="64" width="68" src="img/tent.svg" alt="">Ленина, 37<span>Показать карту OpenStreetMap</span></a>
+<a class="map-error" hidden href="https://www.openstreetmap.org/?mlat=48.473911&amp;mlon=135.078385#map=17/48.473911/135.078385" target="_blank" rel="noopener"><img height="64" width="68" src="img/tent.svg" alt="">Ленина, 37<span>Открыть в OpenStreetMap</span></a>
 </div>
 </section>
 <section class="blue final"><div class="wrap"><h2>Попробуем вместе?</h2><button type="button" class="btn hot " data-book aria-haspopup="dialog">Записаться на пробное<svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></button>
-<a href="#top" class="wordmark" aria-label="ИнсАрт, наверх"><svg aria-hidden="true" class="icon"><use href="#i-star"/></svg>ИнсАрт<svg aria-hidden="true" class="icon"><use href="#i-star"/></svg></a></div></section>
+<div class="wordmark" role="group" aria-label="ИнсАрт">
+<button type="button" aria-label="Оживить букву И" style="flex:104">
+<svg viewBox="0 -5 104 163" aria-hidden="true" fill="var(--paper)">
+<path fill-rule="evenodd" d="M3 22H32V84L67 22H96V126H67V65L32 126H3Z"/>
+<g class="bulbs" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.7"><circle cx="17.5" cy="34" r="5.7"/><circle cx="17.5" cy="54" r="5.7"/><circle cx="17.5" cy="74" r="5.7"/><circle cx="17.5" cy="94" r="5.7"/><circle cx="17.5" cy="114" r="5.7"/><circle cx="81.5" cy="34" r="5.7"/><circle cx="81.5" cy="54" r="5.7"/><circle cx="81.5" cy="74" r="5.7"/><circle cx="81.5" cy="94" r="5.7"/><circle cx="81.5" cy="114" r="5.7"/></g>
+</svg></button>
+<button type="button" aria-label="Оживить букву н" style="flex:98">
+<svg viewBox="0 -5 98 163" aria-hidden="true" fill="var(--paper)">
+<path fill-rule="evenodd" d="M4 42H31V72H63V42H90V126H63V94H31V126H4Z"/>
+<g class="swing"><path d="M10 24H84M15 24L31 83M79 24L63 83" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<path d="M12 24H82" stroke="var(--gold)" stroke-width="6" stroke-linecap="round"/>
+<path d="M24 83H70" stroke="var(--red)" stroke-width="9" stroke-linecap="round"/></g>
+</svg></button>
+<button type="button" aria-label="Оживить букву с" style="flex:91">
+<svg viewBox="0 -5 91 163" aria-hidden="true" fill="var(--paper)">
+<path fill-rule="evenodd" d="M86 65L62 75C55 54 29 59 29 84S55 114 62 93L86 103C73 142 2 137 2 84S73 26 86 65Z"/>
+<g class="juggle" stroke="var(--ink)" stroke-width="1.7"><circle cx="52" cy="84" r="7" fill="var(--red)"/><circle cx="70" cy="81" r="7" fill="var(--gold)"/><circle cx="87" cy="87" r="7" fill="var(--paper)"/></g>
+</svg></button>
+<button type="button" aria-label="Оживить букву А" style="flex:115">
+<svg viewBox="0 -5 115 163" aria-hidden="true" fill="var(--red)">
+<path fill-rule="evenodd" d="M0 126L37 22H72L109 126H77L72 108H36L31 126ZM42 86H66L54 47Z"/>
+<path d="M9 126L43 22H49L21 126ZM60 22H66L100 126H88Z" fill="var(--paper)"/>
+<path d="M54 23V1" stroke="var(--ink)" stroke-width="4"/><path class="flag" fill="var(--gold)" d="M54 0Q65 -4 75 1T98 1L90 9L96 16Q86 20 74 15T54 14Z"/>
+</svg></button>
+<button type="button" aria-label="Оживить букву р" style="flex:103">
+<svg viewBox="0 -5 103 163" aria-hidden="true" fill="var(--paper)">
+<path fill-rule="evenodd" d="M4 42H30V50C52 27 94 41 94 84C94 127 53 138 31 119V151H4ZM30 84C30 113 66 113 66 84C66 55 30 55 30 84Z"/>
+<g class="hoop"><circle cx="48" cy="84" r="31" fill="none" stroke="var(--red)" stroke-width="5"/>
+<path d="M48 40L51 49L61 53L51 56L48 66L45 56L35 53L45 49Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.4"/></g>
+<path class="spark" d="M48 68L52 79L64 80L55 87L58 99L48 92L38 99L41 87L32 80L44 79Z" fill="var(--gold)"/>
+</svg></button>
+<button type="button" aria-label="Оживить букву т" style="flex:91">
+<svg viewBox="0 -5 91 163" aria-hidden="true" fill="var(--paper)">
+<path fill-rule="evenodd" d="M2 42H88V68H59V126H31V68H2Z"/>
+<g class="diamonds" fill="var(--red)"><path d="M7 55L19 45L31 55L19 65Z"/><path d="M33 55L45 45L57 55L45 65Z"/><path d="M59 55L71 45L83 55L71 65Z"/><path d="M45 69L55 82L45 95L35 82Z"/><path d="M45 95L55 108L45 121L35 108Z"/></g>
+</svg></button>
+</div></div></section>
 </main>
-<footer class="blue foot"><div class="wrap"><span>© ИнсАрт, 2026</span><a href="politika.html">Политика обработки персональных данных</a><a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта</a></div></footer></div>
+<footer class="blue foot"><div class="wrap"><span>© ИнсАрт, 2026</span><a href="#top">Наверх ↑</a><a href="politika.html">Политика обработки персональных данных</a><a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта</a></div></footer></div>
 <dialog id="booking" aria-labelledby="booktitle" data-lenis-prevent>
 <button type="button" class="close round" aria-label="Закрыть"><svg aria-hidden="true" class="icon"><use href="#i-cross"/></svg></button>
 <h2 id="booktitle">Пробное занятие</h2>

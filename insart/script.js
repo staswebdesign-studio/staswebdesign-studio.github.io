@@ -154,7 +154,6 @@ function setupReviewSlider() {
 function setupMap() {
   const error = $('.map-error');
   if (!window.L) {
-    failedMap();
     error.hidden = false;
     return;
   }
@@ -169,7 +168,7 @@ function setupMap() {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   });
   let loaded = false;
-  const timer=setTimeout(()=>{if(!loaded)failedMap()},7000);
+  const timer=setTimeout(()=>{if(!loaded)error.hidden=false},7000);
   tile.on('tileload', () => {
     loaded = true;
     clearTimeout(timer);
@@ -178,14 +177,13 @@ function setupMap() {
   });
   tile.on('load', () => {
     error.hidden = loaded;
-    if(!loaded) failedMap();
   });
   tile.addTo(map);
   const icon = L.divIcon({
     className: '',
-    html: '<span class="pin-label">ИнсАрт</span>',
-    iconSize: [115, 38],
-    iconAnchor: [57, 48],
+    html: '<span class="pin-label"><img src="img/tent.svg" alt="" width="38" height="38">ИнсАрт</span>',
+    iconSize: [132, 50],
+    iconAnchor: [66, 60],
   });
   L.marker(coords, { icon, title: 'ИнсАрт' })
     .addTo(map)
@@ -376,21 +374,83 @@ $$('[data-photo]').forEach(b=>b.onclick=()=>{
 arrows(viewer,showPhoto);
 swipe($('#viewer img'),showPhoto);
 setupReviewSlider();
-const overlay=$('.map-error');
-function failedMap(){
-  overlay.hidden=false;
-  overlay.querySelector('span').textContent='Открыть в OpenStreetMap';
-}
-overlay.addEventListener('click',event=>{
-  event.preventDefault();
-  overlay.querySelector('span').textContent='Загружаем карту…';
-  setupMap();
-},{once:true});
+setupMap();
 
-const reveal=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){
-    reveal.unobserve(entry.target);
-    if(!instantFeedback()&&entry.boundingClientRect.top>100)appear(entry.target);
+function setupMarquee(){
+  const track = $('.track');
+  const copy = $('.loop').cloneNode(true);
+  copy.setAttribute('aria-hidden','true');
+  track.append(copy);
+  const button = $('.pause');
+  const motion = track.animate(
+    [{transform:'translateX(0)'},{transform:'translateX(-50%)'}],
+    {duration:26500, iterations:Infinity}
+  );
+  let paused = false;
+  let visible = false;
+  function sync(){
+    if(reduced.matches) motion.cancel();
+    else if(paused || !visible) motion.pause();
+    else motion.play();
   }
-});
-$$('.section h2,.school h2,.contacts h2').forEach(el=>reveal.observe(el));
+  button.hidden = false;
+  button.addEventListener('click',()=>{
+    paused = !paused;
+    button.setAttribute('aria-label',paused ? 'Продолжить бегущую строку' : 'Приостановить бегущую строку');
+    button.querySelector('path').setAttribute('d',paused ? 'M6 3L17 10 6 17Z' : 'M5 4h3v12H5zm7 0h3v12h-3z');
+    sync();
+  });
+  reduced.addEventListener('change',sync);
+  new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting;
+    sync();
+  }).observe($('.strip'));
+  sync();
+}
+setupMarquee();
+
+for(const letter of $$('.wordmark button')){
+  function play(){
+    if(reduced.matches || letter.classList.contains('playing'))return;
+    letter.classList.add('playing');
+    setTimeout(()=>letter.classList.remove('playing'),1300);
+  }
+  letter.addEventListener('pointerenter',play);
+  letter.addEventListener('click',play);
+  letter.addEventListener('focus',()=>{if(keyboard)play()});
+}
+
+function setupEntrances(){
+  if(reduced.matches || !Element.prototype.animate)return;
+  const ease = 'cubic-bezier(.18,.82,.26,1)';
+  const entrances = new IntersectionObserver(entries=>{
+    let count=0;
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      const el = entry.target;
+      entrances.unobserve(el);
+      if(instantFeedback() || entry.boundingClientRect.top < 60)continue;
+      const delay = Math.min(count++,4)*65;
+      const end = {opacity:1,translate:'0 0',scale:1,rotate:'0deg'};
+      const start = {opacity:0,translate:'0 26px'};
+      if(el.matches('h2')) Object.assign(start,{translate:'0 20px',rotate:'-2deg'});
+      if(el.matches('.snapshot,.poster,.ticket')){
+        Object.assign(start,{rotate:'-7deg',scale:.9,translate:'0 42px'});
+      }
+      if(el.matches('.fold,.price-row')) start.translate='-24px 0';
+      if(el.matches('blockquote,.thirds>div,.wordmark button')) start.scale=.88;
+      el.animate([start,end],{duration:660,delay,easing:ease,fill:'backwards'});
+      if(el.matches('blockquote')){
+        el.querySelectorAll('.stars svg').forEach((star,i)=>{
+          star.animate([{scale:0,rotate:'-65deg'},{scale:1.25,offset:.7},{scale:1,rotate:'0deg'}],
+            {duration:380,delay:delay+200+i*58,easing:ease,fill:'backwards'});
+        });
+      }
+    }
+  },{rootMargin:'0px 0px -4% 0px'});
+  $$('main h2,.fold,.split>.poster,.snapshot,.thirds>div,.price-row,.ticket,.when,[data-photo],blockquote,.contacts .pair,.final .btn,.wordmark button').forEach(el=>entrances.observe(el));
+  $('.ray').animate([{rotate:'-36deg'},{rotate:'0deg'}],{duration:1150,easing:ease});
+  $('h1 svg').animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
+    {duration:650,delay:120,easing:ease,fill:'backwards'});
+}
+setupEntrances();
