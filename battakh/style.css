@@ -671,10 +671,8 @@ html:has(dialog[open]){overflow:hidden}
 .marquee span:after{content:"";width:8px;height:8px;border-radius:50%;background:#a7d5ff}
 @keyframes run-line{to{transform:translateX(-50%)}}
 .marquee:hover .marquee__track{animation-play-state:paused}
-.cursor{position:fixed;left:0;top:0;z-index:100;width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:var(--blue);pointer-events:none;opacity:0;transition:scale .3s var(--ease),background .25s,opacity .25s}
-.cursor.on{opacity:1}
-.cursor.link{scale:3.6;background:#679cff66}
-.cursor.zoom{scale:5;background:#9bcbff77}
+.cursor{position:fixed;left:0;top:0;z-index:100;width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:var(--blue);pointer-events:none;opacity:0;transition:opacity .16s ease-out}
+.cursor.on:not(.link){opacity:1}
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor{display:none}}
 @media (prefers-reduced-motion:reduce){.marquee__track{animation:none}}
 .kid-tips{margin-top:30px;list-style:none;display:grid;gap:22px}
