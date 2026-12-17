@@ -23,7 +23,7 @@ function startScroll() {
     frame = requestAnimationFrame(tick);
   }
   frame = requestAnimationFrame(tick);
-  if (document.body.classList.contains('menu-open') || $('dialog').open) lenis.stop();
+  if (document.body.classList.contains('menu-open') || $('dialog[open]')) lenis.stop();
 }
 startScroll();
 reduced.addEventListener('change', startScroll);
@@ -41,6 +41,7 @@ function setMenu(open, restore = false, focusFirst = true) {
   burger.setAttribute('aria-expanded', String(open));
   burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   if (open) {
+    menu.scrollTop = 0;
     lenis?.stop();
     if (focusFirst) menu.querySelector('a').focus({ preventScroll: true });
   } else {
@@ -140,75 +141,132 @@ dialog.addEventListener('click', e => {
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
 });
 
+function swipe(element, navigate) {
+  let drag;
+  element.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || e.target.closest('button,a')) return;
+    drag = [e.clientX, e.clientY, e.pointerId, e.timeStamp];
+    element.setPointerCapture(e.pointerId);
+  });
+  element.addEventListener('pointercancel', () => drag = null);
+  element.addEventListener('pointerup', e => {
+    if (!drag || drag[2] !== e.pointerId) return;
+    const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+    const elapsed = e.timeStamp - drag[3];
+    drag = null;
+    const distance = Math.abs(dx);
+    if (distance > Math.abs(dy) * 1.35 && (distance > 36 || (distance > 18 && elapsed < 150))) {
+      navigate(dx < 0 ? 1 : -1);
+    }
+  });
+}
+
 function setupPortraits() {
-  const album = $('.album');
   const shots = $$('.shot');
   const looks = [
     ['Женская стрижка','от 1 000 ₽','#women'],
     ['Мужская модельная','от 700 ₽','#men'],
     ['Детская модельная','600 ₽','#child']
   ];
-  let active = 0;
-  let cut;
-  const zoom = $('.zoom');
-  function setDetail(on) {
-    album.classList.toggle('detail',on);
-    zoom.setAttribute('aria-pressed',String(on));
-    zoom.setAttribute('aria-label',on ? 'Вернуть общий план' : 'Рассмотреть стрижку');
+  let active = 0, requested = 0, changing = false;
+  async function change(by) {
+    requested = (requested + by + shots.length) % shots.length;
+    if (changing) return;
+    changing = true;
+    // Keep the previous image fully opaque until the new frame covers it.
+    while (active !== requested) {
+      const next = requested;
+      const old = shots[active], current = shots[next];
+      const image = current.querySelector('img');
+      try { await image.decode(); } catch {
+        if (!image.naturalWidth) {
+          requested = active;
+          break;
+        }
+      }
+      if (next !== requested) continue;
+      active = next;
+      const [label, price, id] = looks[active];
+      old.classList.add('leaving');
+      toggleImage(shots, active);
+      $('.look').href = id;
+      $('.look').setAttribute('aria-label', label + ', ' + price + '. Перейти к ценам');
+      $('.look span').textContent = label;
+      $('.look strong').textContent = price;
+      $('.meter i').style.transform = 'translateX(' + (active * 100) + '%)';
+      if (!reduced.matches && current.animate) {
+        animateIn($('.look'));
+        const fade = current.animate({opacity: [0, 1]}, {
+          duration: 550, easing: 'cubic-bezier(.37,0,.22,1)'
+        });
+        await fade.finished.catch(() => {});
+      }
+      old.classList.remove('leaving');
+    }
+    changing = false;
   }
-  zoom.addEventListener('click', () => setDetail(!album.classList.contains('detail')));
-  function change(by, keyboard) {
-    cut?.cancel();
-    setDetail(false);
-    const old = shots[active];
-    active = (active + by + shots.length) % shots.length;
-    const current = shots[active];
-    const [label, price, id] = looks[active];
-    shots.forEach(shot => shot.classList.remove('leaving'));
-    toggleImage(shots, active);
-    $('.look').href = id;
-    $('.look').setAttribute('aria-label', label + ', ' + price + '. Перейти к ценам');
-    $('.look span').textContent = label;
-    $('.look strong').textContent = price;
-    $('.meter i').style.transform = 'translateX(' + (active * 100) + '%)';
-    if (reduced.matches || keyboard) return;
-    old.classList.add('leaving');
-    const reveal = by > 0 ?
-      ['polygon(115% 0,115% 0,100% 100%,100% 100%)','polygon(0 0,115% 0,100% 100%,-15% 100%)'] :
-      ['polygon(0 0,0 0,-15% 100%,-15% 100%)','polygon(0 0,115% 0,100% 100%,-15% 100%)'];
-    cut = current.animate({clipPath:reveal},{duration:285,easing:'cubic-bezier(.22,.72,.2,1)'});
-    cut.onfinish = () => old.classList.remove('leaving');
-    animateIn($('.look'));
-  }
-  $('.album .prev').addEventListener('click', e => change(-1,e.detail===0));
-  $('.album .next').addEventListener('click', e => change(1,e.detail===0));
-  album.addEventListener('keydown', e => {
-    if (e.key === 'Escape') setDetail(false);
+  $('.album .prev').addEventListener('click', () => change(-1));
+  $('.album .next').addEventListener('click', () => change(1));
+  $('.album').addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
-      change(e.key === 'ArrowRight' ? 1 : -1,true);
+      change(e.key === 'ArrowRight' ? 1 : -1);
     }
   });
-  let drag;
-  album.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0 || e.target.closest('button,a')) return;
-    drag = [e.clientX,e.clientY,e.pointerId,e.timeStamp];
-    album.setPointerCapture(e.pointerId);
-  });
-  album.addEventListener('pointercancel', () => drag = null);
-  album.addEventListener('pointerup', e => {
-    if (!drag || drag[2] !== e.pointerId) return;
-    const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
-    const elapsed = e.timeStamp - drag[3];
-    drag = null;
-    if (Math.hypot(dx,dy)<7) setDetail(!album.classList.contains('detail'));
-    const distance = Math.abs(dx);
-    if (distance > Math.abs(dy)*1.35 && (distance > 36 || (distance > 18 && elapsed < 150))) {
-      change(dx < 0 ? 1 : -1, false);
-    }
-  });
+  swipe($('.album'), change);
 }
 setupPortraits();
+
+function setupPhotos() {
+  const viewer = $('#viewer');
+  const buttons = $$('[data-photo]');
+  const image = viewer.querySelector('img');
+  let index = 0;
+  image.draggable = false;
+  function display(step) {
+    index = (index + step + buttons.length) % buttons.length;
+    const source = buttons[index].querySelector('img');
+    image.src = source.src;
+    image.alt = source.alt;
+    viewer.querySelector('p').textContent = source.alt;
+    viewer.querySelector('small').textContent = (index + 1) + ' из ' + buttons.length;
+    animateIn(image);
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    index = i;
+    viewer.showModal();
+    lenis?.stop();
+    display(0);
+  }));
+  viewer.querySelector('.prev').addEventListener('click', () => display(-1));
+  viewer.querySelector('.next').addEventListener('click', () => display(1));
+  viewer.querySelector('.dismiss').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => lenis?.start());
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      display(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  swipe(viewer.querySelector('.frame'), display);
+}
+setupPhotos();
+
+function setupShades() {
+  const options = $$('.shades button');
+  const link = $('#color .btn');
+  const original = link.href;
+  const message = new URL(original).searchParams.get('text');
+  options.forEach(button => button.addEventListener('click', () => {
+    const selected = button.getAttribute('aria-pressed') !== 'true';
+    options.forEach(el => el.setAttribute('aria-pressed', String(el === button && selected)));
+    link.href = selected ? waLink(message + ' Мне нравится оттенок «' + button.textContent + '».') : original;
+  }));
+}
+setupShades();
 
 function calculate(items) {
   let minimum = false, total = 0;
@@ -238,8 +296,10 @@ function updateBill() {
     row.classList.toggle('chosen', !!qty);
   });
   const {lines,price,message} = calculate(items);
-  $('#selection').replaceChildren(...lines.map(parts => {
+  const selected = items.filter(item => item.qty);
+  $('#selection').replaceChildren(...lines.map((parts, index) => {
     const li = document.createElement('li');
+    li.append(selected[index].row.querySelector('.cut').cloneNode(true));
     for (const part of parts) {
       const span = document.createElement('span');
       span.textContent = part;
@@ -333,24 +393,11 @@ setupReviewSlider();
   );
 
 function setupMap() {
-  const error = $('.map-error');
-  const show = $('#showMap');
-  const fallback = () => {
-    const link = document.createElement('a');
-    link.href = 'https://www.openstreetmap.org/?mlat=62.026607&mlon=129.698161#map=18/62.026607/129.698161';
-    link.textContent = 'Открыть в OpenStreetMap';
-    link.className = 'textlink';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    show.replaceWith(link);
-  };
-  if (!window.L) return fallback();
-  show.disabled = true;
-  show.textContent = 'Загружаем карту…';
-  const coords = [62.026607,129.698161];
+  if (!window.L) return;
+  const coords = [62.026608,129.698142];
   const map = L.map('map', {
     scrollWheelZoom:false, dragging:!matchMedia('(pointer:coarse)').matches,
-    zoomAnimation:!reduced.matches,fadeAnimation:!reduced.matches,
+    zoomAnimation:!reduced.matches,fadeAnimation:!reduced.matches
   }).setView(coords,17);
   map.attributionControl.setPrefix(false);
   map.zoomControl.getContainer().querySelectorAll('a').forEach((a,i) => {
@@ -360,26 +407,22 @@ function setupMap() {
   const tile = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   });
-  let loaded = false;
-  const timer = setTimeout(() => { if (!loaded) fallback(); },7000);
-  tile.on('tileload', () => {
-    loaded = true;
-    clearTimeout(timer);
-    error.hidden = true;
+  // The local area plan stays visible even if the tile server is offline.
+  const area = $('.area');
+  $('#map').inert = true;
+  tile.once('tileload', () => {
+    area.hidden = true;
     $('#map').inert = false;
-  });
-  tile.on('load', () => {
-    if (!loaded) { clearTimeout(timer); fallback(); }
   });
   tile.addTo(map);
   const icon = L.divIcon({
-    className:'',html:'<span class="pin-label">Баттах</span>',
-    iconSize:[104,42],iconAnchor:[52,45],popupAnchor:[0,-44]
+    className:'brand-pin',html:'<span class="pin-label"><img src="brand.svg" alt="Баттах"></span>',
+    iconSize:[122,50],iconAnchor:[61,57],popupAnchor:[0,-54]
   });
   L.marker(coords,{icon,title:'Баттах'}).addTo(map).bindPopup('Баттах<br>ул. Лермонтова, 94/2, 1 этаж');
+  new ResizeObserver(() => map.invalidateSize({pan:false})).observe($('#map'));
 }
-$('#map').inert = true;
-$('#showMap').addEventListener('click',setupMap,{once:true});
+setupMap();
 
 if (!reduced.matches && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
@@ -390,5 +433,5 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
       }
     });
   },{threshold:.14});
-  $$('.color .wrap,.finish .wrap').forEach(el => reveal.observe(el));
+  $$('.color .wrap,.finish .wrap,.photos article,.reasons article').forEach(el => reveal.observe(el));
 }
