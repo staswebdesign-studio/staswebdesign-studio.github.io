@@ -23,7 +23,7 @@ function startScroll() {
   lenis?.destroy();
   lenis =
     !reduced.matches && !mobileLayout.matches && window.Lenis
-      ? new Lenis({ duration: 1.1, smoothWheel: true })
+      ? new Lenis({ lerp: .12, smoothWheel: true })
       : null;
   if (!lenis) return;
   function tick(time) {
@@ -98,7 +98,11 @@ function scrollToSection(target, instant = false) {
   let top = 0;
   for (let el = target; el && el !== container; el = el.offsetParent) top += el.offsetTop;
   top = Math.max(0, top - $('.head').offsetHeight);
-  if (lenis) lenis.scrollTo(top, { duration: .8, immediate: instant || keyboard, force: true });
+  if (lenis) lenis.scrollTo(top, {
+    duration: Math.min(1.15, .52 + Math.abs(top - scrollY) / 7500),
+    easing: t => t * t * (3 - 2 * t),
+    immediate: instant || keyboard, force: true
+  });
   else container.scrollTo({ top, behavior: instant || instantFeedback() ? 'instant' : 'smooth' });
 }
 window.addEventListener('popstate', (event) => {
@@ -195,7 +199,7 @@ function setupMap() {
     return element.animate(frames,{id:'change',duration:duration,easing:'cubic-bezier(.22,.8,.24,1)'});
   }
   function appear(element){
-    animateChange(element,[{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],250);
+    animateChange(element,[{opacity:.65},{opacity:1}],220);
   }
 const stage = $('.stage');
 const poses = $$('.pose');
@@ -254,7 +258,9 @@ $$('.folds').forEach(list=>{
       });
       // Closing a taller answer above the new one can move the title behind the header.
       if (!wasOpen && mobileLayout.matches) {
-        const transitions = list.getAnimations({subtree:true}).map(animation => animation.finished);
+        const transitions = list.getAnimations({subtree:true})
+          .filter(animation => animation.transitionProperty === 'grid-template-rows')
+          .map(animation => animation.finished);
         Promise.allSettled(transitions).then(() => {
           if (button.getAttribute('aria-expanded') !== 'true') return;
           const top = button.getBoundingClientRect().top;
@@ -354,17 +360,36 @@ arrows($('.photo-pager'),delta=>{
 });
 album.addEventListener('scroll',galleryButtons,{passive:true});
 new ResizeObserver(galleryButtons).observe(album);
+const photoStage = $('#viewer .photo-stage');
 let slide=0;
-function showPhoto(delta){
+let photoRequest=0;
+async function showPhoto(delta){
+  const request=++photoRequest;
   slide=(slide+delta+photos.length)%photos.length;
-  const photo=$('#viewer img');
+  const source=photos[slide];
   for (const offset of [-1,1]) {
     photos[(slide+offset+photos.length)%photos.length].loading='eager';
   }
-  photo.src=photos[slide].src;
-  photo.alt=photos[slide].alt;
   $('#viewer .pager span').textContent=(slide+1)+' / '+photos.length;
-  appear(photo);
+  const next = new Image();
+  next.alt=source.alt;
+  next.src=source.src;
+  if(!delta || instantFeedback()){
+    photoStage.replaceChildren(next);
+    return;
+  }
+  // Keep the current frame until the requested photo is ready, even during rapid swipes.
+  try { await next.decode(); } catch {
+    if(request===photoRequest)photoStage.replaceChildren(next);
+    return;
+  }
+  if(request!==photoRequest || !viewer.open)return;
+  const previous=photoStage.lastElementChild;
+  previous.setAttribute('aria-hidden','true');
+  photoStage.replaceChildren(previous,next);
+  const fade={duration:260,easing:'ease-in-out'};
+  previous.animate([{opacity:getComputedStyle(previous).opacity},{opacity:0}],fade).onfinish=()=>previous.remove();
+  next.animate([{opacity:0},{opacity:1}],fade);
 }
 $$('[data-photo]').forEach(b=>b.onclick=()=>{
   slide=+b.dataset.photo;
@@ -372,7 +397,7 @@ $$('[data-photo]').forEach(b=>b.onclick=()=>{
   openDialog(viewer);
 });
 arrows(viewer,showPhoto);
-swipe($('#viewer img'),showPhoto);
+swipe(photoStage,showPhoto);
 setupReviewSlider();
 setupMap();
 
@@ -383,17 +408,18 @@ function setupMarquee(){
   track.append(copy);
   const button = $('.pause');
   const motion = track.animate(
-    [{transform:'translateX(0)'},{transform:'translateX(-50%)'}],
+    [{transform:'translate3d(0,0,0)'},{transform:'translate3d(-50%,0,0)'}],
     {duration:26500, iterations:Infinity}
   );
   let paused = false;
   let visible = false;
   function sync(){
+    button.hidden = mobileLayout.matches || reduced.matches;
     if(reduced.matches) motion.cancel();
-    else if(paused || !visible) motion.pause();
+    else if(!visible || (paused && !mobileLayout.matches)) motion.pause();
     else motion.play();
   }
-  button.hidden = false;
+  mobileLayout.addEventListener('change',sync);
   button.addEventListener('click',()=>{
     paused = !paused;
     button.setAttribute('aria-label',paused ? 'Продолжить бегущую строку' : 'Приостановить бегущую строку');
@@ -421,36 +447,43 @@ for(const letter of $$('.wordmark button')){
 }
 
 function setupEntrances(){
-  if(reduced.matches || !Element.prototype.animate)return;
-  const ease = 'cubic-bezier(.18,.82,.26,1)';
+  if(reduced.matches || !Element.prototype.animate || !window.IntersectionObserver)return;
+  const ease = 'cubic-bezier(.25,.55,.3,1)';
+  // Prepare only elements below the fold. Never hide content already on screen.
+  const targets = $$('main h2,.fold,.split>.poster,.snapshot,.thirds>div,.price-row,.ticket,.when,.rail,#review-list,.contacts .pair,.final .btn,.wordmark button')
+    .filter(el=>el.getBoundingClientRect().top >= innerHeight);
+  const reveal = el=>{
+    entrances.unobserve(el);
+    el.classList.remove('awaiting-entrance');
+  };
   const entrances = new IntersectionObserver(entries=>{
     let count=0;
     for(const entry of entries){
-      if(!entry.isIntersecting)continue;
+      if(!entry.isIntersecting || !entry.target.classList.contains('awaiting-entrance'))continue;
       const el = entry.target;
-      entrances.unobserve(el);
-      if(instantFeedback() || entry.boundingClientRect.top < 60)continue;
-      const delay = Math.min(count++,4)*65;
-      const end = {opacity:1,translate:'0 0',scale:1,rotate:'0deg'};
-      const start = {opacity:0,translate:'0 26px'};
-      if(el.matches('h2')) Object.assign(start,{translate:'0 20px',rotate:'-2deg'});
-      if(el.matches('.snapshot,.poster,.ticket')){
-        Object.assign(start,{rotate:'-7deg',scale:.9,translate:'0 42px'});
-      }
-      if(el.matches('.fold,.price-row')) start.translate='-24px 0';
-      if(el.matches('blockquote,.thirds>div,.wordmark button')) start.scale=.88;
-      el.animate([start,end],{duration:660,delay,easing:ease,fill:'backwards'});
-      if(el.matches('blockquote')){
-        el.querySelectorAll('.stars svg').forEach((star,i)=>{
-          star.animate([{scale:0,rotate:'-65deg'},{scale:1.25,offset:.7},{scale:1,rotate:'0deg'}],
-            {duration:380,delay:delay+200+i*58,easing:ease,fill:'backwards'});
-        });
-      }
+      reveal(el);
+      if(instantFeedback() || entry.boundingClientRect.top < innerHeight * .35)continue;
+      const delay = Math.min(count++,3)*35;
+      const from = el.matches('.fold,.price-row') ? '-10px 0' : '0 14px';
+      el.animate([{opacity:0,translate:from},{opacity:1,translate:'0 0'}],
+        {duration:480,delay,easing:ease,fill:'backwards',id:'entrance'});
     }
-  },{rootMargin:'0px 0px -4% 0px'});
-  $$('main h2,.fold,.split>.poster,.snapshot,.thirds>div,.price-row,.ticket,.when,[data-photo],blockquote,.contacts .pair,.final .btn,.wordmark button').forEach(el=>entrances.observe(el));
-  $('.ray').animate([{rotate:'-36deg'},{rotate:'0deg'}],{duration:1150,easing:ease});
-  $('h1 svg').animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
-    {duration:650,delay:120,easing:ease,fill:'backwards'});
+  },{rootMargin:'0px 0px 36px'});
+  targets.forEach(el=>{
+    el.classList.add('awaiting-entrance');
+    entrances.observe(el);
+  });
+  document.addEventListener('focusin',event=>{
+    const target = event.target.closest('.awaiting-entrance');
+    if(target)reveal(target);
+  });
+  reduced.addEventListener('change',()=>{
+    if(!reduced.matches)return;
+    $$('.awaiting-entrance').forEach(reveal);
+    document.getAnimations().filter(a=>a.id==='entrance').forEach(a=>a.cancel());
+  });
+  $('.ray').animate([{rotate:'-20deg'},{rotate:'0deg'}],{duration:1000,easing:ease,id:'entrance'});
+  $('h1 svg').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+    {duration:620,easing:ease,id:'entrance'});
 }
 setupEntrances();
