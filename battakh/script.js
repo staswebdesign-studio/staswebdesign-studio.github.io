@@ -499,7 +499,6 @@ function setupPointer() {
   });
   document.addEventListener('mouseover', event => {
     cursor.classList.toggle('link', !!event.target.closest('a,button'));
-    cursor.classList.toggle('zoom', !!event.target.closest('.photo'));
   });
   document.addEventListener('mouseleave', () => cursor.classList.remove('on'));
 }
