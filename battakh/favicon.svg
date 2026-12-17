@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#d92243"/><g fill="none" stroke="#fff" stroke-width="3.8"><circle cx="16" cy="33" r="5"/><circle cx="32" cy="33" r="5"/><path d="M19 29L34 9M29 29L14 9" stroke-linecap="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="15" fill="#d92243"/>
+  <g id="scissors" transform="translate(-156 6)" fill="white">
+    <g id="handles" stroke="white" fill="none" stroke-width="4.5">
+      <circle cx="174.5" cy="35.5" r="6"/><circle cx="193.5" cy="35.5" r="6"/>
+    </g>
+    <path id="blade-left" d="M176 30L196 1Q200 8 193 17L180 34Z"/>
+    <path id="blade-right" d="M192 30L172 1Q168 8 175 17L188 34Z"/>
+    <circle id="pivot" cx="184" cy="22" r="1.8" fill="#d92243"/>
+  </g>
+</svg>
