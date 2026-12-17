@@ -1,35 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 370" fill="none">
+ <style>
+  @media (prefers-reduced-motion:no-preference) {
+   .blade { transform-origin:401px 222px; animation:snip 5s ease-in-out infinite }
+   @keyframes snip { 0%,12%,24%,100% {transform:rotate(0)} 6%,18% {transform:rotate(-18deg)} }
+  }
+ </style>
  <title>Ребёнок в парикмахерской на стрижке</title>
- <path d="M115 302C55 249 59 147 109 89S275 4 365 58s117 174 35 252c-66 62-226 52-285-8Z" fill="#f6d7d6"/>
- <g stroke="#d92243" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M115 302C55 249 59 147 109 89S275 4 365 58s117 174 35 252c-66 62-226 52-285-8Z" fill="#dbeaff"/>
+ <g stroke="#1548b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
   <path d="M378 108c-2-35 21-57 28-7 39-40 54-4-21 27Z" transform="rotate(8 403 99)"/>
   <path d="M60 226q3-29 23-32-21 0-23-29-2 28-23 29 20 2 23 32Zm393-29q2-19 16-21-14-1-16-21-2 19-16 21 15 2 16 21Z"/>
   <path d="m119 49-10-20m-8 37L78 55m57-19 2-18"/>
  </g>
- <g stroke="#211b1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M204 237c-32 8-71 33-93 65 49 52 209 73 286 9-21-35-65-62-97-73Z" fill="#d92243"/>
-  <path d="M210 251q-27 21-45 58m137-54q23 20 36 49m-75-39 4 62" stroke="#f68596"/>
-  <path d="M205 238c10 30 81 33 98 0l-12-15-74 1Z" fill="#fffaf8"/>
+ <g stroke="#0c2350" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M204 237c-32 8-71 33-93 65 49 52 209 73 286 9-21-35-65-62-97-73Z" fill="#1548b8"/>
+  <path d="M210 251q-27 21-45 58m137-54q23 20 36 49m-75-39 4 62" stroke="#84b6ff"/>
+  <path d="M205 238c10 30 81 33 98 0l-12-15-74 1Z" fill="#ffffff"/>
   <g transform="rotate(-7 253 159)">
    <path d="M171 150c-33-20-40 39 5 39 23 73 143 70 155 0 40 0 41-56 4-39l-8-61H176Z" fill="#fff4ed"/>
    <path d="M176 175q-1-14-14-13m168 13q3-12 13-12"/>
-   <path d="M171 155c-6-8-14-12-21-12 2-19-16-49 8-70-12-2-19-8-22-15 18 7 36-1 50-9-8-1-15-5-18-12 24 6 38-10 83-9 69 2 109 47 96 114l-11 7-6 13-12-53c-9 7-18 12-30 14l8-14c-17 13-43 17-59 15l11-13c-13 9-26 13-45 11l7-12-27 8-4 46Z" fill="#211b1c"/>
-   <path d="M180 90q22-2 44-28m23-10q-8 25-28 35m56-32q-1 24-20 40m42-26q4 15-9 27" stroke="#6f5551"/>
+   <path d="M171 155c-6-8-14-12-21-12 2-19-16-49 8-70-12-2-19-8-22-15 18 7 36-1 50-9-8-1-15-5-18-12 24 6 38-10 83-9 69 2 109 47 96 114l-11 7-6 13-12-53c-9 7-18 12-30 14l8-14c-17 13-43 17-59 15l11-13c-13 9-26 13-45 11l7-12-27 8-4 46Z" fill="#0c2350"/>
+   <path d="M180 90q22-2 44-28m23-10q-8 25-28 35m56-32q-1 24-20 40m42-26q4 15-9 27" stroke="#4568aa"/>
    <path d="M198 146q10-8 20-4m62-1q10-5 22 3M193 165q16-18 30-1m55-1q14-17 30 0" stroke-width="5"/>
    <path d="M247 163q-5 12 4 11"/>
    <ellipse cx="203" cy="182" rx="13" ry="6" fill="#f5b1ac" stroke="none"/>
    <ellipse cx="296" cy="182" rx="13" ry="6" fill="#f5b1ac" stroke="none"/>
-   <path d="M222 190q27 8 55-2c-5 34-44 39-55 2Z" fill="#211b1c"/>
+   <path d="M222 190q27 8 55-2c-5 34-44 39-55 2Z" fill="#0c2350"/>
    <path d="M237 209q14-12 29-4-13 15-29 4Z" fill="#f9808d" stroke="none"/>
   </g>
   <g transform="rotate(-29 103 235)">
-   <rect x="83" y="190" width="39" height="107" rx="7" fill="#fffaf8"/>
+   <rect x="83" y="190" width="39" height="107" rx="7" fill="#ffffff"/>
    <path d="M96 201h26m-26 11h26m-26 11h26m-26 11h26m-26 11h26m-26 11h26m-26 11h26m-26 11h26m-26 11h26"/>
   </g>
-  <g transform="rotate(24 403 234)" fill="#fffaf8">
-   <path d="m388 259 36-91q6 18-1 32l-29 64Zm31 1-42-90q-3 18 4 32l32 62Z"/>
-   <circle cx="401" cy="222" r="4" fill="#d92243"/>
-   <circle cx="385" cy="276" r="15"/><circle cx="424" cy="275" r="15"/>
+  <g transform="rotate(24 403 234)" fill="#ffffff">
+   <g class="blade">
+    <path d="m388 259 36-91q6 18-1 32l-29 64Z"/>
+    <circle cx="385" cy="276" r="15"/>
+   </g>
+   <path d="M419 260l-42-90q-3 18 4 32l32 62Z"/>
+   <circle cx="401" cy="222" r="4" fill="#1548b8"/>
+   <circle cx="424" cy="275" r="15"/>
   </g>
  </g>
 </svg>

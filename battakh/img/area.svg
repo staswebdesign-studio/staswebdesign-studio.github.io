@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450">
  <title>Схема расположения парикмахерской у остановки «103-й квартал»</title>
- <rect width="720" height="450" fill="#f3efe9"/>
+ <rect width="720" height="450" fill="#edf4fc"/>
  <g transform="rotate(-46 360 225)">
   <path d="M-80 42H272V130H-80ZM463 445h424v94H463Z" fill="#dce8d8"/>
   <path d="M-80 158H810M152 158V-120M322 158V318M409 158V-110M579 160V320M465 317V625M-90 441H770" fill="none" stroke="#fff" stroke-width="13"/>
   <path d="M-100 322H820" stroke="#e7d4ad" stroke-width="52"/>
   <path d="M-100 322H820" stroke="#fff1cd" stroke-width="47"/>
-  <g fill="#dfd9d3" stroke="#cec6bd" stroke-width="1.3">
+  <g fill="#ceddee" stroke="#b3c9df" stroke-width="1.3">
    <rect x="88" y="213" width="111" height="35" rx="3"/>
    <rect x="226" y="216" width="74" height="32" rx="3"/>
-   <rect x="338" y="211" width="54" height="37" rx="3" fill="#e1b5b2"/>
+   <rect x="338" y="211" width="54" height="37" rx="3" fill="#85a7d6"/>
    <rect x="415" y="214" width="133" height="34" rx="3"/>
    <rect x="594" y="206" width="100" height="39" rx="3"/>
    <path d="M443 48h108v72h-31V78h-77ZM627 20h96v30h-66v70h-30ZM197 0h130v30H197ZM300 79h83v35h-83ZM35 367h131v32H35ZM238 365h132v32H238ZM510 360h153v34H510ZM505 478h122v35H505Z"/>
   </g>
-  <g font-family="Arial,sans-serif" font-size="15" fill="#675c53" text-anchor="middle">
+  <g font-family="Arial,sans-serif" font-size="15" fill="#324e76" text-anchor="middle">
    <text x="144" y="236">96</text><text x="263" y="237">94</text><text x="365" y="238">94/2</text><text x="485" y="237">92</text><text x="584" y="382">95</text>
    <text x="464" y="328" font-size="19">ул. Лермонтова</text>
   </g>

@@ -196,6 +196,9 @@ function setupPortraits() {
       $('.meter i').style.transform = 'translateX(' + (active * 100) + '%)';
       if (!reduced.matches && current.animate) {
         animateIn($('.look'));
+        current.querySelector('img').animate([{scale:1.07}, {scale:1}], {
+          duration:900, easing:'cubic-bezier(.2,.8,.2,1)'
+        });
         const fade = current.animate({opacity: [0, 1]}, {
           duration: 550, easing: 'cubic-bezier(.37,0,.22,1)'
         });
@@ -219,21 +222,64 @@ setupPortraits();
 
 function setupPhotos() {
   const viewer = $('#viewer');
-  const buttons = $$('[data-photo]');
+  const ideas = $$('[data-photo]');
+  const works = $$('.work');
+  const filters = $$('.filters button');
+  const more = $('#galleryMore');
+  const pageSize = 8;
+  let matching = works;
+  let shown = pageSize;
+  let buttons = ideas;
+
+  function renderGallery(refilter = false) {
+    works.forEach(button => {
+      const position = matching.indexOf(button);
+      const visible = position >= 0 && position < shown;
+      const entering = button.hidden || refilter;
+      button.hidden = !visible;
+      if (visible && entering && !reduced.matches) {
+        button.animate([{opacity:0, scale:.96}, {opacity:1, scale:1}], {
+          duration:320, delay:(position % 4) * 40, easing:'ease-out', fill:'backwards'
+        });
+      }
+    });
+    const expanded = shown >= matching.length;
+    more.hidden = matching.length <= pageSize;
+    more.textContent = expanded ? 'Свернуть' : 'Показать ещё';
+    more.setAttribute('aria-expanded', String(expanded));
+    lenis?.resize();
+  }
+
+  filters.forEach(filter => filter.addEventListener('click', () => {
+    if (filter.getAttribute('aria-pressed') === 'true') return;
+    filters.forEach(option => option.setAttribute('aria-pressed', String(option === filter)));
+    const category = filter.dataset.filter;
+    matching = works.filter(button => category === 'all' || button.dataset.category === category);
+    shown = pageSize;
+    renderGallery(true);
+  }));
+  more.addEventListener('click', () => {
+    const collapse = shown >= matching.length;
+    shown = collapse ? pageSize : shown + pageSize;
+    renderGallery();
+    if (collapse) scrollToSection($('#gallery'));
+  });
   const image = viewer.querySelector('img');
   let index = 0;
   image.draggable = false;
   function display(step) {
     index = (index + step + buttons.length) % buttons.length;
     const source = buttons[index].querySelector('img');
+    image.style.filter = source.closest('.photos') ? 'url(#studio-light)' : '';
     image.src = source.src;
     image.alt = source.alt;
     viewer.querySelector('p').textContent = source.alt;
     viewer.querySelector('small').textContent = (index + 1) + ' из ' + buttons.length;
     animateIn(image);
   }
-  buttons.forEach((button, i) => button.addEventListener('click', () => {
-    index = i;
+  [...ideas, ...works].forEach(button => button.addEventListener('click', () => {
+    buttons = button.matches('.work') ? matching : ideas;
+    index = buttons.indexOf(button);
     viewer.showModal();
     lenis?.stop();
     display(0);
@@ -314,7 +360,7 @@ function updateBill() {
   const telegram = 'https://t.me/+79050948059?text=' + encodeURIComponent(message);
   $$('.send, .finish .pair a:last-child').forEach(a => a.href = whatsapp);
   $$('dialog .tg,.finish .pair a:first-child').forEach(a => a.href = telegram);
-  $$('.head .messenger, .mm-c .pair a').forEach(a => {
+  $$('.head .messenger, .mm-c .pair a, .contact-links a').forEach(a => {
     a.href = a.hostname === 'wa.me' ? whatsapp : telegram;
   });
   $('#bookingInfo').textContent = lines.length ?
@@ -416,22 +462,78 @@ function setupMap() {
   });
   tile.addTo(map);
   const icon = L.divIcon({
-    className:'brand-pin',html:'<span class="pin-label"><img src="brand.svg" alt="Баттах"></span>',
-    iconSize:[122,50],iconAnchor:[61,57],popupAnchor:[0,-54]
+    className:'brand-pin',html:'<span class="pin-label"><img src="favicon.svg?v=2" alt="Баттах"></span>',
+    iconSize:[66,66],iconAnchor:[33,72],popupAnchor:[0,-68]
   });
   L.marker(coords,{icon,title:'Баттах'}).addTo(map).bindPopup('Баттах<br>ул. Лермонтова, 94/2, 1 этаж');
   new ResizeObserver(() => map.invalidateSize({pan:false})).observe($('#map'));
 }
 setupMap();
 
-if (!reduced.matches && 'IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver(entries => {
-    entries.forEach(({target,isIntersecting}) => {
-      if (isIntersecting) {
-        reveal.unobserve(target);
-        animateIn(target);
-      }
-    });
-  },{threshold:.14});
-  $$('.color .wrap,.finish .wrap,.photos article,.reasons article').forEach(el => reveal.observe(el));
+const ribbon = $('.marquee__track');
+const services = Array.from(ribbon.children);
+for (let copy = 0; copy < 3; copy++) {
+  ribbon.append(...services.map(span => span.cloneNode(true)));
 }
+
+function setupPointer() {
+  const cursor = $('.cursor');
+  const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  let x, y, left, top, pending;
+  function follow() {
+    left += (x - left) * .22;
+    top += (y - top) * .22;
+    cursor.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+    pending = Math.hypot(x - left, y - top) > .3 ? requestAnimationFrame(follow) : null;
+  }
+  window.addEventListener('mousemove', event => {
+    if (!enabled.matches) return;
+    x = event.clientX;
+    y = event.clientY;
+    if (!cursor.classList.contains('on')) {
+      left = x;
+      top = y;
+      cursor.classList.add('on');
+    }
+    if (!pending) follow();
+  });
+  document.addEventListener('mouseover', event => {
+    cursor.classList.toggle('link', !!event.target.closest('a,button'));
+    cursor.classList.toggle('zoom', !!event.target.closest('.photo'));
+  });
+  document.addEventListener('mouseleave', () => cursor.classList.remove('on'));
+}
+setupPointer();
+
+function setupEntrances() {
+  if (!window.IntersectionObserver || !Element.prototype.animate) return;
+  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  const settle = 'cubic-bezier(.2,1.42,.34,1)';
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (reduced.matches || document.body.classList.contains('keyboard')) continue;
+      const index = Array.from(target.parentElement.children).indexOf(target);
+      const delay = target.matches('article,figure,li,.work') ? index % 3 * 75 : 0;
+      const offset = target.matches('figure,.work') ? 36 : 24;
+      target.animate([
+        {opacity:0, translate:'0 ' + offset + 'px'},
+        {opacity:1, translate:'0 0'}
+      ], {duration:720, delay, easing:ease, fill:'backwards'});
+      target.querySelectorAll('.star').forEach((star, i) => {
+        star.animate([
+          {transform:'scale(.1) rotate(-65deg)', opacity:0},
+          {transform:'scale(1) rotate(0)', opacity:1}
+        ], {duration:440, delay:delay + 230 + i * 80, easing:settle, fill:'backwards'});
+      });
+      if (target.matches('.kid-art')) {
+        target.querySelector('img').animate([
+          {rotate:'-7deg', scale:.9}, {rotate:'3deg', scale:1.04}, {rotate:'0deg', scale:1}
+        ], {duration:980, easing:ease});
+      }
+    }
+  }, {threshold:.08});
+  $$('main h2, .reasons article, .rates article, .photos article, .work, .color-sample, .color-steps li, .kid-art, .kid-tips li, .track figure, .questions article, .mapbox, .contact-links, .finish .pair, .big').forEach(el => observer.observe(el));
+}
+setupEntrances();
