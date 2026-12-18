@@ -566,7 +566,20 @@ function setupStudio() {
       viewer.showModal();
       viewer.append($('.cursor'));
     }));
-    $('.dismiss').addEventListener('click', () => viewer.close());
+    async function closeViewer() {
+      if (!viewer.open || viewer.classList.contains('closing')) return;
+      if (!reduced.matches) {
+        viewer.classList.add('closing');
+        await Promise.allSettled(viewer.getAnimations().map(animation => animation.finished));
+      }
+      viewer.close();
+      viewer.classList.remove('closing');
+    }
+    viewer.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeViewer();
+    });
+    $('.dismiss').addEventListener('click', closeViewer);
     $('.gallery-prev').addEventListener('click', () => step(-1));
     $('.gallery-next').addEventListener('click', () => step(1));
     viewer.addEventListener('keydown', event => {
@@ -585,14 +598,19 @@ function setupStudio() {
       start = null;
     }, {passive:true});
     viewer.addEventListener('click', event => {
-      if (event.target === viewer) viewer.close();
+      if (event.target === viewer) closeViewer();
     });
     viewer.addEventListener('close', () => {
       document.body.append($('.cursor'));
       lenis?.start();
     });
 
+    const grid = $('.works');
+    let fold;
     function filter(category, all = false) {
+      fold?.cancel();
+      fold = null;
+      grid.classList.remove('folding');
       filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
       photos.forEach((photo, i) => {
         const hidden = category === '0' ? !all && i >= 6 : photo.dataset.category !== category;
@@ -606,9 +624,25 @@ function setupStudio() {
     }
     filters.forEach(button => button.addEventListener('click', () => filter(button.dataset.filter)));
     more.addEventListener('click', () => {
-      const expand = more.getAttribute('aria-expanded') !== 'true';
-      filter('0', expand);
-      if (!expand) scrollToSection($('#gallery'));
+      if (fold) return;
+      if (more.getAttribute('aria-expanded') !== 'true') {
+        filter('0', true);
+        return;
+      }
+      scrollToSection($('#gallery'));
+      if (reduced.matches || !grid.animate) {
+        filter('0');
+        return;
+      }
+      // Measure the last retained row before hiding the extra photos.
+      const last = photos[5];
+      const height = last.offsetTop + last.offsetHeight - photos[0].offsetTop;
+      grid.classList.add('folding');
+      fold = grid.animate(
+        [{maxHeight:grid.offsetHeight + 'px'}, {maxHeight:height + 'px'}],
+        {duration:540, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'}
+      );
+      fold.onfinish = () => filter('0');
     });
     photos.slice(0, 6).forEach(photo => entrances?.observe(photo));
     filter('0');
