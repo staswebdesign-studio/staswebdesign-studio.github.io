@@ -789,6 +789,9 @@ html:has(#booking[open]),body:has(#booking[open]){overflow:hidden}
 
 @media(prefers-reduced-motion:no-preference){
  .awaiting-entry:not(:focus-within){opacity:0}
+ .section-pending:not(:focus-within){opacity:.42;translate:0 7px}
+ .review-pending{opacity:.5;transform:translateY(10px)}
+ .review-pending .stars svg{opacity:.15;transform:translateY(3px) scale(.85)}
 }
 
 #gal button{background-color:#b3a5a3;background-size:cover;background-position:center}
