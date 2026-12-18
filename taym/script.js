@@ -72,6 +72,12 @@ function prepareSectionEntrances() {
 prepareSectionEntrances();
 
 if ($('#top')) setupSalon();
+else if ($('.policy-head')) {
+  const policyHead = $('.policy-head');
+  const compact = () => policyHead.classList.toggle('solid',window.scrollY > 24);
+  window.addEventListener('scroll',compact,{passive:true});
+  compact();
+}
 if ((location.hash || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') && document.readyState !== 'complete') {
   window.addEventListener('pageshow',() => setTimeout(finishInitialLayout,0),{once:true});
 } else finishInitialLayout();
@@ -121,6 +127,7 @@ function setMenu(open, restore = false, focusFirst = true) {
     lenis?.start();
     if (restore) burger.focus({ preventScroll: true });
   }
+  scheduleRotation();
 }
 burger.addEventListener('click', (event) => setMenu(menu.inert, true, event.detail === 0));
 matchMedia('(min-width:1001px)').addEventListener('change', (event) => {
@@ -165,7 +172,8 @@ function scrollToSection(target, instant = false) {
   const container = window;
 
   const offset = target.classList.contains('row') ? 16 : 0;
-  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - $('.head').offsetHeight - offset);
+  const headerHeight = mobileLayout.matches ? head.offsetHeight : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--compact-header'));
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - offset);
   if (lenis) lenis.scrollTo(top, { duration: 1.05, force: true, immediate:instant });
   else container.scrollTo({ top, behavior: instant || reduced.matches ? 'instant' : 'smooth' });
 }
@@ -221,7 +229,7 @@ function showSceneInfo(index) {
   $('#number').textContent = '0' + (index + 1);
   $('.track i').style.transform = 'scaleX(' + ((index+1)/frames.length) + ')';
 }
-async function changeFrame(step) {
+async function changeFrame(step, automatic = false) {
   requestedFrame = (requestedFrame + step + frames.length) % frames.length;
   if (changingFrame) return;
   changingFrame = true;
@@ -244,7 +252,7 @@ async function changeFrame(step) {
       shownFrame = index;
       showSceneInfo(index);
       if (!reduced.matches && next.animate) {
-        const timing = {duration:185,easing:'ease-in-out'};
+        const timing = {duration:automatic ? 600 : 185,easing:'ease-in-out'};
         const incoming = next.animate([{opacity:0},{opacity:1}],timing);
         const outgoing = previous.animate([{opacity:1},{opacity:0}],timing);
         await Promise.allSettled([incoming.finished,outgoing.finished]);
@@ -277,8 +285,86 @@ function swipe(box, act) {
     if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)*1.3) act(dx < 0 ? 1 : -1);
   }, {passive:true});
 }
-arrows(hero,changeFrame);
-swipe(hero,changeFrame);
+const rotationToggle = $('.rotation-toggle');
+const detailLink = $('#detail');
+const frameInfo = $('.frame-info');
+let rotationTimer;
+let rotationGeneration = 0;
+let manuallyPaused = false;
+let heroInView = hero.getBoundingClientRect().bottom > head.offsetHeight;
+let linkPressed = false;
+const protectedLinks = [detailLink,$('.award')];
+function canRotate() {
+  const linkActive = protectedLinks.some(link => !link.hidden && (
+    link === document.activeElement || (matchMedia('(hover:hover)').matches && link.matches(':hover'))
+  ));
+  return heroInView && !document.hidden && !reduced.matches && !manuallyPaused &&
+    menu.inert && !document.querySelector('dialog[open]') && !linkActive && !linkPressed;
+}
+function scheduleRotation() {
+  clearTimeout(rotationTimer);
+  const generation = ++rotationGeneration;
+  const enabled = canRotate();
+  rotationToggle.hidden = reduced.matches;
+  frameInfo.setAttribute('aria-live',enabled ? 'off' : 'polite');
+  if (!enabled) return;
+  rotationTimer = setTimeout(async () => {
+    const next = (shownFrame+1)%frames.length;
+    const ready = await readyFrames[next];
+    if (generation !== rotationGeneration || !canRotate()) return;
+    if (ready && !changingFrame) changeFrame(1,true);
+    scheduleRotation();
+  },7500);
+}
+function manualStep(step) {
+  changeFrame(step);
+  scheduleRotation();
+}
+arrows(hero,manualStep);
+swipe(hero,manualStep);
+rotationToggle.addEventListener('click',() => {
+  manuallyPaused = !manuallyPaused;
+  rotationToggle.toggleAttribute('data-paused',manuallyPaused);
+  rotationToggle.setAttribute('aria-label',manuallyPaused ? 'Возобновить автолистание фотографий' : 'Приостановить автолистание фотографий');
+  scheduleRotation();
+});
+protectedLinks.forEach(link => {
+  link.addEventListener('pointerenter',scheduleRotation);
+  link.addEventListener('pointerleave',scheduleRotation);
+  link.addEventListener('focus',scheduleRotation);
+  link.addEventListener('blur',() => queueMicrotask(scheduleRotation));
+  link.addEventListener('pointerdown',() => { linkPressed = true; scheduleRotation(); });
+});
+function releaseLink() {
+  if (!linkPressed) return;
+  linkPressed = false;
+  scheduleRotation();
+}
+window.addEventListener('pointerup',releaseLink);
+window.addEventListener('pointercancel',releaseLink);
+document.addEventListener('visibilitychange',scheduleRotation);
+reduced.addEventListener('change',scheduleRotation);
+window.addEventListener('pageshow',event => { if (event.persisted) scheduleRotation(); });
+window.addEventListener('pagehide',() => {
+  clearTimeout(rotationTimer);
+  ++rotationGeneration;
+});
+if ('IntersectionObserver' in window) {
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (heroInView === entry.isIntersecting) return;
+    heroInView = entry.isIntersecting;
+    scheduleRotation();
+  },{rootMargin:'-64px 0px 0px'});
+  visibility.observe(hero);
+} else {
+  window.addEventListener('scroll',() => {
+    const visible = hero.getBoundingClientRect().bottom > head.offsetHeight;
+    if (visible === heroInView) return;
+    heroInView = visible;
+    scheduleRotation();
+  },{passive:true});
+}
+scheduleRotation();
 
 const neat = s => s.toLowerCase().replaceAll('ё','е').trim();
 const groups = $$('.group');
@@ -522,10 +608,12 @@ document.addEventListener('click',event => {
   bookCategory.value = category;
   fillBookingServices();
   booking.showModal();
+  scheduleRotation();
   booking.scrollTop = 0;
   lenis?.stop();
 });
 booking.addEventListener('close',() => {
+  scheduleRotation();
   lenis?.start();
   bookingOpener?.focus({preventScroll:true});
 });
@@ -731,6 +819,7 @@ async function showPhoto(index, direction = 0, instant = false) {
   if (!lb.open) {
     if (card.hidden || card.inert || document.querySelector('dialog[open]')) return;
     lb.showModal();
+    scheduleRotation();
     lenis?.stop();
   }
   stage.replaceChildren(preview);
@@ -759,6 +848,7 @@ arrows(lb,stepPhoto);
 $('.close').addEventListener('click',() => lb.close());
 lb.addEventListener('click',e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('close',() => {
+  scheduleRotation();
   ++photoRequest;
   preparedPhotos.clear();
   stage.replaceChildren();

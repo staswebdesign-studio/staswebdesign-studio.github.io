@@ -798,3 +798,23 @@ html:has(#booking[open]),body:has(#booking[open]){overflow:hidden}
 #gal img{transition:opacity .32s ease,transform .55s var(--ease)}
 #gal .thumb-pending img{opacity:0}
 @media(prefers-reduced-motion:reduce){#gal img{transition:none}}
+
+.hero .rotation-toggle .play-icon,.hero .rotation-toggle[data-paused] .pause-icon{display:none}
+.hero .rotation-toggle[data-paused] .play-icon{display:block}
+@media(min-width:1001px){
+  :root{--compact-header:64px;scroll-padding-top:calc(var(--compact-header) + 8px)}
+  .head .bar,.policy-head .bar{transition:height .25s var(--ease)}
+  .head .brand img,.policy-head .logo{transition:width .25s var(--ease)}
+  .head.solid .bar,.policy-head.solid .bar{height:var(--compact-header)}
+  .head.solid .brand img,.policy-head.solid .logo{width:80px}
+  .head .btn.primary{background:var(--copper);color:#fff;border-color:transparent;transition:background .18s,min-height .25s,padding .25s}
+  .head .btn.primary:hover,.head .btn.primary:focus-visible{background:#920a20;color:#fff}
+  .head .social{transition:width .25s,height .25s,background-color .18s}
+  .head.solid .social{width:35px;height:35px}
+  .head.solid .btn,.policy-head.solid .btn{min-height:40px;padding-inline:16px}
+  .bill{top:calc(var(--compact-header) + 24px);max-height:calc(100svh - var(--compact-header) - 48px)}
+  body:has(.policy-head){padding-top:var(--header)}
+  .policy-head{position:fixed;inset:0 0 auto;z-index:50}
+}
+@media(max-width:700px){.hero .scenes .arrows{gap:6px}.hero .rotation-toggle{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.hero .rotation-toggle{display:none}}
