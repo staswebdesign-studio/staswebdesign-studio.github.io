@@ -3,6 +3,37 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+function prepareSectionEntrances() {
+  if (reduced.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const selector = [
+    '#prices h2','.length > div','#works .section-head','#works .gallery-footer',
+    '.about-copy > *','.family-copy','.family-art','#reviews .section-head','.review-links',
+    '#faq h2','#faq .item','#contacts .split > div:first-child > *','#contacts .map-box',
+    '.finish .wrap > *','footer .fine','.policy > *'
+  ].join(',');
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (reduced.matches || target.matches(':focus-within')) continue;
+      target.animate([{opacity:.42,translate:'0 7px'},{opacity:1,translate:'none'}], {
+        id:'section-entry',duration:450,delay:Math.min(order++ * 35,105),
+        easing:'cubic-bezier(.2,.7,.25,1)',fill:'backwards'
+      });
+    }
+  },{rootMargin:'0px 0px 0px 0px'});
+  $$(selector).forEach(target => observer.observe(target));
+  reduced.addEventListener('change',event => {
+    if (!event.matches) return;
+    document.getAnimations().filter(a => a.id === 'section-entry').forEach(a => a.cancel());
+  });
+}
+prepareSectionEntrances();
+
+if ($('#top')) setupSalon();
+function setupSalon() {
 const mobileLayout = matchMedia('(max-width: 1000px)');
 const pageScroll = $('.page-scroll');
 const waLink = (text) => 'https://wa.me/79142725680?text=' + encodeURIComponent(text);
@@ -699,9 +730,38 @@ const reviews = $('.reviews');
 const studio = $('.studio-gallery');
 const studioFrames = $('.studio-frames');
 const studioImages = $$('.studio-frames img');
+// Each frame has a tiny preview of the same photograph behind the full image.
+const studioReady = new WeakMap();
+function prepareStudioImage(index) {
+  const img = studioImages[(index+studioImages.length)%studioImages.length];
+  if (studioReady.has(img)) return;
+  img.loading = 'eager';
+  const decoding = img.decode ? img.decode() : Promise.resolve();
+  studioReady.set(img,decoding);
+  decoding.then(() => img.classList.remove('decoding')).catch(() => {
+    if (img.naturalWidth) img.classList.remove('decoding');
+    else img.addEventListener('load',() => img.classList.remove('decoding'),{once:true});
+  });
+}
+studioImages.forEach(img => {
+  if (!img.complete || !img.naturalWidth) img.classList.add('decoding');
+});
+function warmStudio(index) {
+  [index,index+1,index-1].forEach(prepareStudioImage);
+}
+prepareStudioImage(0);
+if ('IntersectionObserver' in window) {
+  const warmup = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    warmStudio(0);
+    warmup.disconnect();
+  },{rootMargin:'750px 0px'});
+  warmup.observe(studio);
+} else warmStudio(0);
 let studioIndex = 0;
 const twoDigits = value => String(value).padStart(2,'0');
 function announceStudio(index) {
+  warmStudio(index);
   studioIndex = index;
   $('.studio-controls small').textContent = twoDigits(index+1)+' / '+twoDigits(studioImages.length);
 }
@@ -795,15 +855,6 @@ window.addEventListener('resize',updatePage);
 updatePage();
 
 if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  },{rootMargin:'0px 0px -5% 0px',threshold:.06});
-  $$('section h2,.studio-gallery,.family-art,.review-links,.finish-social,.faq .item').forEach(el => {el.classList.add('rv');io.observe(el);});
   const mapIO = new IntersectionObserver(es => {
     if (es[0].isIntersecting) {mapIO.disconnect();setupMap();}
   },{rootMargin:'240px'});
@@ -835,4 +886,6 @@ function setupMap() {
     iconSize:[90,40], iconAnchor:[45,48]
   });
   L.marker(coords,{icon,title:'Тайм'}).addTo(map).bindPopup('Тайм<br>Лермонтова, 24, первый этаж');
+}
+
 }
