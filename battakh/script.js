@@ -224,14 +224,12 @@ const entrances = setupEntrances();
 
 function setupPhotos() {
   const viewer = $('#viewer');
-  const ideas = $$('[data-photo]');
   const works = $$('.work');
   const filters = $$('.filters button');
   const more = $('#galleryMore');
   const pageSize = 8;
   let matching = works;
   let shown = pageSize;
-  let buttons = ideas;
 
   function renderGallery() {
     works.forEach(button => {
@@ -263,21 +261,53 @@ function setupPhotos() {
     renderGallery();
     if (collapse) scrollToSection($('#gallery'));
   });
-  const image = viewer.querySelector('img');
+  const frame = viewer.querySelector('.frame');
+  const caption = viewer.querySelector('p');
+  const counter = viewer.querySelector('small');
+  const prepared = new Map();
   let index = 0;
-  image.draggable = false;
-  function display(step) {
-    index = (index + step + buttons.length) % buttons.length;
-    const source = buttons[index].querySelector('img');
-    image.src = source.src;
-    image.alt = source.alt;
-    viewer.querySelector('p').textContent = source.alt;
-    viewer.querySelector('small').textContent = (index + 1) + ' из ' + buttons.length;
-    animateIn(image);
+  let request = 0;
+
+  function prepare(button) {
+    if (!prepared.has(button)) {
+      const source = button.querySelector('img');
+      const image = new Image();
+      image.draggable = false;
+      image.alt = source.alt;
+      image.src = source.src;
+      prepared.set(button, image.decode().then(() => image, () => null));
+    }
+    return prepared.get(button);
   }
-  [...ideas, ...works].forEach(button => button.addEventListener('click', () => {
-    buttons = button.matches('.work') ? matching : ideas;
-    index = buttons.indexOf(button);
+
+  async function display(step) {
+    const current = ++request;
+    const count = matching.length;
+    index = (index + step + count) % count;
+    const target = matching[index];
+    const ready = prepare(target);
+    // Keep only this frame and its neighbours decoded, including across the album boundary.
+    const neighbours = [matching[(index + 1) % count], matching[(index + count - 1) % count]];
+    for (const button of prepared.keys()) {
+      if (button !== target && !neighbours.includes(button)) prepared.delete(button);
+    }
+    neighbours.forEach(prepare);
+
+    const image = await ready;
+    if (current !== request || !viewer.open) return;
+    if (!image) {
+      prepared.delete(target);
+      frame.replaceChildren();
+      caption.textContent = 'Не удалось загрузить фото';
+    } else {
+      frame.replaceChildren(image);
+      caption.textContent = image.alt;
+      if (!reduced.matches) image.animate([{opacity:.82}, {opacity:1}], {duration:160, easing:'ease-out'});
+    }
+    counter.textContent = (index + 1) + ' из ' + count;
+  }
+  works.forEach(button => button.addEventListener('click', () => {
+    index = matching.indexOf(button);
     viewer.showModal();
     lenis?.stop();
     display(0);
@@ -288,25 +318,39 @@ function setupPhotos() {
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
   });
-  viewer.addEventListener('close', () => lenis?.start());
+  viewer.addEventListener('close', () => {
+    request++;
+    prepared.clear();
+    frame.replaceChildren();
+    caption.textContent = counter.textContent = '';
+    lenis?.start();
+  });
   viewer.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       display(event.key === 'ArrowRight' ? 1 : -1);
     }
   });
-  swipe(viewer.querySelector('.frame'), display);
+  swipe(frame, display);
 }
 setupPhotos();
 
 function setupShades() {
   const options = $$('.shades button');
   const link = $('#color .btn');
+  const label = link.querySelector('span');
+  const preview = $('.shade-preview');
+  const originalLabel = label.textContent;
+  const originalAlt = preview.alt;
   const original = link.href;
   const message = new URL(original).searchParams.get('text');
   options.forEach(button => button.addEventListener('click', () => {
     const selected = button.getAttribute('aria-pressed') !== 'true';
     options.forEach(el => el.setAttribute('aria-pressed', String(el === button && selected)));
+    const shade = button.textContent.toLowerCase();
+    preview.dataset.shade = selected ? button.dataset.shade : '';
+    preview.alt = selected ? 'Пример окрашивания в ' + shade + ' оттенок' : originalAlt;
+    label.textContent = selected ? 'Обсудить ' + shade + ' оттенок' : originalLabel;
     link.href = selected ? waLink(message + ' Мне нравится оттенок «' + button.textContent + '».') : original;
   }));
 }
