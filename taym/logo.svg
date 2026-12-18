@@ -19,7 +19,7 @@
     <use href="#edge" class="band" stroke="#88507e" stroke-dasharray="64 936" stroke-dashoffset="-898" style="--start:-898px"/>
     <use href="#edge" class="band" stroke="#efa530" stroke-dasharray="34 966" stroke-dashoffset="-966" style="--start:-966px"/>
   </g>
-  <g fill="#fff">
+  <g fill="#fff" transform="translate(-10 20)">
     <path id="letter-te" d="M105 32H173V49H151V148H129V49H105Z"/>
     <path id="letter-a" fill-rule="evenodd" d="M200 33H235L258 149H236L232 128H205L201 148H180ZM208 112H229L218 53Z"/>
     <path id="letter-i-short" d="M271 33H291V116L319 34H342L343 150H323V76L297 149H272Z"/>
