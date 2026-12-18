@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" color="#241912"><circle cx="80" cy="80" r="80" fill="#ffb477"/><g transform="translate(-57 -47) scale(1.7)"><g transform="rotate(-16 80 76)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><ellipse cx="65" cy="91" rx="7" ry="8"/><ellipse cx="95" cy="91" rx="7" ry="8"/><path d="m71 85 10-14 15-23c1 8-9 20-14 25L70 87m18-2L78 70 62 48c0 8 10 20 15 25l12 14M99 97q2 5 7 5"/><circle cx="80" cy="73" r="1.2"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">ТАЙМ</title>
+  <rect width="64" height="64" rx="5" fill="#252222"/>
+  <style>
+    .band { animation: travel 14s linear infinite }
+    @keyframes travel {
+      from { stroke-dashoffset: var(--start) }
+      to { stroke-dashoffset: calc(var(--start) - 1000px) }
+    }
+    @media (prefers-reduced-motion: reduce) { .band { animation: none } }
+  </style>
+  <defs><path id="edge" pathLength="1000" d="M5 5H59V59H5Z"/></defs>
+  <g fill="none" stroke-width="5" stroke-linejoin="round">
+    <use href="#edge" class="band" stroke="#efa530" stroke-dasharray="94 906" stroke-dashoffset="0" style="--start:0px"/>
+    <use href="#edge" class="band" stroke="#79436e" stroke-dasharray="114 886" stroke-dashoffset="-98" style="--start:-98px"/>
+    <use href="#edge" class="band" stroke="#e54a33" stroke-dasharray="378 622" stroke-dashoffset="-216" style="--start:-216px"/>
+    <use href="#edge" class="band" stroke="#804875" stroke-dasharray="45 955" stroke-dashoffset="-598" style="--start:-598px"/>
+    <use href="#edge" class="band" stroke="#40884b" stroke-dasharray="247 753" stroke-dashoffset="-647" style="--start:-647px"/>
+    <use href="#edge" class="band" stroke="#88507e" stroke-dasharray="64 936" stroke-dashoffset="-898" style="--start:-898px"/>
+    <use href="#edge" class="band" stroke="#efa530" stroke-dasharray="34 966" stroke-dashoffset="-966" style="--start:-966px"/>
+  </g>
+  <path id="letter-te" fill="white" d="M15 14H49V21H37V51H27V21H15Z"/>
+</svg>

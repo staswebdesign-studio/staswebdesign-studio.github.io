@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 200" role="img" aria-labelledby="title">
+  <title id="title">ТАЙМ</title>
+  <rect width="540" height="200" fill="#252222"/>
+  <style>
+    .band { animation: travel 14s linear infinite }
+    @keyframes travel {
+      from { stroke-dashoffset: var(--start) }
+      to { stroke-dashoffset: calc(var(--start) - 1000px) }
+    }
+    @media (prefers-reduced-motion: reduce) { .band { animation: none } }
+  </style>
+  <defs><path id="edge" pathLength="1000" d="M12 15H526V187H12Z"/></defs>
+  <g fill="none" stroke-width="10" stroke-linejoin="round">
+    <use href="#edge" class="band" stroke="#efa530" stroke-dasharray="94 906" stroke-dashoffset="0" style="--start:0px"/>
+    <use href="#edge" class="band" stroke="#79436e" stroke-dasharray="114 886" stroke-dashoffset="-98" style="--start:-98px"/>
+    <use href="#edge" class="band" stroke="#e54a33" stroke-dasharray="378 622" stroke-dashoffset="-216" style="--start:-216px"/>
+    <use href="#edge" class="band" stroke="#804875" stroke-dasharray="45 955" stroke-dashoffset="-598" style="--start:-598px"/>
+    <use href="#edge" class="band" stroke="#40884b" stroke-dasharray="247 753" stroke-dashoffset="-647" style="--start:-647px"/>
+    <use href="#edge" class="band" stroke="#88507e" stroke-dasharray="64 936" stroke-dashoffset="-898" style="--start:-898px"/>
+    <use href="#edge" class="band" stroke="#efa530" stroke-dasharray="34 966" stroke-dashoffset="-966" style="--start:-966px"/>
+  </g>
+  <g fill="#fff">
+    <path id="letter-te" d="M105 32H173V49H151V148H129V49H105Z"/>
+    <path id="letter-a" fill-rule="evenodd" d="M200 33H235L258 149H236L232 128H205L201 148H180ZM208 112H229L218 53Z"/>
+    <path id="letter-i-short" d="M271 33H291V116L319 34H342L343 150H323V76L297 149H272Z"/>
+    <path id="breve" d="M282 11H296Q297 18 305 18Q313 18 314 11H329Q326 30 306 30Q284 30 282 11Z"/>
+    <path id="letter-em" d="M358 34H390L407 117L421 34H454L456 151H434L432 68L418 150H397L378 68L380 150H360Z"/>
+  </g>
+</svg>
