@@ -270,7 +270,6 @@ function setupPhotos() {
   function display(step) {
     index = (index + step + buttons.length) % buttons.length;
     const source = buttons[index].querySelector('img');
-    image.style.filter = source.closest('.photos') ? 'url(#studio-light)' : '';
     image.src = source.src;
     image.alt = source.alt;
     viewer.querySelector('p').textContent = source.alt;

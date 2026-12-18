@@ -116,12 +116,12 @@ small{display:block;font-size:14px;font-weight:400;color:var(--muted);line-heigh
 .proof small{margin-top:3px;font-size:13px}
 .award{width:50px;color:var(--blue)}
 .album{position:absolute;inset:0 0 0 40%;touch-action:pan-y pinch-zoom;user-select:none;z-index:-1;isolation:isolate;mask-image:linear-gradient(to right,transparent,#000 32%)}
-.shot{position:absolute;inset:0;background:linear-gradient(#c0dcff,#bfdcff 12%);visibility:hidden}
+.shot{position:absolute;inset:0;background:linear-gradient(#c0dcff,#b3d7fd 12%);visibility:hidden}
 .shot.active,.shot.leaving{visibility:visible}
 .shot.active{z-index:1}
 .shot img{position:absolute;left:6%;bottom:0;width:100%;height:calc(100% - var(--header));max-height:66vw;object-fit:cover;object-position:50% 0;mask-image:linear-gradient(to bottom,transparent,#000 4%),linear-gradient(to right,transparent,#000 8%);mask-composite:intersect}
 .shot:first-child img{transform:scaleX(-1);mask-image:linear-gradient(to bottom,transparent,#000 4%),linear-gradient(to left,transparent,#000 8%);mask-composite:intersect}
-.shot:not(:first-child){background:linear-gradient(#c0dcff,#bfdcff 14%)}
+.shot:not(:first-child){background:linear-gradient(#c0dcff,#b3d7fd 14%)}
 .album:after{content:"";position:absolute;inset:auto 0 0;height:max(43%,290px);background:linear-gradient(to top,#071e4be8,#071e4b8f 37%,transparent);mask-image:linear-gradient(to right,transparent 6%,black 28%);z-index:2;pointer-events:none}
 .caption{position:absolute;bottom:clamp(36px,6.5svh,88px);z-index:3;right:var(--side);width:min(33vw,484px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;color:#fff}
 .look{display:grid;align-content:center;min-height:44px;justify-self:start;gap:5px;font-size:clamp(16px,1.3vw,21px);line-height:1.1;text-shadow:0 1px 10px #120c0b40}
@@ -330,8 +330,8 @@ html:has(dialog[open]){overflow:hidden}
  .hero{height:100svh;min-height:min-content;grid-template-rows:minmax(170px,1fr) auto;grid-template-columns:minmax(0,1fr);padding-top:calc(var(--header) + env(safe-area-inset-top));background:var(--sky)}
  .album{position:relative;inset:auto;mask:none;container:portrait / size;overflow:hidden;min-height:0;z-index:0}
  .shot img,.shot:first-child img{width:100%;height:100%;max-height:none;left:0;mask:none;object-position:center top}
- .shot:first-child{background:#bfdcff}
- .shot:not(:first-child){background:#bfdcff}
+ .shot:first-child{background:#b3d7fd}
+ .shot:not(:first-child){background:#b3d7fd}
  .album:after{height:clamp(154px,49%,260px);mask:none;background:linear-gradient(transparent,#071e4b91 51%,#071e4bde)}
  .caption{width:auto;left:var(--gut);right:var(--gut);bottom:22px;gap:14px 10px}
  .caption .round{width:46px;height:46px}
@@ -616,7 +616,7 @@ html:has(dialog[open]){overflow:hidden}
  .photos{margin-top:16px;gap:26px}
  .photo{border-radius:18px}
  .photos .photo{aspect-ratio:1.12}
- .photos .photo img{object-position:50% 16%}
+ .photos .photo img{object-position:center}
  .photos h3{margin-top:18px}
  .color-sample{margin-bottom:30px}
  .color-sample .photo{aspect-ratio:1.35}
@@ -664,7 +664,7 @@ html:has(dialog[open]){overflow:hidden}
 }
 
 /* Лента услуг и движение фирменного знака */
-.shot img,.photos img{filter:url(#studio-light)}
+.photos [data-photo="0"] img{object-position:center bottom}
 .marquee{overflow:hidden;padding:18px 0;background:var(--blue);color:white}
 .marquee__track{display:flex;width:max-content;animation:run-line 88s linear infinite}
 .marquee span{display:flex;align-items:center;gap:40px;padding-left:40px;white-space:nowrap;font-size:clamp(18px,1.65vw,26px);font-weight:500;letter-spacing:-.02em}
