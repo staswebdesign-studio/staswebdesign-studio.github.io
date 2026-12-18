@@ -4,6 +4,44 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Wait for the browser to position an anchor or restore history before arming
+// already-rendered content. Freshly inserted catalogue items can enter immediately.
+let initialEntrances = [];
+function armEntrance(target, prepare, clip) {
+  if (initialEntrances) {
+    initialEntrances.push(anchorTop => {
+      const rect = target.getBoundingClientRect();
+      const bounds = clip?.getBoundingClientRect();
+      const inCurrentView = rect.bottom > 0 && rect.top < innerHeight;
+      const atAnchor = anchorTop != null && rect.bottom > anchorTop && rect.top < anchorTop+innerHeight;
+      if ((inCurrentView || atAnchor) && rect.right > Math.max(0,bounds?.left ?? 0) && rect.left < Math.min(innerWidth,bounds?.right ?? innerWidth)) return;
+      if (!reduced.matches && !target.matches(':focus-within')) prepare();
+    });
+  } else if (!reduced.matches && !target.matches(':focus-within')) prepare();
+}
+function finishInitialLayout() {
+  const pending = initialEntrances;
+  initialEntrances = null;
+  const anchor = document.getElementById(location.hash.slice(1));
+  const anchorTop = anchor ? anchor.getBoundingClientRect().top - ($('.head')?.offsetHeight || 0) : null;
+  pending.forEach(prepare => prepare(anchorTop));
+}
+
+const entryClasses = ['section-pending','review-pending','awaiting-entry'];
+const entranceIds = ['section-entry','review-entry','review-star','catalogue-entry'];
+function finishEntrance(target) {
+  target.classList.remove(...entryClasses);
+  target.getAnimations().filter(animation => entranceIds.includes(animation.id)).forEach(animation => animation.cancel());
+}
+document.addEventListener('focusin',event => {
+  for (let target = event.target; target instanceof Element; target = target.parentElement) finishEntrance(target);
+});
+reduced.addEventListener('change',event => {
+  if (!event.matches) return;
+  document.querySelectorAll('.section-pending,.review-pending,.awaiting-entry').forEach(finishEntrance);
+  document.getAnimations().filter(animation => entranceIds.includes(animation.id)).forEach(animation => animation.cancel());
+});
+
 function prepareSectionEntrances() {
   if (reduced.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const selector = [
@@ -17,6 +55,8 @@ function prepareSectionEntrances() {
     for (const {target,isIntersecting} of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
+      if (!target.classList.contains('section-pending')) continue;
+      target.classList.remove('section-pending');
       if (reduced.matches || target.matches(':focus-within')) continue;
       target.animate([{opacity:.42,translate:'0 7px'},{opacity:1,translate:'none'}], {
         id:'section-entry',duration:450,delay:Math.min(order++ * 35,105),
@@ -24,15 +64,18 @@ function prepareSectionEntrances() {
       });
     }
   },{rootMargin:'0px 0px 0px 0px'});
-  $$(selector).forEach(target => observer.observe(target));
-  reduced.addEventListener('change',event => {
-    if (!event.matches) return;
-    document.getAnimations().filter(a => a.id === 'section-entry').forEach(a => a.cancel());
-  });
+  $$(selector).forEach(target => armEntrance(target,() => {
+    target.classList.add('section-pending');
+    observer.observe(target);
+  }));
 }
 prepareSectionEntrances();
 
 if ($('#top')) setupSalon();
+if ((location.hash || performance.getEntriesByType('navigation')[0]?.type !== 'navigate') && document.readyState !== 'complete') {
+  window.addEventListener('pageshow',() => setTimeout(finishInitialLayout,0),{once:true});
+} else finishInitialLayout();
+
 function setupSalon() {
 const mobileLayout = matchMedia('(max-width: 1000px)');
 const pageScroll = $('.page-scroll');
@@ -270,18 +313,13 @@ const entranceObserver = 'IntersectionObserver' in window && Element.prototype.a
   : null;
 function observeEntrance(target) {
   if (!entranceObserver || reduced.matches) return;
-  target.getAnimations().find(animation => animation.id === 'catalogue-entry')?.cancel();
-  entranceObserver.unobserve(target);
-  target.classList.add('awaiting-entry');
-  entranceObserver.observe(target);
+  armEntrance(target,() => {
+    target.getAnimations().find(animation => animation.id === 'catalogue-entry')?.cancel();
+    entranceObserver.unobserve(target);
+    target.classList.add('awaiting-entry');
+    entranceObserver.observe(target);
+  });
 }
-function clearEntrances(event) {
-  if (!event.matches || !entranceObserver) return;
-  entranceObserver.disconnect();
-  $$('.awaiting-entry').forEach(el => el.classList.remove('awaiting-entry'));
-  document.getAnimations().filter(a => a.id === 'catalogue-entry').forEach(a => a.cancel());
-}
-reduced.addEventListener('change',clearEntrances);
 $$('#prices .search, #prices .tabs, #prices .bill, #prices .update').forEach(observeEntrance);
 function renderList(replay = false) {
   const term = neat(search.value);
@@ -785,7 +823,9 @@ function reviewStep(step,instant) {
   reviews.scrollTo({left,behavior:instant || reduced.matches ? 'instant':'smooth'});
 }
 arrows($('#reviews'),reviewStep);
-const revealedReviews = new Set();
+if ('IntersectionObserver' in window && Element.prototype.animate) {
+  cards.forEach(card => armEntrance(card,() => card.classList.add('review-pending'),reviews));
+}
 let reviewsInView = false;
 function syncVisibleReviews() {
   if (!reviewsInView) return;
@@ -796,17 +836,17 @@ function syncVisibleReviews() {
     const overlap = Math.min(rect.right,bounds.right) - Math.max(rect.left,bounds.left);
     if (overlap < rect.width * .14) return;
     if (first === -1) first = index;
-    if (revealedReviews.has(card)) return;
-    revealedReviews.add(card);
+    if (!card.classList.contains('review-pending')) return;
+    card.classList.remove('review-pending');
     if (reduced.matches) return;
     card.animate(
       [{opacity:.5,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
-      {duration:560,easing:'cubic-bezier(.2,.7,.25,1)'}
+      {id:'review-entry',fill:'backwards',duration:560,easing:'cubic-bezier(.2,.7,.25,1)'}
     );
     card.querySelectorAll('.stars svg').forEach((star,i) => {
       star.getAnimations().forEach(animation => animation.cancel());
       star.animate([{opacity:.15,transform:'translateY(3px) scale(.85)'},{opacity:1,transform:'none'}],
-        {duration:420,delay:i*65,fill:'backwards',easing:'cubic-bezier(.2,.7,.25,1)'});
+        {id:'review-star',duration:420,delay:i*65,fill:'backwards',easing:'cubic-bezier(.2,.7,.25,1)'});
     });
   });
   const label = $('.review-nav .sr');
