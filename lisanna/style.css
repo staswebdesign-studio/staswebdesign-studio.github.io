@@ -314,7 +314,10 @@ footer .wrap{padding:30px 0 38px;border-top:1px solid #fff3}
 .wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .wordmark:hover{filter:brightness(1.4)}
 .dev{display:inline-flex;align-items:center;gap:8px}
-.dev span{color:var(--gold);display:inline-block;font-size:23px;animation:point 1.6s ease-in-out infinite}
+.dev span{color:var(--gold);display:inline-block;font-size:23px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .dev:hover span{animation:point 1.2s ease-in-out infinite}
+}
 @keyframes point{0%,100%{transform:translate(0,0)}50%{transform:translate(7px,-7px) scale(1.16)}}
 .cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .15s}
 .cursor:before{content:"";position:absolute;left:-11px;top:-11px;width:22px;height:22px;box-sizing:border-box;border:2px solid var(--gold);box-shadow:0 0 0 1px #1119,inset 0 0 0 1px #1118;border-radius:50%;transition:transform .22s}
@@ -360,11 +363,17 @@ dialog::backdrop{background:#080807e8;backdrop-filter:blur(8px)}
 .gallery-prev{left:0}
 .gallery-prev svg{rotate:180deg}
 dialog[open] figure{animation:open .3s var(--ease)}
+#viewer.closing,#viewer.closing::backdrop{animation:viewer-out .3s ease-in-out both}
+#viewer.closing figure{animation:shrink .3s ease-in-out both}
+@keyframes viewer-out{to{opacity:0}}
+@keyframes shrink{to{transform:scale(.94)}}
 @keyframes open{from{transform:scale(.94);opacity:.2}}
 .care{overflow:hidden;background:var(--night);color:var(--paper)}
 .care-grid{display:grid;grid-template-columns:.9fr 1fr;gap:8vw;align-items:center}
 .comparison{position:relative;max-width:420px;justify-self:center}
 .comparison img{display:block;width:100%;height:auto}
+.comparison span{position:absolute;left:4%;top:2.4%;padding:6px 15px;border-radius:20px;font-size:clamp(13px,1vw,15px);font-weight:700;line-height:1.35;background:#10100fea;color:var(--paper)}
+.comparison span:last-child{top:56.2%;background:var(--gold);color:var(--ink)}
 .care h2{margin-block:24px}
 .care em,.zones b{color:var(--gold)}
 .care-copy>p:not(.location){color:#dedcd6}
@@ -377,7 +386,10 @@ dialog[open] figure{animation:open .3s var(--ease)}
 .work img{display:block;width:100%;height:100%;object-fit:cover}
 .work[data-category="3"]{aspect-ratio:720/1190}
 .work[data-category="3"] img{object-fit:contain;background:var(--night)}
+.works.folding{overflow:clip;align-content:start}
+.works.folding .work:nth-child(n+7){opacity:0;transition:opacity .28s ease;pointer-events:none}
 .more{margin:30px auto 0;display:flex}
+.more svg{transition:rotate .35s var(--ease)}
 .more[aria-expanded=true] svg{rotate:180deg}
 
 @media(max-width:1360px){
