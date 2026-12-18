@@ -220,6 +220,8 @@ function setupPortraits() {
 }
 setupPortraits();
 
+const entrances = setupEntrances();
+
 function setupPhotos() {
   const viewer = $('#viewer');
   const ideas = $$('[data-photo]');
@@ -231,17 +233,14 @@ function setupPhotos() {
   let shown = pageSize;
   let buttons = ideas;
 
-  function renderGallery(refilter = false) {
+  function renderGallery() {
     works.forEach(button => {
       const position = matching.indexOf(button);
       const visible = position >= 0 && position < shown;
-      const entering = button.hidden || refilter;
+      const wasVisible = !button.hidden;
+      if (visible === wasVisible) return;
       button.hidden = !visible;
-      if (visible && entering && !reduced.matches) {
-        button.animate([{opacity:0, scale:.96}, {opacity:1, scale:1}], {
-          duration:320, delay:(position % 4) * 40, easing:'ease-out', fill:'backwards'
-        });
-      }
+      if (visible) entrances?.observe(button);
     });
     const expanded = shown >= matching.length;
     more.hidden = matching.length <= pageSize;
@@ -256,7 +255,7 @@ function setupPhotos() {
     const category = filter.dataset.filter;
     matching = works.filter(button => category === 'all' || button.dataset.category === category);
     shown = pageSize;
-    renderGallery(true);
+    renderGallery();
   }));
   more.addEventListener('click', () => {
     const collapse = shown >= matching.length;
@@ -504,34 +503,55 @@ function setupPointer() {
 setupPointer();
 
 function setupEntrances() {
-  if (!window.IntersectionObserver || !Element.prototype.animate) return;
-  const ease = 'cubic-bezier(.2,.8,.2,1)';
-  const settle = 'cubic-bezier(.2,1.42,.34,1)';
+  if (!window.IntersectionObserver || !Element.prototype.animate || reduced.matches) return;
+
   const observer = new IntersectionObserver(entries => {
+    let stagger = 0;
     for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
+      if (!isIntersecting || target.hidden) continue;
       observer.unobserve(target);
+      target.classList.remove('awaiting-entry');
       if (reduced.matches || document.body.classList.contains('keyboard')) continue;
-      const index = Array.from(target.parentElement.children).indexOf(target);
-      const delay = target.matches('article,figure,li,.work') ? index % 3 * 75 : 0;
-      const offset = target.matches('figure,.work') ? 36 : 24;
+
+      const delay = Math.min(stagger * 70, 210);
+      stagger++;
       target.animate([
-        {opacity:0, translate:'0 ' + offset + 'px'},
+        {opacity:0, translate:'0 38px'},
         {opacity:1, translate:'0 0'}
-      ], {duration:720, delay, easing:ease, fill:'backwards'});
+      ], {
+        id:'entrance', duration:880, delay, fill:'backwards',
+        easing:'cubic-bezier(.22,.61,.25,1)'
+      });
       target.querySelectorAll('.star').forEach((star, i) => {
         star.animate([
-          {transform:'scale(.1) rotate(-65deg)', opacity:0},
+          {transform:'scale(.45) rotate(-25deg)', opacity:0},
           {transform:'scale(1) rotate(0)', opacity:1}
-        ], {duration:440, delay:delay + 230 + i * 80, easing:settle, fill:'backwards'});
+        ], {
+          duration:480, delay:delay + 240 + i * 75, fill:'backwards',
+          easing:'cubic-bezier(.2,.8,.3,1)'
+        });
       });
-      if (target.matches('.kid-art')) {
-        target.querySelector('img').animate([
-          {rotate:'-7deg', scale:.9}, {rotate:'3deg', scale:1.04}, {rotate:'0deg', scale:1}
-        ], {duration:980, easing:ease});
-      }
     }
-  }, {threshold:.08});
-  $$('main h2, .reasons article, .rates article, .photos article, .work, .color-sample, .color-steps li, .kid-art, .kid-tips li, .track figure, .questions article, .mapbox, .contact-links, .finish .pair, .big').forEach(el => observer.observe(el));
+  }, {rootMargin:'0px 0px -24px 0px'});
+
+  // Keep the resting layout for anchors, and hide each card before its first visible frame.
+  function observe(element) {
+    if (reduced.matches) return;
+    if (element.matches('.work') && !element.classList.contains('awaiting-entry')) {
+      element.getAnimations().find(animation => animation.id === 'entrance')?.cancel();
+    }
+    element.classList.add('awaiting-entry');
+    observer.observe(element);
+  }
+
+  const targets = [
+    '#ideas .row', '.photos article', '#prices h2', '.lead', '.rates article', '.bill',
+    '.color-sample', '.color h2', '.color-steps li', '.color .btn',
+    '.kid-art', '.kids h2', '.kid-tips li', '.kids .btn',
+    '#gallery .row', '.filters', '.work:not([hidden])', '#about h2', '.reasons article',
+    '.reviews .row', '.track figure', '.faq .split > div:first-child', '.questions article',
+    '#contacts > div', '.finish h2', '.finish p', '.finish .pair', '.big'
+  ];
+  $$(targets.join(',')).forEach(observe);
+  return {observe};
 }
-setupEntrances();
