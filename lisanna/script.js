@@ -185,6 +185,8 @@ function setupStudio() {
       }),
     );
   }
+  const mobileReviews = matchMedia('(max-width: 720px)');
+
   function animateStars(target, delay) {
     if (reduced.matches) return;
     target.querySelectorAll('.star').forEach((star, i) => {
@@ -193,7 +195,7 @@ function setupStudio() {
         {transform:'scale(.45) rotate(-25deg)', opacity:0},
         {transform:'scale(1) rotate(0)', opacity:1}
       ], {
-        duration:480, delay:delay + 240 + i * 75, fill:'backwards',
+        duration:480, delay:delay + i * 65, fill:'backwards',
         easing:'cubic-bezier(.2,.8,.3,1)'
       });
     });
@@ -205,7 +207,6 @@ function setupStudio() {
     const pager = $('.review-pager');
     const [previous, next] = pager.querySelectorAll('button');
     const counter = pager.querySelector('.review-index');
-    const mobile = matchMedia('(max-width: 720px)');
 
     function step() {
       return cards[1].offsetLeft - cards[0].offsetLeft;
@@ -215,20 +216,11 @@ function setupStudio() {
       return Math.max(0, Math.min(cards.length - 1, Math.round(list.scrollLeft / step())));
     }
 
-    let previousIndex = 0;
     function sync() {
-      pager.hidden = !mobile.matches;
-      list.tabIndex = mobile.matches ? 0 : -1;
-      if (!mobile.matches) return;
+      pager.hidden = !mobileReviews.matches;
+      list.tabIndex = mobileReviews.matches ? 0 : -1;
+      if (!mobileReviews.matches) return;
       const active = index();
-      if (active !== previousIndex) {
-        const card = cards[active];
-        previousIndex = active;
-        if (!reduced.matches && !card.classList.contains('awaiting-entry')) {
-          animateIn(card.querySelector('blockquote'));
-          animateStars(card, 80);
-        }
-      }
       const value = (active + 1) + ' / ' + cards.length;
       if (counter.textContent !== value) counter.textContent = value;
       previous.disabled = active === 0;
@@ -248,7 +240,7 @@ function setupStudio() {
     next.addEventListener('click', () => go(1));
     list.addEventListener('scroll', sync, { passive: true });
     new ResizeObserver(sync).observe(list);
-    mobile.addEventListener('change', sync);
+    mobileReviews.addEventListener('change', sync);
     sync();
   }
   function setupMap() {
@@ -676,7 +668,7 @@ function setupStudio() {
           id:'entrance', duration:880, delay, fill:'backwards',
           easing:'cubic-bezier(.22,.61,.25,1)'
         });
-        animateStars(target, delay);
+        animateStars(target, delay + 240);
       }
     }, {rootMargin:'0px 0px -24px 0px'});
 
@@ -690,10 +682,51 @@ function setupStudio() {
       observer.observe(element);
     }
 
+    // A neighbouring slide peeks out by 10px. Start once as its content enters,
+    // independently of the pager switching at the midpoint of the swipe.
+    const reviews = $$('.review-card');
+    const slides = new IntersectionObserver(entries => {
+      for (const {target, intersectionRatio} of entries) {
+        if (!mobileReviews.matches) return;
+        if (intersectionRatio < .06) {
+          target.getAnimations({subtree:true}).forEach(animation => animation.cancel());
+          target.classList.add('awaiting-entry');
+          continue;
+        }
+        if (!target.classList.contains('awaiting-entry')) continue;
+        target.classList.remove('awaiting-entry');
+        if (reduced.matches) continue;
+        animateStars(target, 0);
+        target.querySelectorAll('blockquote, figcaption').forEach((part, i) => {
+          part.animate([
+            {opacity:0, translate:'0 10px'},
+            {opacity:1, translate:'0 0'}
+          ], {duration:500, delay:i * 65, fill:'backwards', easing:'cubic-bezier(.22,.61,.25,1)'});
+        });
+      }
+    }, {threshold:.06});
+
+    function observeReviews() {
+      slides.disconnect();
+      for (const card of reviews) {
+        observer.unobserve(card);
+        if (mobileReviews.matches) {
+          card.getAnimations({subtree:true}).forEach(animation => animation.cancel());
+          card.classList.add('awaiting-entry');
+          slides.observe(card);
+        } else {
+          card.classList.remove('awaiting-entry');
+          observe(card);
+        }
+      }
+    }
+    mobileReviews.addEventListener('change', observeReviews);
+    observeReviews();
+
     const targets = [
       '.heading', '.market-images', '.market article', '.look', '.rates', '.bill',
       '.comparison', '.care-copy h2', '.care-copy p', '.zones a', '.filters', '.lotus-scene',
-      '.studio h2', '.studio li', '.review-card', '.faq > div:first-child', '.questions article',
+      '.studio h2', '.studio li', '.faq > div:first-child', '.questions article',
       '.contacts > div', '.final h2', '.final p', '.invite', '.wordmark'
     ];
     $$(targets.join(',')).forEach(observe);
