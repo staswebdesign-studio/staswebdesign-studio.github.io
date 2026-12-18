@@ -11,28 +11,14 @@ document.addEventListener('pointerdown', () => document.documentElement.classLis
 function setupPointer() {
   const cursor = $('.cursor');
   const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  let x, y, left, top, pending;
-  function follow() {
-    left += (x - left) * .22;
-    top += (y - top) * .22;
-    cursor.style.transform = 'translate(' + left + 'px,' + top + 'px)';
-    pending = Math.hypot(x - left, y - top) > .3 ? requestAnimationFrame(follow) : null;
-  }
-  window.addEventListener('mousemove', event => {
-    if (!enabled.matches) return;
-    x = event.clientX;
-    y = event.clientY;
-    if (!cursor.classList.contains('on')) {
-      left = x;
-      top = y;
-      cursor.classList.add('on');
-    }
-    if (!pending) follow();
-  });
-  document.addEventListener('mouseover', event => {
+  document.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType === 'touch') return;
+    cursor.style.transform = 'translate3d(' + event.clientX + 'px,' + event.clientY + 'px,0)';
+    cursor.classList.add('on');
     cursor.classList.toggle('link', !!event.target.closest('a,button,label'));
-  });
+  }, {passive:true});
   document.addEventListener('mouseleave', () => cursor.classList.remove('on'));
+  window.addEventListener('blur', () => cursor.classList.remove('on'));
 }
 setupPointer();
 
@@ -91,7 +77,7 @@ function setupStudio() {
     if (menu.inert) return;
     if (event.key === 'Escape') setMenu(false, true);
     if (event.key !== 'Tab') return;
-    const first = burger;
+    const first = $('.head .brand');
     const last = menu.querySelector('.pair a:last-child');
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
@@ -199,6 +185,20 @@ function setupStudio() {
       }),
     );
   }
+  function animateStars(target, delay) {
+    if (reduced.matches) return;
+    target.querySelectorAll('.star').forEach((star, i) => {
+      star.getAnimations().forEach(animation => animation.cancel());
+      star.animate([
+        {transform:'scale(.45) rotate(-25deg)', opacity:0},
+        {transform:'scale(1) rotate(0)', opacity:1}
+      ], {
+        duration:480, delay:delay + 240 + i * 75, fill:'backwards',
+        easing:'cubic-bezier(.2,.8,.3,1)'
+      });
+    });
+  }
+
   function setupReviewSlider() {
     const list = $('#review-list');
     const cards = [...list.children];
@@ -215,11 +215,20 @@ function setupStudio() {
       return Math.max(0, Math.min(cards.length - 1, Math.round(list.scrollLeft / step())));
     }
 
+    let previousIndex = 0;
     function sync() {
       pager.hidden = !mobile.matches;
       list.tabIndex = mobile.matches ? 0 : -1;
       if (!mobile.matches) return;
       const active = index();
+      if (active !== previousIndex) {
+        const card = cards[active];
+        previousIndex = active;
+        if (!reduced.matches && !card.classList.contains('awaiting-entry')) {
+          animateIn(card.querySelector('blockquote'));
+          animateStars(card, 80);
+        }
+      }
       const value = (active + 1) + ' / ' + cards.length;
       if (counter.textContent !== value) counter.textContent = value;
       previous.disabled = active === 0;
@@ -306,6 +315,27 @@ function setupStudio() {
 
   function setupPortrait() {
     const root = $('[data-ares-scene]');
+    const light = $('.sunlight');
+    const dust = $('.dust');
+    for (let i = 0; i < 24; i++) {
+      const glint = document.createElement('i');
+      glint.style.left = (i % 2 ? 72 + Math.random() * 27 : 8 + Math.random() * 24) + '%';
+      glint.style.top = (10 + Math.random() * 87) + '%';
+      glint.style.animationDelay = (-Math.random() * 9) + 's';
+      glint.style.animationDuration = (5 + Math.random() * 6) + 's';
+      dust.append(glint);
+    }
+    root.addEventListener('pointermove', event => {
+      if (reduced.matches || event.pointerType !== 'mouse') return;
+      const dx = event.clientX / innerWidth - .5;
+      const dy = event.clientY / innerHeight - .5;
+      light.style.translate = dx * 30 + '% ' + dy * 25 + '%';
+      dust.style.translate = dx * -42 + 'px ' + dy * -32 + 'px';
+    });
+    root.addEventListener('pointerleave', () => {
+      light.style.translate = '';
+      dust.style.translate = '';
+    });
     const subjects = [
       ['Ваш взгляд', 'в деталях', 'Наращивание ресниц, восстановление бровей и\u00a0волос рядом с\u00a0Благовещенском.'],
       ['Лёгкие', 'ресницы', 'Наращивание с плавным изгибом и акцентом у внешнего уголка глаза.', 'наращивание ресниц'],
@@ -371,32 +401,34 @@ function setupStudio() {
     }, {passive:true});
   }
   // The same removal service is listed in both lash price sheets.
-  const removal = {name:'Снятие чужой работы', price:300, icon:'lashes'};
+  const removal = {name:'Снятие чужой работы', price:300, icon:'remove'};
   function extensions(prefix, prices) {
     const volumes = ['Классический объём 1D','Двойной объём 2D','Тройной объём 3D','Голливудский объём 4–5D','Экспресс-наращивание'];
     return volumes.map((label, index) => ({
-      name:prefix + label, label, price:prices[index], icon:'lashes', group:'extension'
+      name:prefix + label, label, price:prices[index], icon:(prefix.startsWith('LED') ? 'led' : 'lash') + index, group:'extension'
     }));
   }
-  const architecture = {name:'Архитектура бровей', price:1000, icon:'brows'};
-  const lamination = {name:'Ламинирование бровей', price:1500, icon:'brows'};
-  const combo = {name:'Архитектура бровей + ламинирование', price:2000, icon:'brows'};
+  const architecture = {name:'Архитектура бровей', price:1000, icon:'design'};
+  const lamination = {name:'Ламинирование бровей', price:1500, icon:'lift'};
+  const combo = {name:'Архитектура бровей + ламинирование', price:2000, icon:'package'};
   const zones = [
     {label:'Одна зона', price:1000},
     {label:'Передняя часть головы', price:4000},
     {label:'Вся голова', price:6500}
-  ].map(zone => ({...zone, name:'Восстановление волос · ' + zone.label, icon:'hair', group:'hair'}));
+  ].map((zone, i) => ({...zone, name:'Восстановление волос · ' + zone.label, icon:['spot','front','whole'][i], group:'hair'}));
   const rates = [
     [...extensions('Ресницы · ', [1900,2000,2200,2400,2100]),
-     {name:'Окрашивание ресниц', price:300, icon:'lashes'}, removal],
+     {name:'Окрашивание ресниц', price:300, icon:'dye'}, removal],
     [...extensions('LED · ', [2200,2500,2700,3000,2700]), removal],
     [architecture, combo, lamination,
-     {name:'Окрашивание бровей', price:500, icon:'brows'},
-     {name:'Коррекция бровей', price:500, icon:'brows'},
-     {name:'Наращивание бровей', price:1200, icon:'brows'}],
-    [{name:'Восстановление роста бровей', price:2000, icon:'brows'}, ...zones]
+     {name:'Окрашивание бровей', price:500, icon:'browTint'},
+     {name:'Коррекция бровей', price:500, icon:'shape'},
+     {name:'Наращивание бровей', price:1200, icon:'fibres'}],
+    [{name:'Восстановление роста бровей', price:2000, icon:'growth'}, ...zones]
   ];
   const selected = new Set();
+  const rows = new Map();
+  const seenIcons = new Set();
   let category = 0;
   const rateButtons = $$('[data-rate]');
 
@@ -456,11 +488,17 @@ function setupStudio() {
     const link = $('.bill .btn');
     const lines = [];
     let total = 0;
-    selection.replaceChildren();
+    if (!rows.size) selection.textContent = '';
+    for (const [item, row] of rows) {
+      if (selected.has(item)) continue;
+      row.remove();
+      rows.delete(item);
+    }
     for (const item of selected) {
       total += item.price;
       const label = item.name + ' · ' + rub(item.price);
       lines.push(label);
+      if (rows.has(item)) continue;
       const button = document.createElement('button');
       button.setAttribute('aria-label', 'Убрать ' + item.name);
       button.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-' + item.icon + '"/></svg><span>' + label + '</span><span aria-hidden="true">×</span>';
@@ -469,16 +507,25 @@ function setupStudio() {
         choose(item);
         (selection.children[index] || selection.lastElementChild || link).focus({preventScroll:true});
       });
+      rows.set(item, button);
       selection.append(button);
+      if (!reduced.matches && !seenIcons.has(item.icon)) {
+        button.querySelector('svg').animate([
+          {strokeDasharray:'0 140', opacity:0},
+          {strokeDasharray:'140 140', opacity:1}
+        ], {duration:680, easing:'ease-out'});
+      }
+      seenIcons.add(item.icon);
     }
     if (!selected.size) selection.textContent = 'Отметьте услуги в прайсе, чтобы узнать общую стоимость.';
+    const changed = bill.textContent !== rub(total);
     bill.textContent = rub(total);
     const message = selected.size
       ? ['Здравствуйте! Хочу записаться в «Лисанну».', ...lines, 'Итого ' + rub(total) + '. Когда можно прийти?'].join('\n')
       : 'Здравствуйте! Помогите подобрать процедуру для первого визита.';
     link.href = waLink(message);
     link.firstChild.nodeValue = selected.size ? 'Обсудить в WhatsApp' : 'Помогите выбрать';
-    animateIn(bill);
+    if (changed) animateIn(bill);
   }
   rateButtons.forEach((button, i) => button.addEventListener('click', () => showCategory(i)));
   showCategory(0);
@@ -493,61 +540,65 @@ function setupStudio() {
     $('.zones').append(link);
   });
 
-  function setupViewer() {
-    const viewer = $('#viewer');
-    const zoom = $('.zoom');
-    const image = zoom.querySelector('img');
-    function magnify(active) {
-      zoom.setAttribute('aria-pressed', String(active));
-      zoom.setAttribute('aria-label', active ? 'Уменьшить прайс' : 'Увеличить прайс');
-    }
-    $$('.sheets button').forEach(button => button.addEventListener('click', () => {
-      const source = button.querySelector('img');
-      image.src = source.src;
-      image.alt = source.alt;
-      lenis?.stop();
-      viewer.showModal();
-      viewer.append($('.cursor'));
-    }));
-    function origin(event) {
-      const rect = zoom.getBoundingClientRect();
-      const x = (event.clientX - rect.x) / rect.width;
-      const y = (event.clientY - rect.y) / rect.height;
-      image.style.transformOrigin = (x * 100) + '% ' + (y * 100) + '%';
-    }
-    zoom.addEventListener('pointermove', event => {
-      origin(event);
-      if (event.pointerType === 'mouse') zoom.classList.add('inspecting');
-    });
-    zoom.addEventListener('pointerleave', () => zoom.classList.remove('inspecting'));
-    zoom.addEventListener('pointerdown', event => {
-      if (event.pointerType === 'touch') zoom.setPointerCapture(event.pointerId);
-    });
-    zoom.addEventListener('click', event => {
-      zoom.classList.remove('inspecting');
-      if (event.detail) origin(event);
-      else image.style.transformOrigin = 'center';
-      magnify(zoom.getAttribute('aria-pressed') !== 'true');
-    });
-    $('.dismiss').addEventListener('click', () => viewer.close());
-    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
-    viewer.addEventListener('close', () => {
-      document.body.append($('.cursor'));
-      zoom.classList.remove('inspecting');
-      magnify(false);
-      lenis?.start();
-    });
-  }
-
   function setupGallery() {
     const filters = $$('[data-filter]');
     const photos = $$('.work');
     const more = $('.more');
+    const viewer = $('#viewer');
+    const image = viewer.querySelector('img');
+    let current;
+
+    function display(photo) {
+      current = photo;
+      const source = photo.querySelector('img');
+      image.src = source.src;
+      image.alt = source.alt;
+      viewer.querySelector('figcaption').textContent = source.alt;
+      animateIn(image);
+    }
+    function step(delta) {
+      const shown = photos.filter(photo => !photo.hidden);
+      display(shown[(shown.indexOf(current) + delta + shown.length) % shown.length]);
+    }
+    photos.forEach(photo => photo.addEventListener('click', () => {
+      display(photo);
+      lenis?.stop();
+      viewer.showModal();
+      viewer.append($('.cursor'));
+    }));
+    $('.dismiss').addEventListener('click', () => viewer.close());
+    $('.gallery-prev').addEventListener('click', () => step(-1));
+    $('.gallery-next').addEventListener('click', () => step(1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') step(-1);
+      if (event.key === 'ArrowRight') step(1);
+    });
+    let start;
+    image.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive:true});
+    image.addEventListener('touchend', event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(45, Math.abs(dy))) step(dx < 0 ? 1 : -1);
+      start = null;
+    }, {passive:true});
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      document.body.append($('.cursor'));
+      lenis?.start();
+    });
+
     function filter(category, all = false) {
       filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
       photos.forEach((photo, i) => {
-        photo.hidden = category === '0' ? !all && i >= 6 : photo.dataset.category !== category;
-        if (!photo.hidden) entrances?.observe(photo);
+        const hidden = category === '0' ? !all && i >= 6 : photo.dataset.category !== category;
+        if (photo.hidden === hidden) return;
+        photo.hidden = hidden;
+        if (!hidden) entrances?.observe(photo);
       });
       more.hidden = category !== '0';
       more.setAttribute('aria-expanded', String(all));
@@ -559,6 +610,7 @@ function setupStudio() {
       filter('0', expand);
       if (!expand) scrollToSection($('#gallery'));
     });
+    photos.slice(0, 6).forEach(photo => entrances?.observe(photo));
     filter('0');
   }
   const styleButtons = $$('[data-pick]');
@@ -590,15 +642,7 @@ function setupStudio() {
           id:'entrance', duration:880, delay, fill:'backwards',
           easing:'cubic-bezier(.22,.61,.25,1)'
         });
-        target.querySelectorAll('.star').forEach((star, i) => {
-          star.animate([
-            {transform:'scale(.45) rotate(-25deg)', opacity:0},
-            {transform:'scale(1) rotate(0)', opacity:1}
-          ], {
-            duration:480, delay:delay + 240 + i * 75, fill:'backwards',
-            easing:'cubic-bezier(.2,.8,.3,1)'
-          });
-        });
+        animateStars(target, delay);
       }
     }, {rootMargin:'0px 0px -24px 0px'});
 
@@ -613,16 +657,15 @@ function setupStudio() {
     }
 
     const targets = [
-      '.heading', '.market-images', '.market article', '.look', '.rates', '.bill', '.originals',
-      '.comparison', '.care-copy h2', '.care-copy p', '.zones a', '.filters', '.studio .photo',
+      '.heading', '.market-images', '.market article', '.look', '.rates', '.bill',
+      '.comparison', '.care-copy h2', '.care-copy p', '.zones a', '.filters', '.lotus-scene',
       '.studio h2', '.studio li', '.review-card', '.faq > div:first-child', '.questions article',
-      '.arrival > *', '.contacts > div', '.final h2', '.final p', '.invite', '.wordmark'
+      '.contacts > div', '.final h2', '.final p', '.invite', '.wordmark'
     ];
     $$(targets.join(',')).forEach(observe);
     return {observe};
   }
   const entrances = setupEntrances();
   setupGallery();
-  setupViewer();
   setupPortrait();
 }
