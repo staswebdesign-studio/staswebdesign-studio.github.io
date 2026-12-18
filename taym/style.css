@@ -736,8 +736,8 @@ html:has(#booking[open]),body:has(#booking[open]){overflow:hidden}
 .head .logo,.dark .logo {display:block;width:clamp(84px,7vw,118px);height:auto}
 .head .nav {font-size:clamp(13px,1.03vw,16px);gap:clamp(12px,1.4vw,25px)}
 .head .bar-actions {gap:7px}
-.head .btn {background:transparent;border:1px solid #ffffff85;color:white;margin-left:4px}
-.head .btn:hover {background:#fff;color:#5a1124}
+.head .btn.primary {background:var(--copper);border-color:transparent;color:#fff;margin-left:4px}
+.head .btn.primary:hover,.head .btn.primary:focus-visible {background:#920a20;color:#fff}
 .head .social {width:39px;height:39px;border-color:#ffffff62}
 .to-top .logo {height:auto}
 .pin-label {background:#bb0e2b;border-radius:4px}
@@ -807,8 +807,7 @@ html:has(#booking[open]),body:has(#booking[open]){overflow:hidden}
   .head .brand img,.policy-head .logo{transition:width .25s var(--ease)}
   .head.solid .bar,.policy-head.solid .bar{height:var(--compact-header)}
   .head.solid .brand img,.policy-head.solid .logo{width:80px}
-  .head .btn.primary{background:var(--copper);color:#fff;border-color:transparent;transition:background .18s,min-height .25s,padding .25s}
-  .head .btn.primary:hover,.head .btn.primary:focus-visible{background:#920a20;color:#fff}
+  .head .btn.primary{transition:background .18s,min-height .25s,padding .25s}
   .head .social{transition:width .25s,height .25s,background-color .18s}
   .head.solid .social{width:35px;height:35px}
   .head.solid .btn,.policy-head.solid .btn{min-height:40px;padding-inline:16px}
