@@ -400,7 +400,7 @@ html.lenis body {
  .facts>a{padding-right:10px}
  .facts>div{padding-left:12px;justify-content:center}
  .facts .icon{width:21px;height:21px}
- .scenes{justify-content:space-between;gap:8px;padding-top:16px;border-top:1px solid var(--glass)}
+ .hero .scenes{display:none}
  .progress{justify-content:flex-start;gap:12px;font-size:14px}
  .track{width:min(21vw,104px)}
  .round{width:44px;height:44px}
@@ -477,12 +477,11 @@ html.lenis body {
 }
 @media(max-width:700px) and (max-height:640px){
  .intro{padding-top:clamp(106px,19svh,120px)}
- .hero .facts{display:none}
+ .hero-foot{display:none}
  .intro p{font-size:14px;line-height:1.38}
  .intro .actions{margin-top:14px}
  .actions .btn{min-height:46px}
  h1{font-size:min(14.9vw,9svh);margin:8px 0 16px}
- .hero-foot{margin-top:16px}
 
  .mm{gap:8px;padding-block:var(--header) 12px}
  .mm-c{gap:8px}
@@ -493,7 +492,6 @@ html.lenis body {
  .intro p{font-size:14px}
  h1{font-size:min(14vw,8.6svh);margin:6px 0 12px}
  .intro .actions{margin-top:12px}
- .hero-foot{margin-top:12px}
  .scenes{padding-top:9px}
  .cover{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 }
@@ -506,20 +504,19 @@ html.lenis body {
  .mm .phones a{font-size:16px;min-height:36px}
  .mm-c p{font-size:13px}
  .mm .social{font-size:13px;padding-inline:6px;gap:6px}
- .cover{padding-bottom:12px}
+ .cover{padding-bottom:max(12px,env(safe-area-inset-bottom))}
  .photos{height:100%}
  .hero .photos img{height:100%;width:65%;mask-image:none}
  .hero .photos img:first-child{object-position:62% 0;top:clamp(0px,70px - 11vw,20px)}
  .hero .photos img:not(:first-child){mask-image:linear-gradient(90deg,transparent,#000 36%)}
  .hero .photos:after{background:linear-gradient(180deg,#1a1116ce,transparent 27%,transparent 53%,#1a1116e8),linear-gradient(90deg,var(--night) 35%,#1a111697 58%,transparent)}
- .hero .intro{padding:0;margin-block:auto}
+ .hero .intro{padding:0;margin-block:auto 0}
  .place{font-size:13px}
  .hero h1{font-size:min(7.6vw,12svh);margin:6px 0 12px}
- .wide,.award,.hero .facts{display:none}
+ .wide,.award,.hero-foot{display:none}
  .hero .intro p{font-size:min(2.65vw,14px);line-height:1.4;max-width:335px}
  .intro .actions{width:326px;margin-top:10px;gap:8px}
  .actions .btn{min-height:44px;font-size:14px}
- .hero-foot{position:absolute;right:0;bottom:max(14px,env(safe-area-inset-bottom));margin:0}
  .scenes{border:0;padding:0;gap:14px}
  .track{width:55px}
  .progress{font-size:13px}
