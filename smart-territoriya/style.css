@@ -57,7 +57,11 @@ h1 em{margin:18px 0 0 6%;text-shadow:0 2px 16px #0a080bbc;-webkit-text-stroke:1.
 .cover p{max-width:min(480px,44vw);font-size:clamp(16px,1.27vw,20px);color:#e2dbe0;text-wrap:pretty}
 .actions{gap:32px;margin-top:32px}
 .rail{background:var(--pink);overflow:clip;color:#10060b;padding:17px 0 20px}
-.rail>div{display:flex;align-items:center;width:max-content;transform:translateX(3vw)}
+.rail>div{display:flex;align-items:center;width:max-content;will-change:transform}
+@media(prefers-reduced-motion:no-preference){
+ .rail>div{animation:marquee var(--duration,24s) linear infinite}
+}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--period,-50%),0,0)}}
 .rail span{font:600 clamp(32px,3.3vw,58px)/1.1 Oswald,sans-serif;letter-spacing:-.025em;text-transform:uppercase;display:flex;align-items:center}
 .rail span:after{content:'';margin:0 .85em;width:.75em;height:.75em;background:#10060b;mask:url(logo.svg) center/contain no-repeat;transform:rotate(12deg)}
 @media(hover:hover){
@@ -126,6 +130,10 @@ h3{font-size:clamp(38px,4.8vw,78px)}
 .intro p{max-width:520px;font-size:clamp(17px,1.5vw,22px)}
 .syllabus,.price-layout{align-items:start}
 .course-art{position:sticky;top:calc(var(--bar) + 36px);overflow:hidden}
+.course-frame{position:relative;overflow:hidden}
+/* Keep the actual printed certificates in the photo. */
+.course-frame:has(img[src$="graduates.webp"])::after{content:"";position:absolute;inset:0;background:url(img/certificates.webp) center top/cover no-repeat;mask-image:linear-gradient(transparent 25%,black 34%);pointer-events:none}
+.course-art img[src$="podology.webp"]{object-position:center 70%}
 .course-art img{width:100%;height:min(51vw,71vh);object-position:center 20%}
 .course-art img[src$="lesson.webp"]{object-position:32% center}
 .course-art img[src$="graduates.webp"]{object-position:center top}
@@ -181,14 +189,22 @@ blockquote{font-size:clamp(19px,1.7vw,27px);line-height:1.45;letter-spacing:-.02
 .model h3{font-size:clamp(32px,3.2vw,52px);margin-bottom:16px}
 .album{padding-top:0}
 .album .intro{display:flex;justify-content:space-between;gap:20px}
-.gallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:clamp(12px,1.65vw,30px);scrollbar-width:none;scroll-padding-inline:max(var(--pad),(100% - 1320px)/2);padding-inline:max(var(--pad),(100% - 1320px)/2)}
+.gallery{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:clamp(12px,1.65vw,30px);scrollbar-width:none;scroll-padding-inline:max(var(--pad),(100% - 1320px)/2);padding-inline:max(var(--pad),(100% - 1320px)/2)}
 .gallery::-webkit-scrollbar{display:none}
 .work{flex:none;width:clamp(248px,26vw,414px);scroll-snap-align:start;display:block;text-align:left}
 .work img{width:100%;height:auto;aspect-ratio:4/5}
 .work span{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;margin:16px 0 4px}
 .work:focus-visible{outline-offset:-4px}
-#viewer{max-width:96vw;width:min(660px,94vw);max-height:94dvh;padding:14px;overflow:auto}
-#viewer img{width:100%;height:calc(92dvh - 164px);object-fit:contain;touch-action:pan-y pinch-zoom;background:#0a080b}
+.gallery,.view-stage{user-select:none;-webkit-user-select:none}
+.gallery.dragging{scroll-snap-type:none}
+.work,.view-stage{cursor:grab}
+.dragging,.dragging .work{cursor:grabbing}
+.gallery img,.view-stage img{pointer-events:none;-webkit-user-drag:none}
+#viewer{max-width:96vw;width:min(660px,94vw);max-height:94dvh;padding:14px;overflow-x:hidden;overflow-y:auto}
+.view-stage{position:relative;width:100%;height:max(130px,calc(94dvh - 170px));touch-action:pan-y pinch-zoom;overflow:clip;contain:paint;background:var(--bg)}
+.view-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#caption{min-width:0}
+#viewer .close{z-index:2}
 #viewer .close{position:absolute;top:24px;right:24px;background:#090509cc;color:white}
 .view-info{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 0}
 #viewer .btn{width:100%}
@@ -206,7 +222,21 @@ blockquote{font-size:clamp(19px,1.7vw,27px);line-height:1.45;letter-spacing:-.02
 #map.loaded{visibility:visible}
 #map.loaded+.map-fallback{display:none}
 .leaflet-container{font-family:Manrope,sans-serif}
-.leaflet-tile-pane{filter:grayscale(.86)}
+.location{border:1px solid #ff96cc40;overflow:hidden}
+.leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(1.5) contrast(.83) sepia(.35) hue-rotate(260deg)}
+#map{background:#231921}
+#map .leaflet-control-zoom{border:1px solid #ffffff38;border-radius:18px;overflow:hidden}
+#map .leaflet-control-zoom a{background:#120e13;border-color:#ffffff25;color:var(--ink)}
+#map .leaflet-control-zoom a:hover{color:var(--pink)}
+#map .leaflet-control-attribution{background:#140c14e0;color:#f2e9ed}
+#map .leaflet-control-attribution a{color:#ffc7e6}
+#map .leaflet-tooltip{background:#180d15;color:var(--ink);border:1px solid #ff329f9c;box-shadow:0 3px 12px #0005;padding:7px 10px}
+#map .leaflet-tooltip-top:before{border-top-color:var(--pink)}
+#map .marker{box-shadow:0 0 0 8px #ff329f23,0 0 22px #ff329f66}
+.map-open{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);gap:14px;padding:0 21px;white-space:nowrap;border-radius:30px;background:var(--pink);color:var(--bg);box-shadow:0 4px 24px #08010755}
+.map-open .ico{color:inherit}
+.map-open:hover{background:#ff7ac2}
+.map-fallback{padding-bottom:50px}
 .marker{background:#0a080b;border-radius:100%;display:grid;place-items:center;border:2px solid var(--pink)}
 .leaflet-tooltip{font-weight:700;font-size:14px}
 footer{background:#180d15;padding:40px 0 24px;overflow:clip}
@@ -218,6 +248,9 @@ footer{background:#180d15;padding:40px 0 24px;overflow:clip}
 .signoff img{width:11.5%;height:auto;object-fit:contain}
 .signoff div{flex:1;white-space:nowrap}
 .signoff span{color:#fe0098;margin-left:.16em}
+.network-note{color:#998995;font-size:11px;line-height:1.5;margin-top:16px}
+.lift-word{display:inline-block;white-space:nowrap;perspective:480px}
+.lift-word>span{display:inline-block;transform-origin:center bottom}
 .legal{justify-content:space-between;color:var(--muted);border-top:1px solid var(--line);padding-top:25px;font-size:14px}
 .policy{max-width:850px}
 .policy h1{font-size:clamp(24px,5.25vw,66px);margin-top:0;overflow-wrap:anywhere}
@@ -237,7 +270,13 @@ footer{background:#180d15;padding:40px 0 24px;overflow:clip}
  h2{font-size:clamp(42px,11.7vw,70px)}
  .intro p{font-size:16px}
  .course-art{position:relative;top:auto}
+ .choices .course-art{margin:0 0 18px}
+ .choices .course-art img{height:min(69vw,41svh)}
+ .choices .course-art img[src$="graduates.webp"]{height:78vw}
+ .choices .course-art img[src$="lesson.webp"]{height:auto;aspect-ratio:1.54}
  .course-art img{height:78vw;object-position:50% 19%}
+ .course-art img[src$="podology.webp"]{object-position:center 60%}
+ .course-frame:has(img[src$="graduates.webp"])::after{mask-image:linear-gradient(transparent 30%,black 43%)}
  .syllabus{gap:24px}
  summary{gap:10px;padding:18px 0}
  .number{font-size:12px;width:18px}
@@ -282,12 +321,12 @@ footer{background:#180d15;padding:40px 0 24px;overflow:clip}
 @media(prefers-reduced-motion:no-preference){
  details[open]>.detail,details[open]>.price-item,#quotes figure:not([hidden]){animation:rise .42s var(--ease)}
  @supports(animation-timeline:view()){
-  .rail>div{animation:tape linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+
   .journal img,.store>img,.model img{animation:develop linear both;animation-timeline:view();animation-range:entry 0% entry 88%}
   .signoff{animation:logo-in linear both;animation-timeline:view();animation-range:entry 0% entry 96%}
  }
 }
-@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-38vw)}}
+
 @keyframes develop{from{clip-path:inset(0 8% 8% 0);transform:translateY(24px)}to{clip-path:inset(0);transform:none}}
 @keyframes logo-in{from{transform:translateY(30%) scale(.9)}to{transform:none}}
 
@@ -314,9 +353,9 @@ footer{background:#180d15;padding:40px 0 24px;overflow:clip}
 @media(max-width:760px){.steps .btn{margin-left:0}.steps section{padding-left:40px}.film{font-size:16px}.steps .btn{width:100%}.study{gap:38px}}
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
-  .steps section,.intro h2,.byline h2,.contacts h2,.review-head h2{animation:trace linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+
   .film img{animation:flip linear both;animation-timeline:view();animation-range:entry 0% cover 90%}
  }
 }
-@keyframes trace{from{opacity:.5;transform:translateY(25px)}to{opacity:1;transform:none}}
+
 @keyframes flip{from{transform:rotate(-12deg)}to{transform:rotate(4deg)}}
