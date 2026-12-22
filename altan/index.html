@@ -8,8 +8,8 @@
 <meta property="og:url" content="https://demo.aresagency.ru/altan/">
 <meta property="og:site_name" content="Алтан">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://demo.aresagency.ru/altan/og.jpg?v=5ce5cd8dba1b">
-<meta property="og:image:secure_url" content="https://demo.aresagency.ru/altan/og.jpg?v=5ce5cd8dba1b">
+<meta property="og:image" content="https://demo.aresagency.ru/altan/og.jpg?v=c855c87111c6">
+<meta property="og:image:secure_url" content="https://demo.aresagency.ru/altan/og.jpg?v=c855c87111c6">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Алтан | Автомойка и детейлинг в Хабаровске">
 <meta name="twitter:description" content="Трёхфазная мойка, химчистка, полировка и защитные покрытия. Выберите услуги для своей машины и запишитесь онлайн. Проспект 60-летия Октября, 204/1.">
-<meta name="twitter:image" content="https://demo.aresagency.ru/altan/og.jpg?v=5ce5cd8dba1b">
+<meta name="twitter:image" content="https://demo.aresagency.ru/altan/og.jpg?v=c855c87111c6">
 <meta name="twitter:image:alt" content="Алтан, автомойка и детейлинг в Хабаровске. Мастер наносит пену на автомобиль.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -27,8 +27,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="fonts/box.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/text-bold.woff2" type="font/woff2" crossorigin>
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('with-motion');</script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sections.css">
+<script src="js/lenis.min.js" defer></script>
 <script src="script.js" defer></script>
+<script src="sections.js" defer></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -56,11 +60,15 @@
 <a class="skip" href="#prices">К выбору услуг</a>
 <header>
   <div class="wrap topbar">
+    <button class="circle burger" aria-label="Открыть меню" data-ares-menu aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <a class="brand" href="#top" aria-label="Алтан, главная"><img class="logo" src="img/altan.svg" alt="Алтан" width="193" height="31"></a>
     <nav data-ares-nav aria-label="Основная навигация">
+        <a href="#care">Виды ухода</a>
         <a href="#prices">Услуги и цены</a>
         <a href="#place">О комплексе</a>
+        <a href="#works">Галерея</a>
         <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
         <a href="#contacts">Контакты</a>
     </nav>
     <div class="connect">
@@ -69,7 +77,7 @@
         <a class="circle" href="https://t.me/+79243019725" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram"><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg></a>
         <a class="circle" href="https://wa.me/79243019725?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B9%D0%BA%D1%83%3F" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></a>
       </div>
-      <button class="circle burger" aria-label="Открыть меню" data-ares-menu aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <a class="action primary header-book" href="https://n1252448.yclients.com/" target="_blank" rel="noopener noreferrer">Записаться</a>
     </div>
   </div>
 </header>
@@ -77,9 +85,12 @@
   <div class="wrap menu-content">
     <div class="menu-top"><a class="brand" href="#top"><img class="logo" src="img/altan.svg" alt="Алтан" width="193" height="31"></a><button class="circle" aria-label="Закрыть меню" data-ares-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <nav aria-label="Разделы сайта">
+        <a href="#care">Виды ухода</a>
         <a href="#prices">Услуги и цены</a>
         <a href="#place">О комплексе</a>
+        <a href="#works">Галерея</a>
         <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
         <a href="#contacts">Контакты</a>
     </nav>
     <div class="menu-end">
@@ -96,10 +107,15 @@
 <section class="hero" aria-labelledby="intro" data-ares-scene>
   <div class="backdrop">
     <div class="shot foam shown" aria-hidden="false"><img src="img/foam.webp" width="1440" height="892" alt="Нанесение пены на кузов" fetchpriority="high" draggable="false"></div>
-    <div class="shot wheel" aria-hidden="true"><img src="img/wheel.webp" width="1080" height="1506" alt="Мойка колеса вручную" draggable="false"></div>
-    <div class="shot interior" aria-hidden="true"><img src="img/interior.webp" width="1060" height="1382" alt="Чистка центральной консоли" draggable="false"></div>
-    <div class="shot light" aria-hidden="true"><img src="img/light.webp" width="1152" height="1606" alt="Отражение света на капоте и фаре" draggable="false"></div>
+    <div class="shot wheel" aria-hidden="true"><img src="img/wheel.webp" width="1440" height="2008" alt="Мойка колеса вручную" draggable="false"></div>
+    <div class="shot interior" aria-hidden="true"><img src="img/interior.webp" width="1440" height="1877" alt="Чистка центральной консоли" draggable="false"></div>
+    <div class="shot light" aria-hidden="true"><img src="img/light.webp" width="1440" height="2008" alt="Отражение света на капоте и фаре" draggable="false"></div>
     <div class="shot finish" aria-hidden="true"><img src="img/finish.webp" width="1440" height="861" alt="Чистый автомобиль в боксе" draggable="false"></div>
+  </div>
+  <div class="water-light" aria-hidden="true">
+    <svg class="droplet drop-large" viewBox="0 0 56 70"><defs><linearGradient id="water-sheen" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".36" stop-color="#b5ecff" stop-opacity=".22"/><stop offset=".7" stop-color="#142228" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".86"/></linearGradient><symbol id="drop" viewBox="0 0 56 70"><path d="M37 3C34 18 10 29 9 46 7 59 16 66 27 65 43 63 47 45 42 27Z" fill="url(#water-sheen)" stroke="#d7f0ff" stroke-opacity=".92" stroke-width="1.5"/><path d="M32 17C26 27 17 32 15 43" fill="none" stroke="#fff" stroke-opacity=".8" stroke-linecap="round" stroke-width="2.3"/></symbol></defs><use href="#drop"/></svg>
+    <svg class="droplet drop-small" viewBox="0 0 56 70"><use href="#drop"/></svg>
+    <svg class="glint" viewBox="0 0 64 64"><path fill="#fff8d8" d="M32 0c2 28 4 30 32 32-28 2-30 4-32 32C30 36 28 34 0 32 28 30 30 28 32 0Z"/></svg>
   </div>
   <div class="wrap hero-layout">
     <div class="offer">
@@ -119,9 +135,9 @@
         <button class="circle" id="prev" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
         <div class="frames">
           <button class="thumb" aria-label="Нанесение пены на кузов" aria-pressed="true"><img src="img/foam.webp" width="1440" height="892" alt="" draggable="false"></button>
-          <button class="thumb" data-ares-preview aria-label="Мойка колеса вручную" aria-pressed="false"><img src="img/wheel.webp" width="1080" height="1506" alt="" draggable="false"></button>
-          <button class="thumb" aria-label="Чистка центральной консоли" aria-pressed="false"><img src="img/interior.webp" width="1060" height="1382" alt="" draggable="false"></button>
-          <button class="thumb" aria-label="Отражение света на капоте и фаре" aria-pressed="false"><img src="img/light.webp" width="1152" height="1606" alt="" draggable="false"></button>
+          <button class="thumb" data-ares-preview aria-label="Мойка колеса вручную" aria-pressed="false"><img src="img/wheel.webp" width="1440" height="2008" alt="" draggable="false"></button>
+          <button class="thumb" aria-label="Чистка центральной консоли" aria-pressed="false"><img src="img/interior.webp" width="1440" height="1877" alt="" draggable="false"></button>
+          <button class="thumb" aria-label="Отражение света на капоте и фаре" aria-pressed="false"><img src="img/light.webp" width="1440" height="2008" alt="" draggable="false"></button>
           <button class="thumb" aria-label="Чистый автомобиль в боксе" aria-pressed="false"><img src="img/finish.webp" width="1440" height="861" alt="" draggable="false"></button>
         </div>
         <button class="circle" id="next" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -130,14 +146,44 @@
     </div>
   </div>
 </section>
+<section id="care" class="section care-section" aria-labelledby="care-title">
+ <div class="wrap">
+  <h2 class="display" id="care-title" data-reveal>Виды ухода</h2>
+  <div class="care-frame" data-reveal>
+   <div class="care-visual" data-view="0">
+    <svg class="care-drawing" viewBox="0 0 640 330" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+     <g class="care-grid"><path d="M22 257h594M43 280h548M76 299h463M57 253l-14 40m108-40-7 45m99-45-3 50m104-50 3 50m99-50 9 45m91-45 16 40"/></g>
+     <g class="car-outline"><path d="M61 218l3-32q0-12 15-17l55-14 84-58q14-11 38-13 68-7 120 4 25 6 79 49l73 14q38 8 56 26l12 29-8 22-38 2q-5-51-45-51t-46 55l-259 4q-3-50-42-50t-46 48l-40-4z"/>
+     <path d="m151 155 94-7 190-10q-42-34-69-41-57-10-109-3-18 2-32 11zM310 96l-5 48m-77 12-10 12-9 47 240-5m-142-59-5 55m151-59 13 27-6 28M78 170l27-3-9 15-30 3m492-11-48-13-25 3 21 13 60 8M72 217l29 3m460-10 31-4m-286-42 14-1m97-7 14-1"/>
+     <ellipse cx="157" cy="228" rx="33" ry="34"/><ellipse cx="157" cy="228" rx="20" ry="21"/><ellipse cx="506" cy="225" rx="32" ry="33"/><ellipse cx="506" cy="225" rx="19" ry="20"/></g>
+     <g class="care-detail wash-lines"><path d="m164 56-15 24m50-42-16 25m48-40-16 26m42-32-12 19m-114 51-12 20m45-27-12 19"/></g>
+     <g class="care-detail cabin-lines"><path d="m245 143 7-25 8-7 6 3-2 15-4 12m81-3 5-23 7-7 6 2-2 18-3 9m-131 52q24-9 45-5m54-1q33-11 63-6"/></g>
+     <g class="care-detail polish-lines"><path d="m451 85 4-15 4 15 15 4-15 4-4 15-4-15-15-4zm58 21 3-11 4 11 11 4-11 3-4 11-3-11-11-3zm43 28 3-10 3 10 10 3-10 3-3 10-3-10-10-3z"/></g>
+    </svg>
+   </div>
+   <div class="care-body">
+    <div class="care-switch" role="group" aria-label="Направление ухода">
+     <button type="button" aria-pressed="true" data-care="0">Мойка</button>
+     <button type="button" aria-pressed="false" data-care="1">Салон</button>
+     <button type="button" aria-pressed="false" data-care="2">Кузов</button>
+    </div>
+    <div class="care-description" aria-live="polite">
+     <h3>Трёхфазная мойка</h3>
+     <p>Выберите мойку кузова или комплекс с уборкой салона. Мойку днища и двигателя с консервацией можно добавить отдельно.</p>
+    </div>
+    <a class="action primary care-link" href="#prices">Посмотреть цены <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+   </div>
+  </div>
+ </div>
+</section>
 <section class="prices section" id="prices" aria-labelledby="price-heading" data-ares-calc>
  <div class="wrap">
-  <div class="price-head">
+  <div class="price-head" data-reveal>
     <h2 class="display" id="price-heading">Услуги и цены</h2>
     <button class="price-open text-link" aria-controls="full-price" aria-expanded="false" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg> Весь прайс</button>
   </div>
   <div class="estimator">
-   <div class="options">
+   <div class="options" data-reveal>
      <div class="car">
       <label for="body-type">Тип кузова</label>
       <div class="select">
@@ -151,8 +197,8 @@
      <div id="catalog"></div>
      <p class="fine">Цены по прайсу от 30 апреля 2026 года. Не являются публичной офертой.</p>
    </div>
-   <aside id="estimate" class="estimate" aria-labelledby="estimate-heading" tabindex="-1">
-     <div class="estimate-top"><img src="img/care.webp" loading="lazy" width="980" height="607" alt="Уход за шинами"><h3 class="display" id="estimate-heading">Ваш визит</h3></div>
+   <aside id="estimate" data-reveal class="estimate" aria-labelledby="estimate-heading" tabindex="-1">
+     <div class="estimate-top"><img src="img/care.webp" loading="lazy" width="1440" height="892" alt="Уход за шинами"><h3 class="display" id="estimate-heading">Ваш визит</h3></div>
      <div class="estimate-body">
        <div class="estimate-car"><b id="car-name">Седан</b><button id="clear">Очистить</button></div>
        <ul id="chosen"></ul>
@@ -166,9 +212,19 @@
   </div>
  </div>
 </section>
+<section id="visit" class="section visit-section" aria-labelledby="visit-title">
+ <div class="wrap">
+  <h2 id="visit-title" class="display" data-reveal>Как проходит визит</h2>
+  <ol class="visit-steps">
+   <li data-reveal><h3>Выберите уход</h3><p>Укажите тип кузова и отметьте услуги. В&nbsp;расчёте появится стоимость по прайсу.</p><a class="text-link" href="#prices">Рассчитать стоимость <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+   <li data-reveal><h3>Запишитесь</h3><p>Выберите время онлайн или отправьте расчёт администратору в WhatsApp, чтобы согласовать детали.</p><a class="text-link" href="https://n1252448.yclients.com/" target="_blank" rel="noopener noreferrer">Онлайн-запись <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+   <li data-reveal><h3>Приезжайте в бокс</h3><p>Заезжайте во двор на проспекте 60-летия Октября, 204/1. Под жёлтой вывеской расположены боксы с&nbsp;6 по&nbsp;10.</p><a class="text-link" href="#contacts">Как проехать <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+  </ol>
+ </div>
+</section>
 <section class="place section" id="place" aria-labelledby="place-title">
  <div class="wrap place-grid">
-   <div class="tour-copy">
+   <div class="tour-copy" data-reveal>
      <h2 class="display" id="place-title">Пока машина <br>в боксе</h2>
      <p>На мойке пять боксов. Можно записаться на бесконтактную мойку или арендовать тёплый бокс.</p>
      <div class="tour-choices">
@@ -186,36 +242,54 @@
        </details>
      </div>
    </div>
-   <div class="tour">
-     <img class="shown" src="img/lounge.webp" alt="Зал ожидания и стойка администратора" width="980" height="696" loading="lazy">
-     <img src="img/shop.webp" alt="Шины и диски в магазине на территории комплекса" width="980" height="683" loading="lazy" aria-hidden="true">
-     <img src="img/steering.webp" alt="Рулевое колесо и приборная панель в чистом салоне" width="900" height="558" loading="lazy" aria-hidden="true">
+   <div class="tour" data-reveal>
+     <img class="shown" src="img/lounge.webp" alt="Зал ожидания и стойка администратора" width="1440" height="1022" loading="lazy">
+     <img src="img/shop.webp" alt="Шины и диски в магазине на территории комплекса" width="1440" height="1004" loading="lazy" aria-hidden="true">
+     <img src="img/steering.webp" alt="Рулевое колесо и приборная панель в чистом салоне" width="1440" height="892" loading="lazy" aria-hidden="true">
    </div>
  </div>
 </section>
+<section id="works" class="section works-section" aria-labelledby="works-title"><div class="wrap">
+ <h2 id="works-title" class="display" data-reveal>Алтан в деталях</h2>
+ <div class="work-filters" data-reveal role="group" aria-label="Категории фотографий"><button type="button" aria-pressed="true">Все</button><button type="button" aria-pressed="false">Кузов и колёса</button><button type="button" aria-pressed="false">Салон</button><button type="button" aria-pressed="false">Комплекс</button></div>
+ <div class="work-first work-tiles">
+<button type="button" class="work-tile" data-reveal data-category="Кузов и колёса" aria-haspopup="dialog"><img src="img/rear.webp" alt="Задняя оптика белого Kia в боксе" loading="lazy" decoding="async"><span>Оптика Kia<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+<button type="button" class="work-tile" data-reveal data-category="Кузов и колёса" aria-haspopup="dialog"><img src="img/rinse.webp" alt="Мастер смывает розовую пену с борта автомобиля" loading="lazy" decoding="async"><span>Мойка кузова<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+<button type="button" class="work-tile" data-reveal data-category="Комплекс" aria-haspopup="dialog"><img src="img/arrival.webp" alt="Автомобиль с включёнными фарами на въезде в мойку" loading="lazy" decoding="async"><span>Въезд в бокс<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+</div>
+ <div class="work-extra" id="work-extra" inert><div><div class="work-rest work-tiles">
+<button type="button" class="work-tile" data-reveal data-category="Кузов и колёса" aria-haspopup="dialog"><img src="img/rim.webp" alt="Нанесение состава на боковину шины вручную" loading="lazy" decoding="async"><span>Обработка шин<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+<button type="button" class="work-tile" data-reveal data-category="Кузов и колёса" aria-haspopup="dialog"><img src="img/clean-wheel.webp" alt="Чистый серый колёсный диск крупным планом" loading="lazy" decoding="async"><span>Колёсный диск<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+<button type="button" class="work-tile" data-reveal data-category="Салон" aria-haspopup="dialog"><img src="img/headrest.webp" alt="Светлый кожаный подголовник в салоне автомобиля" loading="lazy" decoding="async"><span>Кожа салона<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+<button type="button" class="work-tile" data-reveal data-category="Комплекс" aria-haspopup="dialog"><img src="img/bay.webp" alt="Белый автомобиль с открытой передней дверью в боксе" loading="lazy" decoding="async"><span>В моечном боксе<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+<button type="button" class="work-tile" data-reveal data-category="Комплекс" aria-haspopup="dialog"><img src="img/yard.webp" alt="Двор комплекса и пронумерованные въезды в боксы" loading="lazy" decoding="async"><span>Двор «Алтана»<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+<button type="button" class="work-tile" data-reveal data-category="Комплекс" aria-haspopup="dialog"><img src="img/store.webp" alt="Стойка и витрины магазина автоаксессуаров" loading="lazy" decoding="async"><span>Магазин автотоваров<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+</div></div></div>
+ <button class="work-more" aria-expanded="false" aria-controls="work-extra" hidden><span>Показать ещё</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+</div></section>
 <section id="reviews" class="reviews section" aria-labelledby="review-title">
  <div class="wrap review-grid">
-   <div class="review-source">
+   <div class="review-source" data-reveal>
     <h2 id="review-title" class="display">Отзывы <br>водителей</h2>
     <div class="score"><strong class="display">4,8</strong><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>из 5 в 2ГИС<br>582 оценки</span></div>
     <a class="text-link" href="https://2gis.ru/khabarovsk/firm/70000001041015066/tab/reviews" target="_blank" rel="noopener noreferrer">Все 422 отзыва в 2ГИС <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
    </div>
    <div class="responses">
-        <figure class="review">
+        <figure class="review" data-reveal>
           <figcaption><b>Сергей Покачалов</b>
             <span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
             <time datetime="2026-10-15">15 октября 2026</time>
           </figcaption>
           <blockquote>Добрый день, удобное место ожидания, хорошо и качественно моют автомобиль.</blockquote>
         </figure>
-<figure class="review">
+<figure class="review" data-reveal>
           <figcaption><b>Денис М</b>
             <span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
             <time datetime="2026-12-08">8 декабря 2026</time>
           </figcaption>
           <blockquote>Реставрировал водительское кресло. Сделали на отлично</blockquote>
         </figure>
-<figure class="review">
+<figure class="review" data-reveal>
           <figcaption><b>Константин Брагин</b>
             <span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
             <time datetime="2026-05-04">4 мая 2026</time>
@@ -224,13 +298,32 @@
 10 лет пользуюсь услугами этого комплекса.
 Анисимов Глеб мастерский!</blockquote>
         </figure>
+<figure class="review" data-reveal><figcaption><b>KONSTANTIN BASHKIROV</b><span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><time datetime="2026-11-16">16 ноября 2026</time></figcaption><blockquote>Качество, забота о клиентах, вежливый и профессиональный персонал.
+Делал комплекс 3-х фазная мойка , уборка салона, покрытие полимером, продувка …
+Выполнено аккуратно, без замечаний.
+Спасибо</blockquote></figure>
+<figure class="review" data-reveal><figcaption><b>Наталья Давлетшина</b><span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><time datetime="2026-12-07">7 декабря 2026</time></figcaption><blockquote>Алтан мойка это мой выбор уже несколько лет. Особенно в зимний период, доверяю машину только этой мойке. Отлично делают свою работу. Быстро и качественно.</blockquote></figure>
+<figure class="review" data-reveal><figcaption><b>ирина</b><span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><time datetime="2026-08-10">10 августа 2026</time></figcaption><blockquote>Хорошая мойка, моют на отлично, быстро, удобно, место ожидания комфортное. Персонал отзывчивый, приветливый, контроль качества перед выездом из мойки. Моем здесь машину больше двух лет, претензий по качеству никогда небыло.</blockquote></figure>
+<figure class="review" data-reveal><figcaption><b>Василина Бережная</b><span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><time datetime="2026-11-02">2 ноября 2026</time></figcaption><blockquote>Отличная мойка! Машину помыли очень тщательно и качественно, уделили внимание каждой детали. Результатом очень довольна! Спасибо за добросовестную работу!</blockquote></figure>
+<figure class="review" data-reveal><figcaption><b>Дмитрий Звонарев</b><span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><time datetime="2026-12-19">19 декабря 2026</time></figcaption><blockquote>Хорошая мойка. Не первый год мою машину зимой только там.</blockquote></figure>
+<figure class="review" data-reveal><figcaption><b>Владимир В</b><span class="stars" role="img" aria-label="5 из 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><time datetime="2026-12-01">1 декабря 2026</time></figcaption><blockquote>Вежливый администратор и отличная работа сотрудников! Мне понравилось 👍</blockquote></figure>
 
    </div>
  </div>
 </section>
+<section id="faq" class="section faq-section" aria-labelledby="faq-title"><div class="wrap faq-layout">
+ <h2 id="faq-title" class="display" data-reveal>Перед визитом</h2>
+ <div class="faq-items">
+ <article data-reveal><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-0">Как узнать стоимость для моего автомобиля?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="faq-answer" id="faq-answer-0" inert><div><p>Выберите тип кузова в <a href="#prices">калькуляторе</a>. Если нужной услуги для вашего кузова нет в списке или цена указана с пометкой «от», итог уточнит администратор по телефону <a href="tel:+79243019725">+7 924 301-97-25</a>.</p></div></div></article>
+<article data-reveal><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-1">Можно ли записаться только на уход за салоном?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="faq-answer" id="faq-answer-1" inert><div><p>Да. В прайсе отдельно указаны химчистка с разбором салона, озонация, реставрация кожи и пластика, а также керамика для кожаных элементов.</p></div></div></article>
+<article data-reveal><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-2">Где подождать, пока моют машину?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="faq-answer" id="faq-answer-2" inert><div><p>В зале ожидания есть диван и Wi-Fi. На территории работают кафе и магазин автотоваров.</p></div></div></article>
+<article data-reveal><h3><button type="button" aria-expanded="false" aria-controls="faq-answer-3">Можно ли арендовать тёплый бокс?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="faq-answer" id="faq-answer-3" inert><div><p>Да, доступна аренда тёплого бокса. Свободное время и условия уточните у администратора по телефону <a href="tel:+79243019725">+7 924 301-97-25</a>.</p></div></div></article>
+ <article data-reveal><h3><button type="button" aria-expanded="false" aria-controls="faq-payment">Как можно оплатить услуги?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3><div class="faq-answer" id="faq-payment" inert><div><p>На мойке принимают банковские карты, наличные и переводы через банк.</p></div></div></article>
+ </div>
+</div></section>
 <section id="contacts" class="contacts section" aria-labelledby="contacts-title">
  <div class="wrap address-grid">
-   <div class="arrival">
+   <div class="arrival" data-reveal>
     <h2 class="display" id="contacts-title">Как нас найти</h2>
     <p class="address">Хабаровск, проспект<br>60-летия Октября, 204/1</p>
     <p>Во дворе ищите боксы с&nbsp;6 по&nbsp;10 под&nbsp;жёлтой вывеской. На бесплатной парковке 40&nbsp;мест.</p>
@@ -243,9 +336,9 @@
         <a class="circle" href="https://wa.me/79243019725?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D0%B9%D0%BA%D1%83%3F" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></a>
       </div></div>
    </div>
-   <div class="where">
-    <div class="map-view">
-      <img src="img/gates.webp" alt="Въезд на мойку под жёлтой вывеской" loading="lazy" width="1250" height="872">
+   <div class="where" data-reveal>
+    <div class="map-view" id="location-map">
+      <img src="img/gates.webp" alt="Въезд на мойку под жёлтой вывеской" loading="lazy" width="1440" height="1004">
       <div id="map" role="region" hidden aria-label="Расположение комплекса на OpenStreetMap">
         <div id="tiles"></div>
         <span class="marker"><img src="favicon.svg" alt="Алтан" width="44" height="44"></span>
@@ -262,12 +355,19 @@
  </div>
 </section>
 </main>
-<footer>
+<footer class="site-footer">
+  <div class="wrap footer-booking" data-reveal>
+    <h2 class="display">Запишитесь<br>на мойку</h2>
+    <div><p>Напишите нам, чтобы выбрать уход и время визита.</p>
+    <div class="footer-actions"><a class="action primary" href="https://n1252448.yclients.com/" target="_blank" rel="noopener noreferrer">Записаться онлайн <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <a class="text-link" href="https://wa.me/79243019725" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Написать</a></div></div>
+  </div>
+  <div class="footer-name" aria-hidden="true">Алтан</div>
   <div class="wrap foot">
     <a href="index.html" aria-label="Алтан, главная"><img class="logo" src="img/altan.svg" alt="Алтан" width="193" height="31"></a>
-    <span>© Алтан, 2026</span>
+    <a class="foot-address" href="#location-map">© Алтан, 2026 <small>Хабаровск, пр-т 60-летия Октября, 204/1</small></a>
     <a href="politika.html">Политика обработки персональных данных</a>
-    <a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта</a>
+    <a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
     <a class="circle" href="#top" aria-label="В начало страницы"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
   </div>
 </footer>

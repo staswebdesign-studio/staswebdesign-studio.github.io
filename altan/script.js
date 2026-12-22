@@ -201,11 +201,30 @@ function setupPhotos() {
 }
 
 function setupDialogs() {
-  for (const popup of all('dialog')) {
+  for (const popup of all('#menu, #full-price')) {
     const opener = one('[aria-controls="'+popup.id+'"]');
     let scroll=0;
     let anchor=null;
     let scrollBehavior;
+    let closing = false;
+    function closePopup() {
+      if (closing || !popup.open) return;
+      if (reduced.matches) {
+        popup.close();
+        return;
+      }
+      closing = true;
+      const frame = popup.animate([{opacity:1},{opacity:0}],{duration:165,easing:'ease-in',fill:'forwards'});
+      frame.onfinish = () => {
+        popup.close();
+        frame.cancel();
+        closing = false;
+      };
+    }
+    popup.addEventListener('cancel',event=>{
+      event.preventDefault();
+      closePopup();
+    });
     opener.addEventListener('click',event=>{
       if (popup.open) return;
       scroll=window.scrollY;
@@ -214,8 +233,8 @@ function setupDialogs() {
       opener.setAttribute('aria-expanded','true');
       popup.showModal();
       popup.scrollTop=0;
-      if (event.detail && !reduced.matches) {
-        const start = popup.id==='menu' ? 'translateY(-22px)' : 'translateY(12px) scale(.98)';
+      if (!reduced.matches) {
+        const start = popup.id==='menu' ? 'translateY(-26px)' : 'translateY(12px) scale(.98)';
         popup.animate([{opacity:0,transform:start},{opacity:1,transform:'none'}],
           {duration:230,easing:'cubic-bezier(.23,1,.32,1)'});
       }
@@ -227,11 +246,11 @@ function setupDialogs() {
         anchor=link.hash;
         scrollBehavior=event.detail && !reduced.matches ? 'smooth' : 'instant';
       }
-      if (link || event.target.closest('[data-ares-close]')) popup.close();
+      if (link || event.target.closest('[data-ares-close]')) closePopup();
       else if (event.target === popup) {
         const rect = popup.getBoundingClientRect();
         if (event.clientX<rect.left || event.clientY<rect.top ||
-            event.clientX>rect.right || event.clientY>rect.bottom) popup.close();
+            event.clientX>rect.right || event.clientY>rect.bottom) closePopup();
       }
     });
     popup.addEventListener('close',()=>{
@@ -241,6 +260,7 @@ function setupDialogs() {
       if (anchor) {
         const target=one(anchor);
         if (location.hash!==anchor) history.pushState(null,'',anchor);
+        if (!target) return;
         target.tabIndex=-1;
         target.focus({preventScroll:true});
         target.scrollIntoView({behavior:scrollBehavior});
@@ -263,7 +283,7 @@ function setupTour() {
   });
 }
 
-// На входе в контакты показываем ориентир. Тайлы запрашиваются после явного выбора карты.
+// Центр карты совпадает с адресом комплекса.
 function mapCenter(level) {
   const lat=48.492785*Math.PI/180;
   const scale=2**level;
@@ -318,7 +338,20 @@ function setupMap() {
       problem.hidden=false;
     }
   }
+  let observer;
+  function showInitialMap() {
+    observer?.disconnect();
+    switchMode(true);
+    draw();
+  }
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries=>{
+      if (entries.some(entry=>entry.isIntersecting)) showInitialMap();
+    },{rootMargin:'480px'});
+    observer.observe(one('.map-view'));
+  } else showInitialMap();
   opener.addEventListener('click',()=>{
+    observer?.disconnect();
     switchMode(map.hidden);
     if (!map.hidden) draw();
   });
@@ -336,3 +369,120 @@ setupPhotos();
 setupDialogs();
 setupTour();
 setupMap();
+
+function setupMotion() {
+  const header = one('header');
+  const compact = () => {
+    if (!one('dialog[open]')) header.classList.toggle('compact',scrollY > 24);
+  };
+  compact();
+  window.addEventListener('scroll',compact,{passive:true});
+  if (!('IntersectionObserver' in window)) return;
+  const visibility = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      visibility.unobserve(entry.target);
+    }
+  },{rootMargin:'0px 0px 24px'});
+  function observe(root) {
+    if (root.matches('[data-reveal]')) visibility.observe(root);
+    for (const item of all('[data-reveal]',root)) visibility.observe(item);
+  }
+  observe(document.body);
+  new MutationObserver(records=>{
+    for (const record of records) {
+      for (const node of record.addedNodes) if (node.nodeType === 1) observe(node);
+    }
+  }).observe(document.body,{subtree:true,childList:true});
+}
+
+function setupPointer() {
+  const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const ring = document.createElement('span');
+  ring.className = 'pointer-ring';
+  ring.setAttribute('aria-hidden','true');
+  document.body.append(ring);
+  let lastPoint = null;
+  const hide = () => {
+    lastPoint = null;
+    ring.classList.remove('shown');
+  };
+  function position(x,y,target) {
+    const layer = target.closest('dialog[open]') || document.body;
+    if (ring.parentNode !== layer) layer.append(ring);
+    if (!ring.classList.contains('shown')) {
+      ring.style.transition = 'none';
+      ring.style.transform = 'translate3d('+x+'px,'+y+'px,0)';
+      ring.getBoundingClientRect();
+      ring.style.removeProperty('transition');
+    }
+    ring.style.transform = 'translate3d('+x+'px,'+y+'px,0)';
+    ring.classList.add('shown');
+    ring.classList.toggle('over-control',!!target.closest('a,button,summary,select,label'));
+  }
+  function refresh() {
+    if (!lastPoint || !enabled.matches) return;
+    const {x,y} = lastPoint;
+    const target = document.elementFromPoint(x,y);
+    if (target) position(x,y,target);
+  }
+  document.addEventListener('pointermove',event=>{
+    if (!enabled.matches || event.pointerType === 'touch') return hide();
+    lastPoint = {x:event.clientX,y:event.clientY};
+    position(event.clientX,event.clientY,event.target);
+  },{passive:true});
+  document.addEventListener('pointerout',event=>{ if (!event.relatedTarget) hide(); });
+  document.addEventListener('keydown',hide,true);
+  document.addEventListener('scroll',refresh,{passive:true,capture:true});
+  new MutationObserver(refresh).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+  window.addEventListener('blur',hide);
+}
+
+setupMotion();
+setupPointer();
+
+function setupSmoothScroll() {
+  const desktop = matchMedia('(min-width:1001px) and (pointer:fine)');
+  let scroll;
+  let frame;
+  function modalState() {
+    if (!scroll) return;
+    if (one('dialog[open]')) scroll.stop();
+    else scroll.start();
+  }
+  function refresh() {
+    cancelAnimationFrame(frame);
+    scroll?.destroy();
+    scroll = null;
+    if (!window.Lenis || reduced.matches || !desktop.matches) return;
+    scroll = new window.Lenis({
+      duration:1.05,
+      smoothWheel:true,
+      prevent:node=>node.matches('dialog, select, textarea, [data-lenis-prevent]')
+    });
+    function tick(time) {
+      scroll.raf(time);
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    modalState();
+  }
+  refresh();
+  reduced.addEventListener('change',refresh);
+  desktop.addEventListener('change',refresh);
+  new MutationObserver(modalState).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+  document.addEventListener('click',event=>{
+    if (!scroll || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.closest('dialog') || !link.hash) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    scroll.scrollTo(target,{offset:-70});
+  });
+}
+setupSmoothScroll();
