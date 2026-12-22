@@ -37,6 +37,13 @@ jobs:
           for d in _2gis _vk _instagram _data; do
             if ls -d */$d >/dev/null 2>&1; then git rm -rq --cached */$d && rm -rf */$d && git commit -qm "Убраны необработанные материалы ($d)"; fi
           done
+          # Проверяющий скрипт берём из main до слияния, а не из ветки демо.
+          git show "origin/main:.github/scripts/demo_preview.py" > "$RUNNER_TEMP/check-preview.py"
+          python3 "$RUNNER_TEMP/check-preview.py" . --all --aliases
+          for alias in sphinx-studio sedmoy-boks avtoservis-po-remontu-akpp-i-variatorov; do
+            if [ -d "$alias" ]; then git add -u -- "$alias"; fi
+          done
+          if ! git diff --cached --quiet; then git commit -qm "Обновить карточки прежних адресов"; fi
           git push origin HEAD:main
           git push origin --delete "$GITHUB_REF_NAME" || true
           # ветки с фото тех демо, что уже опубликованы
@@ -53,6 +60,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Проверить карточки всех демо и синхронизировать старые адреса
+        run: python3 .github/scripts/demo_preview.py . --all --aliases
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
         with:
