@@ -19,44 +19,166 @@
     const pageSize = 5;
     let matching = cards;
     let expanded = false;
+    let activeCategory = 'all';
     let index = 0;
     let request = 0;
 
-    function render(animate) {
-      const shown = expanded ? matching : matching.slice(0,pageSize);
-      grid.dataset.count = String(shown.length);
-      cards.forEach(card => {
-        card.hidden = !shown.includes(card);
-        card.classList.toggle('featured',card === shown[0] && (shown.length === pageSize || shown.length === 12));
-        if (!card.hidden && animate && !reduced.matches) {
-          card.animate([{opacity:.55},{opacity:1}],{duration:220,easing:'ease-out'});
-        }
-      });
+    // Keep the disclosure control anchored below the original five pictures.
+    const deck = document.createElement('div');
+    const panel = document.createElement('div');
+    const clip = document.createElement('div');
+    const extra = document.createElement('div');
+    const fold = document.createElement('button');
+    deck.className = 'gallery-deck';
+    panel.className = 'gallery-panel';
+    panel.id = 'gallery-additional';
+    panel.hidden = true;
+    clip.className = 'gallery-clip';
+    extra.className = 'gallery-grid gallery-extra';
+    fold.type = 'button';
+    fold.className = 'gallery-fold';
+    fold.textContent = 'Свернуть галерею';
+    more.setAttribute('aria-controls',panel.id);
+    fold.setAttribute('aria-controls',panel.id);
+    grid.before(deck);
+    deck.append(grid,more,panel);
+    panel.append(clip);
+    clip.append(extra,fold);
+
+    let revision = 0;
+    const thumbnails = new Map();
+    function loadThumb(card) {
+      if (!thumbnails.has(card)) {
+        const thumb = card.querySelector('img');
+        thumb.loading = 'eager';
+        thumbnails.set(card,thumb.decode().catch(() => thumbnails.delete(card)));
+      }
+      return thumbnails.get(card);
+    }
+
+    // Reserve the layout before decoding. A picture enters only once it can paint.
+    const appearances = new IntersectionObserver(entries => {
+      for (const {target,isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        appearances.unobserve(target);
+        loadThumb(target).then(() => target.classList.remove('shot-pending'));
+      }
+    },{rootMargin:'32px 0px'});
+    function watch(card) {
+      card.classList.toggle('shot-pending',!reduced.matches);
+      appearances.observe(card);
+    }
+    function label() {
       more.hidden = matching.length <= pageSize;
       more.setAttribute('aria-expanded',String(expanded));
-      more.textContent = expanded ? 'Свернуть галерею' : 'Ещё фото (' + (matching.length - shown.length) + ')';
+      more.textContent = expanded ? 'Свернуть галерею' : 'Ещё фото (' + Math.max(0,matching.length-pageSize) + ')';
+    }
+    function arrange(initial = false) {
+      const first = matching.slice(0,pageSize);
+      const rest = matching.slice(pageSize);
+      panel.hidden = true;
+      panel.inert = true;
+      panel.classList.remove('is-open');
+      grid.dataset.count = String(first.length);
+      extra.dataset.count = String(rest.length);
+      cards.forEach(card => {
+        appearances.unobserve(card);
+        card.hidden = !matching.includes(card);
+        card.classList.toggle('featured',card === first[0] && first.length === pageSize);
+        (rest.includes(card) ? extra : grid).append(card);
+      });
+      first.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        // A deep link may already have painted this picture before the script ran.
+        if (initial && rect.bottom > 0 && rect.top < innerHeight) loadThumb(card);
+        else watch(card);
+      });
+      label();
+    }
+    function stopDeckMotion() {
+      deck.getAnimations().forEach(animation => animation.cancel());
+    }
+    async function filter(button) {
+      const current = ++revision;
+      stopDeckMotion();
+      filters.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+      const category = button.dataset.filter;
+      const selection = cards.filter(card => category === 'all' || card.dataset.category === category);
+      const ready = Promise.all(selection.slice(0,pageSize).map(loadThumb));
+      await ready;
+      if (current !== revision) return;
+      const height = deck.offsetHeight;
+      if (!reduced.matches) {
+        const fade = deck.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'});
+        await fade.finished.catch(() => {});
+        if (current !== revision) return;
+        fade.cancel();
+      }
+      activeCategory = category;
+      matching = selection;
+      expanded = false;
+      arrange();
+      if (!reduced.matches) {
+        deck.animate([{height:height+'px',opacity:0},{height:deck.offsetHeight+'px',opacity:1}],
+          {duration:320,easing:'cubic-bezier(.2,.7,.25,1)'});
+      }
     }
     filters.forEach(button => button.addEventListener('click',() => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      filters.forEach(filter => filter.setAttribute('aria-pressed',String(filter === button)));
-      const category = button.dataset.filter;
-      matching = cards.filter(card => category === 'all' || card.dataset.category === category);
-      expanded = false;
-      render(true);
+      if (button.getAttribute('aria-pressed') !== 'true') filter(button);
     }));
-    more.addEventListener('click',() => {
-      expanded = !expanded;
-      render(false);
-      if (expanded) {
-        const firstAdded = matching[pageSize];
-        firstAdded.focus({preventScroll:true});
-        firstAdded.scrollIntoView({block:'nearest',behavior:'instant'});
+
+    async function toggle(wantOpen,fromBottom = false,byKeyboard = false) {
+      const current = ++revision;
+      stopDeckMotion();
+      // A filter whose images are still loading may have been interrupted.
+      filters.forEach(item => item.setAttribute('aria-pressed',String(
+        item.dataset.filter === activeCategory
+      )));
+      expanded = wantOpen;
+      label();
+      const rest = matching.slice(pageSize);
+      if (wantOpen) {
+        await Promise.all(rest.map(loadThumb));
+        if (current !== revision) return;
+        const wasHidden = panel.hidden;
+        panel.hidden = false;
+        panel.inert = false;
+        if (wasHidden) rest.forEach(watch);
+        panel.getBoundingClientRect();
+        panel.classList.add('is-open');
+        if (byKeyboard) rest[0].focus({preventScroll:true});
+        // Only move the viewport when the new row would otherwise open below it.
+        if (more.getBoundingClientRect().bottom > innerHeight - 120) {
+          more.scrollIntoView({block:'center',behavior:reduced.matches ? 'instant' : 'smooth'});
+        }
       } else {
-        const activeFilter = filters.find(button => button.getAttribute('aria-pressed') === 'true');
-        activeFilter.focus({preventScroll:true});
-        gallery.querySelector('.gallery-head').scrollIntoView({block:'start',behavior:'instant'});
+        if (fromBottom) {
+          more.focus({preventScroll:true});
+          more.scrollIntoView({block:'center',behavior:reduced.matches ? 'instant' : 'smooth'});
+          if (!reduced.matches) {
+            // Keep the photographs in place while scrolling back to the control.
+            const deadline = performance.now() + 1400;
+            while (current === revision && more.getBoundingClientRect().top < 0 && performance.now() < deadline) {
+              await new Promise(requestAnimationFrame);
+            }
+          }
+        }
+        if (current !== revision) return;
+        panel.inert = true;
+        panel.classList.remove('is-open');
+        await Promise.all(panel.getAnimations().map(anim => anim.finished.catch(() => {})));
+        if (current === revision) panel.hidden = true;
       }
-    });
+    }
+    more.addEventListener('click',event => toggle(!expanded,false,event.detail === 0));
+    fold.addEventListener('click',() => toggle(false,true));
+    const nearby = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        nearby.disconnect();
+        cards.forEach(loadThumb);
+      }
+    },{rootMargin:'320px 0px'});
+    nearby.observe(grid);
     function prepare(card) {
       if (!prepared.has(card)) {
         const source = card.querySelector('img');
@@ -114,7 +236,7 @@
       request++;
       prepared.clear();
     });
-    render(false);
+    arrange(true);
   }
 
   function setupReviews() {
@@ -153,17 +275,19 @@
     track.addEventListener('scroll',sync,{passive:true});
     new ResizeObserver(sync).observe(track);
     const stars = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting || reduced.matches) continue;
-        entry.target.querySelectorAll('.stars svg').forEach((star,i) => {
-          star.animate([
-            {opacity:.25,transform:'translateY(3px) scale(.8)'},
-            {opacity:1,transform:'none'}
-          ],{duration:240,delay:i*48,easing:'ease-out',fill:'backwards'});
-        });
+      for (const {target,isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        stars.unobserve(target);
+        target.classList.remove('stars-pending');
       }
-    },{threshold:.55});
-    cards.forEach(card => stars.observe(card));
+    },{threshold:.1});
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if (!reduced.matches && (rect.top >= innerHeight || rect.bottom <= 0 || rect.left >= innerWidth)) {
+        card.classList.add('stars-pending');
+      }
+      stars.observe(card);
+    });
     sync();
   }
 })();

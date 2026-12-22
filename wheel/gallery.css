@@ -14,7 +14,7 @@
   margin-bottom:clamp(22px,3vw,42px);
 }
 .gallery-filters { flex-wrap:wrap; }
-.gallery-filters button,.gallery-more {
+.gallery-filters button,.gallery-more,.gallery-fold {
   min-height:44px;
   padding:8px 17px;
   border:1px solid #bec3c8;
@@ -42,8 +42,18 @@
 }
 .gallery-shot[hidden],.gallery-more[hidden] {display:none;}
 .gallery-shot.featured {grid-area:span 2 / span 2;}
-.gallery-grid[data-count="12"] .gallery-shot:last-child {grid-column:span 2;}
-.gallery-grid[data-count="6"] {grid-template-columns:repeat(3,minmax(0,1fr));}
+.gallery-extra[data-count="7"] .gallery-shot:last-child {grid-column:span 2;}
+.gallery-extra[data-count="1"] {grid-template-columns:1fr;grid-auto-rows:clamp(240px,30vw,420px);}
+.gallery-extra[data-count="1"] img {object-position:50% 40%;}
+.gallery-deck {display:flow-root;overflow:clip;overflow-clip-margin:5px;overflow-anchor:none;}
+.gallery-panel {display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .32s ease;}
+.gallery-panel[hidden] {display:none;}
+.gallery-panel.is-open {grid-template-rows:1fr;opacity:1;}
+.gallery-clip {min-height:0;overflow:clip;overflow-clip-margin:4px;}
+.gallery-extra {margin-top:20px;}
+.gallery-shot {transition:opacity .36s ease,translate .42s var(--ease);}
+.gallery-shot.shot-pending {opacity:0;translate:0 12px;}
+.gallery-shot:focus-visible {opacity:1;translate:none;}
 .gallery-grid[data-count="2"] {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(200px,24vw,310px);}
 .gallery-shot img {height:100%;width:100%;transition:transform .65s var(--ease);}
 .gallery-shot::after {
@@ -66,10 +76,10 @@
 }
 .featured .shot-caption {inset:auto 20px 20px;font-size:clamp(20px,2.2vw,32px);}
 .shot-caption svg {width:23px;height:23px;flex-shrink:0;}
-.gallery-more {display:block;margin:22px auto 0;}
+.gallery-more,.gallery-fold {display:block;margin:22px auto 0;}
 @media (hover:hover) {
   .gallery-shot:hover img {transform:scale(1.045);}
-  .gallery-filters button:hover,.gallery-more:hover {border-color:var(--ink);}
+  .gallery-filters button:hover,.gallery-more:hover,.gallery-fold:hover {border-color:var(--ink);}
 }
 #viewer #enlarged {flex:1;min-height:0;max-height:calc(100% - 70px);object-fit:contain;}
 #viewer .prev:disabled,#viewer .next:disabled {opacity:.3;cursor:default;}
@@ -111,7 +121,7 @@
   .gallery-grid:has(.featured) {grid-template-rows:clamp(200px,58vw,340px);}
   .gallery-filters {gap:6px;}
   .gallery-filters button {padding:8px 10px;}
-  .gallery-grid[data-count="6"] {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .gallery-extra[data-count="7"] .gallery-shot:last-child {grid-column:span 2;}
   .gallery-grid[data-count="2"] {grid-auto-rows:clamp(145px,35vw,230px);}
   #reviews .review-track {grid-auto-columns:100%;}
   .shot-caption {inset:auto 10px 12px;}
@@ -125,4 +135,27 @@
 #viewer #enlarged[hidden] {visibility:hidden;}
 @media (max-width:374px) {
   .gallery-filters {display:grid;grid-template-columns:repeat(2,1fr);}
+}
+.review-track .stars svg {transition:opacity .24s ease,transform .28s var(--ease);}
+.review-track .stars svg:nth-child(2) {transition-delay:40ms;}
+.review-track .stars svg:nth-child(3) {transition-delay:80ms;}
+.review-track .stars svg:nth-child(4) {transition-delay:120ms;}
+.review-track .stars svg:nth-child(5) {transition-delay:160ms;}
+.review-track .stars-pending .stars svg {opacity:0;transform:translateY(4px) scale(.8);transition:none;}
+
+@media (max-width:560px) {
+  .gallery-grid,.gallery-grid[data-count="2"],.gallery-extra[data-count="1"] {
+    grid-template-columns:1fr;
+    grid-auto-rows:clamp(210px,68vw,330px);
+    gap:12px;
+  }
+  .gallery-grid:has(.featured) {grid-template-rows:clamp(245px,78vw,360px);}
+  .gallery-grid .gallery-shot.featured,.gallery-extra[data-count="7"] .gallery-shot:last-child {grid-column:auto;}
+  .gallery-shot::after {inset:62% 0 0;}
+  .shot-caption,.featured .shot-caption {inset:auto 16px 16px;align-items:center;font-size:19px;}
+  .shot-caption svg {width:20px;height:20px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .gallery-panel,.gallery-shot,.review-track .stars svg {transition:none!important;}
+  .gallery-shot.shot-pending,.review-track .stars-pending .stars svg {opacity:1;translate:none;transform:none;}
 }
