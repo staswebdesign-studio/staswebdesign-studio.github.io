@@ -100,6 +100,7 @@
     title.classList.toggle('long', post === 1);
     title.innerHTML = slides[post].title;
     subtitle.textContent = slides[post].intro;
+    reveal(title.parentNode, 8, 320);
     one('[data-post]').firstChild.textContent = post === 3 ? 'Подобрать масло ' : 'Записаться на СТО ';
     if (!changed && slides[post].rate) pickRate();
     else updateOffer();
@@ -122,6 +123,85 @@
   swipe(scene, dir => showPost(post + dir));
   all('details').forEach(d => d.ontoggle = () => { if (d.open) reveal(one('p',d)); });
 
+  const cursor = setupPointer();
+  function setupPointer() {
+    const ring = document.createElement('span');
+    ring.className = 'cursor-ring';
+    ring.setAttribute('aria-hidden','true');
+    const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    const hide = () => ring.classList.remove('on');
+    document.addEventListener('pointermove', e => {
+      if (!enabled.matches || e.pointerType !== 'mouse') {hide(); return;}
+      const host = document.querySelector('dialog[open]') || document.body;
+      if (ring.parentNode !== host) host.append(ring);
+      ring.style.transform = 'translate3d('+e.clientX+'px,'+e.clientY+'px,0)';
+      ring.classList.toggle('over', !!e.target.closest('button,a,label,summary,select,input,textarea'));
+      ring.classList.add('on');
+    }, {passive:true});
+    document.addEventListener('pointerout', e => { if (!e.relatedTarget) hide(); });
+    document.addEventListener('pointercancel', hide);
+    document.addEventListener('keydown',hide);
+    document.addEventListener('visibilitychange',hide);
+    window.addEventListener('blur',hide);
+    enabled.addEventListener('change',hide);
+    return {hide};
+  }
+
+  const desktopScroll = matchMedia('(hover:hover) and (pointer:fine) and (min-width:1021px) and (prefers-reduced-motion:no-preference)');
+  let smooth, frame;
+  function setupScroll() {
+    cancelAnimationFrame(frame);
+    smooth?.destroy();
+    smooth = null;
+    if (!window.Lenis || !desktopScroll.matches) return;
+    smooth = new Lenis({duration:1.04,smoothWheel:true,prevent:node => !!node.closest?.('dialog,.leaflet-container')});
+    function tick(time) {
+      smooth.raf(time);
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    if (one('dialog[open]')) smooth.stop();
+  }
+  setupScroll();
+  desktopScroll.addEventListener('change',setupScroll);
+  // Let each component handle its own links before smoothing ordinary section jumps.
+  document.addEventListener('click', e => {
+    if (!smooth || keys || e.defaultPrevented || e.button !== 0 ||
+        e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href^="#"]');
+    const target = link && document.getElementById(link.hash.slice(1));
+    if (!target || link.target || link.hasAttribute('download')) return;
+    e.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+    const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    // Native focus scrolling and changes to the calculator can move the page between wheel events.
+    smooth.reset();
+    smooth.resize();
+    const destination = target.id === 'top' ? 0 : scrollY + target.getBoundingClientRect().top - inset;
+    smooth.scrollTo(destination, {duration:.85});
+  });
+  const mast = one('.mast');
+  function resizeHeader() {
+    if (scrollY > 80) mast.classList.add('compact');
+    else if (scrollY < 20) mast.classList.remove('compact');
+  }
+  window.addEventListener('scroll',resizeHeader,{passive:true});
+  resizeHeader();
+  if ('IntersectionObserver' in window && Element.prototype.animate) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      let delay = 0;
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        sectionObserver.unobserve(target);
+        if (reduced.matches || keys) continue;
+        target.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],
+          {duration:680,delay:Math.min(delay,160),fill:'backwards',easing:'cubic-bezier(.22,.61,.25,1)'});
+        delay += 45;
+      }
+    },{threshold:0.03});
+    all('main section:not(.scene) h2, .rate, .album figure, .contacts .address, .location, .footer-contact, .section article, #faq details').forEach(el => sectionObserver.observe(el));
+  }
+
   const burger = one('.burger');
   const menu = one('#menu');
   const booking = one('#booking');
@@ -134,24 +214,35 @@
     if (lockedY !== undefined) requestAnimationFrame(keepPosition);
   });
   function openDialog(el, trigger) {
+    if (el.open) return;
+    cursor.hide();
     lockedY = scrollY;
     returnTo = trigger;
+    smooth?.stop();
     el.showModal();
     el.scrollTop = 0;
     if (el === menu) burger.setAttribute('aria-expanded', 'true');
     if (!keys && !reduced.matches && el.animate) {
-      const start = el === menu ? 'translateY(-18px)' : 'translateY(12px) scale(.985)';
-      el.animate([{opacity:0,transform:start},{opacity:1,transform:'none'}],
+      el.animate([{opacity:0},{opacity:1}],
         {duration:240,easing:'cubic-bezier(.23,1,.32,1)'});
     }
   }
   function closeDialog(el, restore = true) {
+    cursor.hide();
     el.close();
+    smooth?.start();
     keepPosition();
     lockedY = undefined;
     if (el === menu) burger.setAttribute('aria-expanded','false');
     if (restore && returnTo) returnTo.focus({preventScroll:true});
   }
+  function addRate(field) {
+    if (!rates.includes(field)) return;
+    if (!changed) rates.forEach(input => input.checked = false);
+    field.checked = true;
+    field.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+  window.wheelUI = {openDialog, closeDialog, swipe, addRate};
   burger.onclick = () => openDialog(menu,burger);
   all('dialog').forEach(el => {
     one('.close',el).onclick = () => closeDialog(el);
@@ -209,7 +300,14 @@
       const item = document.createElement('li');
       const name = document.createElement('span');
       name.textContent = label;
-      item.append(name);
+      const detail = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      detail.setAttribute('class','part-detail');
+      detail.setAttribute('viewBox','0 0 100 76');
+      detail.setAttribute('aria-hidden','true');
+      const use = document.createElementNS(detail.namespaceURI,'use');
+      use.setAttribute('href','img/parts.svg#'+c.name);
+      detail.append(use);
+      item.append(detail,name);
       list.append(item);
       if (c.name === 'gear') {
         const amount = document.createElement('small');
@@ -307,28 +405,6 @@
     openDialog(booking,fromMenu ? burger : button);
   });
 
-  const pictures = all('.album img');
-  const large = one('#enlarged');
-  let current = 0;
-  function showPhoto(i) {
-    current = (i+pictures.length) % pictures.length;
-    const pic = pictures[current];
-    large.src = pic.src;
-    large.alt = pic.alt;
-    one('figcaption span',viewer).textContent = pic.alt;
-    for (const offset of [1,-1]) pictures[(current+offset+pictures.length)%pictures.length].loading = 'eager';
-    reveal(large,4);
-  }
-  pictures.forEach((img,i) => img.parentNode.onclick = () => {showPhoto(i); openDialog(viewer,img.parentNode);});
-  one('.prev',viewer).onclick = () => showPhoto(current-1);
-  one('.next',viewer).onclick = () => showPhoto(current+1);
-  viewer.onkeydown = e => {
-    if (e.key === 'ArrowRight') showPhoto(current+1);
-    if (e.key === 'ArrowLeft') showPhoto(current-1);
-  };
-  swipe(large, delta => showPhoto(current+delta));
-
-  // Request ordinary public map tiles only after an explicit request to see the map.
   const mapEl = one('#map'), toggle = one('#map-toggle'), status = one('#map-message');
   const coords = [43.099472,131.963812];
   let map, layer, timer;
@@ -366,8 +442,17 @@
     layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:19,minZoom:13,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
     });
-    layer.on('tileload', () => {loaded=true; clearTimeout(timer);});
-    layer.once('load', () => {if(!loaded) mapError();});
+    const currentLayer = layer;
+    layer.on('tileload', () => {if (layer === currentLayer) {loaded=true; clearTimeout(timer);}});
+    layer.once('load', () => {if(!loaded && layer === currentLayer) mapError();});
     layer.addTo(map);
   };
+  if ('IntersectionObserver' in window) {
+    const nearMap = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      nearMap.disconnect();
+      if (mapEl.hidden && !map) toggle.click();
+    },{rootMargin:'320px 0px'});
+    nearMap.observe(one('.location'));
+  } else toggle.click();
 })();

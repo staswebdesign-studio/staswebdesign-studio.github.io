@@ -1,0 +1,94 @@
+/* Workshop services */
+.wx-services {background:#f0f1f2}
+.wx-title {display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:clamp(28px,3.8vw,56px)}
+.wx-title p,.wx-align-copy>p {font-size:clamp(16px,1.35vw,20px);line-height:1.55;text-wrap:pretty}
+.wx-title p {max-width:30ch;color:#4f565e}
+.wx-selector {display:grid;grid-template-columns:minmax(210px,.43fr) minmax(0,1fr);gap:clamp(24px,4vw,70px)}
+.wx-options {display:flex;flex-direction:column;align-self:start;border-top:1px solid #b9bec2}
+.wx-options a {min-height:77px;display:flex;gap:14px;align-items:center;justify-content:space-between;border-bottom:1px solid #c5c9cd;font-size:clamp(18px,1.6vw,24px);font-weight:550;letter-spacing:-.04em;transition:color .2s}
+.wx-options svg {width:20px;opacity:.5;transition:transform .28s var(--ease)}
+.wx-options a[aria-selected=true] {color:#b42019;border-color:#bc2b23}
+.wx-options a[aria-selected=true] svg {transform:rotate(-40deg);opacity:1}
+.wx-panel {position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;min-height:clamp(380px,34vw,495px);border-radius:12px;background:#191c20;color:#fff;scroll-margin-top:16px}
+.wx-panel+.wx-panel {margin-top:16px}
+.wx-panel[hidden] {display:none}
+.wx-panels:has([role=tabpanel]) .wx-panel {margin:0}
+.wx-panel>img,.wx-panel::before {position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+.wx-panel>img {object-position:50% 40%}
+.wx-panel::before {content:"";z-index:0;background:linear-gradient(0deg,#101215 0%,#101215e0 32%,#10121580 55%,#10121500 86%)}
+.wx-panel-copy {position:relative;padding:clamp(22px,2.7vw,42px)}
+.wx-panel h3 {font-size:clamp(28px,2.55vw,42px);line-height:1.1}
+.wx-panel p {margin:12px 0 17px;max-width:47ch;color:#f5f5f6;line-height:1.48;text-wrap:pretty}
+.wx-work-links {display:flex;flex-wrap:wrap;gap:8px}
+.wx-work-links a,.wx-action {display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;font-weight:550;line-height:1.25}
+.wx-work-links a {background:#fff;color:#16181b;padding:8px 14px;border-radius:6px;font-size:14px}
+.wx-work-links svg,.wx-action svg,.wx-steps svg {width:17px;height:17px;flex-shrink:0}
+@media (hover:hover) {
+  .wx-work-links a:hover {color:white;background:#ad231c}
+  .wx-options a:hover svg,.wx-action:hover svg {transform:translateX(4px)}
+}
+/* Alignment diagram */
+.wx-align {background:#171a1e;color:white}
+.wx-align-grid,.wx-faq-grid {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(32px,5.5vw,96px)}
+.wx-align-copy h2 span {color:var(--lit)}
+.wx-align-copy>p {margin:20px 0 25px;color:#d9dde1;max-width:44ch}
+.wx-angles {margin:0 0 18px}
+.wx-angles div {display:grid;grid-template-columns:minmax(90px,.32fr) 1fr;gap:20px;padding:14px 0;border-top:1px solid #ffffff36}
+.wx-angles dt {font-size:17px;font-weight:570}
+.wx-angles dd {color:#c8ced3;font-size:15px;line-height:1.5}
+.wx-action {padding-block:8px;color:#fff;border-bottom:2px solid #fb5043}
+.wx-action svg {color:#ff6960;transition:transform .2s}
+.wx-wheel-art {border:1px solid #41464c;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 42% 34%,#343a42,#191d23 75%)}
+.wx-wheel-svg {display:block;width:100%;height:auto;fill:none;stroke:none}
+@keyframes wx-float {0%,100% {transform:translateY(3px)} 50% {transform:translateY(-6px)}}
+@media(prefers-reduced-motion:no-preference) {
+  .wx-wheel-art.wx-in-view .wx-float {animation:wx-float 4.8s ease-in-out infinite}
+}
+/* Visit and questions */
+.wx-visit {background:#fff}
+.wx-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:visit;gap:clamp(24px,3.4vw,50px);padding:0;margin:clamp(34px,4vw,60px) 0 0;list-style:none}
+.wx-steps li {counter-increment:visit;position:relative;border-top:1px solid #aeb3b9;padding-top:24px}
+.wx-steps li::before {content:"0" counter(visit);display:block;color:#a91f1a;font:600 16px/1 Geologica,Arial,sans-serif;letter-spacing:.02em;margin-bottom:28px}
+.wx-steps h3 {font-size:clamp(23px,2.1vw,32px);line-height:1.15}
+.wx-steps p {margin-top:13px;color:#51575e;line-height:1.55}
+.wx-steps a {display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:540;margin-top:8px}
+.wx-steps a svg {color:#b82b23}
+.wx-faq {background:#eff1f2}
+.wx-faq-grid {align-items:start;grid-template-columns:.6fr 1fr}
+.wx-questions details,.wx-questions details:first-of-type {border-color:#b8bdc2}
+.wx-questions summary {min-height:66px;color:var(--ink);font-weight:560;font-size:clamp(17px,1.4vw,21px);line-height:1.35}
+.wx-questions summary:after {width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/2px 100% no-repeat,linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+.wx-questions details[open] summary:after {background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat;color:#a51d18}
+.wx-questions .wx-answer p {padding:0 32px 22px 0;max-width:60ch;color:#485059;line-height:1.55}
+@media (hover:hover) {.wx-questions summary:hover {color:#b32219}}
+@media(max-width:850px) {
+  .wx-selector {grid-template-columns:minmax(170px,.4fr) minmax(0,1fr);gap:24px}
+  .wx-align-grid {gap:24px}
+  .wx-angles div {display:block}
+  .wx-angles dd {margin-top:4px}
+}
+@media(max-width:680px) {
+  .wx-title {display:block;margin-bottom:24px}
+  .wx-title p {max-width:40ch;margin-top:14px}
+  .wx-selector,.wx-align-grid,.wx-faq-grid,.wx-steps {grid-template-columns:minmax(0,1fr)}
+  .wx-selector {gap:14px}
+  .wx-options {display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0}
+  .wx-options a {min-height:48px;line-height:1.22;border:1px solid #b8bdc2;border-radius:6px;padding:9px 10px;font-size:15px;gap:5px}
+  .wx-options a[aria-selected=true] {background:#23272b;color:white;border-color:#23272b}
+  .wx-options svg {width:14px;height:14px}
+  .wx-panel {min-height:330px}
+  .wx-panel-copy {padding:20px}
+  .wx-panel::before {background:linear-gradient(0deg,#101215 0%,#101215e0 40%,#101215a6 68%,#10121522 100%)}
+  .wx-align-grid,.wx-faq-grid {gap:28px}
+  .wx-angles div {display:grid;grid-template-columns:max-content 1fr;gap:15px}
+  .wx-angles dd {margin:0}
+  .wx-steps {gap:20px;margin-top:28px}
+  .wx-steps li {padding:18px 0 0 42px}
+  .wx-steps li::before {position:absolute;left:0;top:23px;margin:0;font-size:14px}
+  .wx-steps p {margin-top:8px}
+  .wx-faq h2 br {display:none}
+
+}
+@media(prefers-reduced-motion:reduce) {
+  .wx-options svg,.wx-action svg,.wx-questions summary:after {transition:none}
+}

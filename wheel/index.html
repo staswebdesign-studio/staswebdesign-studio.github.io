@@ -8,8 +8,8 @@
 <meta property="og:url" content="https://demo.aresagency.ru/wheel/">
 <meta property="og:site_name" content="СТО Wheel">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://demo.aresagency.ru/wheel/og.jpg?v=bfa556606baa">
-<meta property="og:image:secure_url" content="https://demo.aresagency.ru/wheel/og.jpg?v=bfa556606baa">
+<meta property="og:image" content="https://demo.aresagency.ru/wheel/og.jpg?v=fce7267bf86e">
+<meta property="og:image:secure_url" content="https://demo.aresagency.ru/wheel/og.jpg?v=fce7267bf86e">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="СТО Wheel во Владивостоке | Замена масла и ремонт авто">
 <meta name="twitter:description" content="Привезти своё масло или купить в Wheel? Сравните стоимость замены, выберите работы и запишитесь на Фадеева, 42 ст3.">
-<meta name="twitter:image" content="https://demo.aresagency.ru/wheel/og.jpg?v=bfa556606baa">
+<meta name="twitter:image" content="https://demo.aresagency.ru/wheel/og.jpg?v=fce7267bf86e">
 <meta name="twitter:image:alt" content="СТО Wheel во Владивостоке. Чёрный Lexus в боксе для замены масла на Фадеева.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101215">
@@ -27,11 +27,17 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="js/leaflet.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="gallery.css">
 <script src="js/leaflet.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
 <script src="script.js" defer></script>
+<script src="sections.js" defer></script>
+<script src="gallery.js" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <defs><filter id="workshop-detail" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -.08 0 -.08 1.32 -.08 0 -.08 0" divisor="1" preserveAlpha="true" edgeMode="duplicate"/></filter></defs>
  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
  <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
@@ -49,7 +55,7 @@
 <header class="mast">
  <div class="wrap bar">
   <a class="brand" href="#top" aria-label="Wheel, в начало"><img src="img/wheel.svg" alt="Wheel" width="120" height="60"></a>
-  <nav class="main-nav" data-ares-nav aria-label="Навигация"><a href="#prices">Услуги и цены</a><a href="#station">О сервисе</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+  <nav class="main-nav" data-ares-nav aria-label="Навигация"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#station">Магазин</a><a href="#gallery">Галерея</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
   <div class="reach"><a href="tel:+79147060686">+7 914 706-06-86</a><span>Ежедневно с 9:00 до 19:00</span></div>
   <a class="round msg" href="https://wa.me/79147060686?text=Здравствуйте!%20Хочу%20уточнить%20стоимость%20работ%20на%20СТО%20на%20Фадеева." rel="noopener noreferrer" target="_blank" aria-label="Написать в WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
   <button class="btn book" data-ares-cta aria-controls="booking">Записаться <svg aria-hidden="true"><use href="#up"/></svg></button>
@@ -86,6 +92,14 @@
      <a class="btn ghost" href="#prices"><span>Все цены</span> <svg class="down" aria-hidden="true"><use href="#arr"/></svg></a>
     </div>
    </div>
+   <svg class="rim" viewBox="0 0 120 120" aria-hidden="true">
+     <circle cx="60" cy="60" r="55" stroke-dasharray="1 5"/><circle cx="60" cy="60" r="47"/>
+     <g class="rim-spin"><circle cx="60" cy="60" r="37"/>
+      <defs><path id="spoke" d="m55 46-8-23 9-2 9 23-5 5z"/></defs>
+      <use href="#spoke"/><use href="#spoke" transform="rotate(72 60 60)"/><use href="#spoke" transform="rotate(144 60 60)"/><use href="#spoke" transform="rotate(216 60 60)"/><use href="#spoke" transform="rotate(288 60 60)"/>
+      <circle cx="60" cy="60" r="13"/><circle cx="60" cy="60" r="6"/>
+     </g><path class="rim-mark" d="M5 61a55 55 0 0 1 11-35M103 92a55 55 0 0 1-15 13"/>
+    </svg>
    <div class="turns">
     <button class="round prev" aria-label="Предыдущее направление"><svg aria-hidden="true"><use href="#arr"/></svg></button>
     <button class="round next" aria-label="Следующее направление"><svg aria-hidden="true"><use href="#arr"/></svg></button>
@@ -98,6 +112,33 @@
    <button aria-pressed="false"><svg aria-hidden="true"><use href="#shop"/></svg><span>Магазин</span></button>
   </div>
  </section>
+<section class="section wx-services" id="services" aria-labelledby="wx-services-heading">
+  <div class="wrap">
+    <div class="wx-title"><h2 id="wx-services-heading">Что нужно машине?</h2><p>Выберите направление и добавьте нужную работу в расчёт.</p></div>
+    <div class="wx-selector">
+      <div class="wx-options" aria-label="Направления работ"><a href="#wx-oil" id="wx-select-oil"><span>Масло и жидкости</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+      <a href="#wx-shock" id="wx-select-shock"><span>Ходовая и тормоза</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+      <a href="#wx-wheel" id="wx-select-wheel"><span>Развал-схождение</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+      <a href="#wx-ac" id="wx-select-ac"><span>Кондиционер</span><svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+      <div class="wx-panels"><article id="wx-oil" class="wx-panel">
+        <img src="img/engine.webp" alt="Мастер у двигателя в боксе Wheel" loading="lazy" decoding="async">
+        <div class="wx-panel-copy"><h3>Замена масла</h3><p>Двигатель, АКПП или вариатор. Можно приехать со своим моторным маслом или выбрать его в магазине над боксом.</p><div class="wx-work-links"><a href="#prices" data-wx-rate="motor" aria-label="Добавить в расчёт: Масло в двигателе">Масло в двигателе <svg aria-hidden="true"><use href="#arr"/></svg></a><a href="#prices" data-wx-rate="gear" aria-label="Добавить в расчёт: Масло в коробке">Масло в коробке <svg aria-hidden="true"><use href="#arr"/></svg></a></div></div>
+      </article>
+      <article id="wx-shock" class="wx-panel">
+        <img src="img/suspension.webp" alt="Подвеска автомобиля в боксе Wheel" loading="lazy" decoding="async">
+        <div class="wx-panel-copy"><h3>Осмотр подвески</h3><p>Если на ходу появился стук, начните с диагностики. После осмотра можно обсудить ремонт стоек и других деталей ходовой. Колодки тоже меняем.</p><div class="wx-work-links"><a href="#prices" data-wx-rate="check" aria-label="Добавить в расчёт: Диагностика ходовой">Диагностика ходовой <svg aria-hidden="true"><use href="#arr"/></svg></a><a href="#prices" data-wx-rate="pads" aria-label="Добавить в расчёт: Замена колодок">Замена колодок <svg aria-hidden="true"><use href="#arr"/></svg></a></div></div>
+      </article>
+      <article id="wx-wheel" class="wx-panel">
+        <img src="img/hunter.webp" alt="Автомобиль на стенде в сервисе Wheel" loading="lazy" decoding="async">
+        <div class="wx-panel-copy"><h3>Развал-схождение</h3><p>Проверяем углы установки колёс на стенде Hunter 3D. Об этой работе стоит спросить, если машину уводит в сторону или шины стираются неравномерно.</p><div class="wx-work-links"><a href="#prices" data-wx-rate="align" aria-label="Добавить в расчёт: Развал-схождение">Развал-схождение <svg aria-hidden="true"><use href="#arr"/></svg></a></div></div>
+      </article>
+      <article id="wx-ac" class="wx-panel">
+        <img src="img/work.webp" alt="Автомобиль в ремонтном боксе Wheel" loading="lazy" decoding="async">
+        <div class="wx-panel-copy"><h3>Обслуживание кондиционера</h3><p>Выполняем ремонт и заправку. Количество фреона и его стоимость мастер уточнит для вашего автомобиля.</p><div class="wx-work-links"><a href="#prices" data-wx-rate="ac" aria-label="Добавить в расчёт: Работы с кондиционером">Работы с кондиционером <svg aria-hidden="true"><use href="#arr"/></svg></a></div></div>
+      </article></div>
+    </div>
+  </div>
+</section>
  <section id="prices" class="wrap section" data-ares-calc>
   <h2>Сколько стоят работы</h2>
   <p class="lead">Отметьте, что нужно сделать. Стоимость материалов уточним по вашей машине.</p>
@@ -153,6 +194,42 @@
   </div>
   <a class="quick-total" href="#estimate-total" hidden><span></span><b>К итогу <svg class="down" aria-hidden="true"><use href="#arr"/></svg></b></a>
  </section>
+<section class="section wx-align" id="alignment" aria-labelledby="wx-align-heading">
+  <div class="wrap wx-align-grid">
+    <div class="wx-align-copy">
+      <h2 id="wx-align-heading">Развал-схождение<br>на Hunter 3D<span>.</span></h2>
+      <p>Попали в глубокую яму, помяли диск или меняли рулевые наконечники? В Wheel советуют проверить углы установки колёс. На стенде мастер измерит развал и схождение.</p>
+      <dl class="wx-angles">
+        <div><dt>Развал</dt><dd>Наклон колеса внутрь или наружу, если смотреть на машину спереди.</dd></div>
+        <div><dt>Схождение</dt><dd>Поворот колёс друг к другу или в стороны, если смотреть сверху.</dd></div>
+      </dl>
+      <a class="wx-action" data-wx-rate="align" href="#prices">Добавить развал-схождение в расчёт <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+    <div class="wx-wheel-art" aria-hidden="true">
+      <svg viewBox="0 0 480 370" class="wx-wheel-svg">
+        <defs>
+          <linearGradient id="wx-rubber" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#42464e"/><stop offset=".49" stop-color="#1b2027"/><stop offset="1" stop-color="#08090c"/></linearGradient>
+          <linearGradient id="wx-metal" x2=".95" y2=".84"><stop stop-color="#f6f7f9"/><stop offset=".28" stop-color="#898f9b"/><stop offset=".61" stop-color="#333a44"/><stop offset="1" stop-color="#b9c0ca"/></linearGradient>
+          <pattern id="wx-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".065"/></pattern>
+        </defs>
+        <rect width="480" height="370" fill="url(#wx-grid)" stroke="none"/>
+        <g fill="none" stroke-width="1"><path d="m18 282 175-40 263 68-176 46Z" stroke="#ef5046" opacity=".52"/><path d="m53 306 337-74m-301 13 320 88" stroke="#d3d5d9" stroke-dasharray="4 7" opacity=".37"/></g>
+        <ellipse cx="243" cy="275" rx="104" ry="15" fill="#06080a" stroke="none"/>
+        <g class="wx-float"><g transform="translate(239 160) rotate(-17)"><g transform="matrix(.78 -.13 0 1 0 0)">
+          <path d="M0-120h31c67 0 120 54 120 120S98 120 31 120H0Z" fill="url(#wx-rubber)" stroke="#676a70" stroke-width="1.2"/>
+          <path d="M29-120a120 120 0 0 1 0 240m-10-240a120 120 0 0 1 0 240m-10-240a120 120 0 0 1 0 240" fill="none" stroke="#55595f" stroke-opacity=".65"/>
+          <circle r="120" fill="url(#wx-rubber)" stroke="#767a80" stroke-width="1.5"/><g stroke="#737781" stroke-width="1"><path transform="rotate(0.00)" d="M-4-114 1-120 6-120"/><path transform="rotate(8.57)" d="M-4-114 1-120 6-120"/><path transform="rotate(17.14)" d="M-4-114 1-120 6-120"/><path transform="rotate(25.71)" d="M-4-114 1-120 6-120"/><path transform="rotate(34.29)" d="M-4-114 1-120 6-120"/><path transform="rotate(42.86)" d="M-4-114 1-120 6-120"/><path transform="rotate(51.43)" d="M-4-114 1-120 6-120"/><path transform="rotate(60.00)" d="M-4-114 1-120 6-120"/><path transform="rotate(68.57)" d="M-4-114 1-120 6-120"/><path transform="rotate(77.14)" d="M-4-114 1-120 6-120"/><path transform="rotate(85.71)" d="M-4-114 1-120 6-120"/><path transform="rotate(94.29)" d="M-4-114 1-120 6-120"/><path transform="rotate(102.86)" d="M-4-114 1-120 6-120"/><path transform="rotate(111.43)" d="M-4-114 1-120 6-120"/><path transform="rotate(120.00)" d="M-4-114 1-120 6-120"/><path transform="rotate(128.57)" d="M-4-114 1-120 6-120"/><path transform="rotate(137.14)" d="M-4-114 1-120 6-120"/><path transform="rotate(145.71)" d="M-4-114 1-120 6-120"/><path transform="rotate(154.29)" d="M-4-114 1-120 6-120"/><path transform="rotate(162.86)" d="M-4-114 1-120 6-120"/><path transform="rotate(171.43)" d="M-4-114 1-120 6-120"/><path transform="rotate(180.00)" d="M-4-114 1-120 6-120"/><path transform="rotate(188.57)" d="M-4-114 1-120 6-120"/><path transform="rotate(197.14)" d="M-4-114 1-120 6-120"/><path transform="rotate(205.71)" d="M-4-114 1-120 6-120"/><path transform="rotate(214.29)" d="M-4-114 1-120 6-120"/><path transform="rotate(222.86)" d="M-4-114 1-120 6-120"/><path transform="rotate(231.43)" d="M-4-114 1-120 6-120"/><path transform="rotate(240.00)" d="M-4-114 1-120 6-120"/><path transform="rotate(248.57)" d="M-4-114 1-120 6-120"/><path transform="rotate(257.14)" d="M-4-114 1-120 6-120"/><path transform="rotate(265.71)" d="M-4-114 1-120 6-120"/><path transform="rotate(274.29)" d="M-4-114 1-120 6-120"/><path transform="rotate(282.86)" d="M-4-114 1-120 6-120"/><path transform="rotate(291.43)" d="M-4-114 1-120 6-120"/><path transform="rotate(300.00)" d="M-4-114 1-120 6-120"/><path transform="rotate(308.57)" d="M-4-114 1-120 6-120"/><path transform="rotate(317.14)" d="M-4-114 1-120 6-120"/><path transform="rotate(325.71)" d="M-4-114 1-120 6-120"/><path transform="rotate(334.29)" d="M-4-114 1-120 6-120"/><path transform="rotate(342.86)" d="M-4-114 1-120 6-120"/><path transform="rotate(351.43)" d="M-4-114 1-120 6-120"/></g>
+          <circle r="103" stroke="#5b6069" stroke-width="1"/><circle r="86" fill="url(#wx-metal)" stroke="#949aa3"/><circle r="79" fill="#15191e" stroke="#242b33"/>
+          <circle r="53" fill="#42454b" stroke="#696f76"/><circle r="46" stroke="#666b72"/>
+          <g fill="url(#wx-metal)" stroke="#b1b8c2" stroke-width="1"><path transform="rotate(0)" d="M-9-27 -17-72Q-18-78-11-79L-1-80 -1-34 7-78 16-76 9-27Z"/><path transform="rotate(72)" d="M-9-27 -17-72Q-18-78-11-79L-1-80 -1-34 7-78 16-76 9-27Z"/><path transform="rotate(144)" d="M-9-27 -17-72Q-18-78-11-79L-1-80 -1-34 7-78 16-76 9-27Z"/><path transform="rotate(216)" d="M-9-27 -17-72Q-18-78-11-79L-1-80 -1-34 7-78 16-76 9-27Z"/><path transform="rotate(288)" d="M-9-27 -17-72Q-18-78-11-79L-1-80 -1-34 7-78 16-76 9-27Z"/></g>
+          <circle r="24" fill="url(#wx-metal)" stroke="#363b42"/><circle r="10" fill="#20252c" stroke="#adb3ba"/>
+          <circle transform="rotate(0)" cy="-17" r="2.7" fill="#1b2128" stroke="none"/><circle transform="rotate(72)" cy="-17" r="2.7" fill="#1b2128" stroke="none"/><circle transform="rotate(144)" cy="-17" r="2.7" fill="#1b2128" stroke="none"/><circle transform="rotate(216)" cy="-17" r="2.7" fill="#1b2128" stroke="none"/><circle transform="rotate(288)" cy="-17" r="2.7" fill="#1b2128" stroke="none"/>
+        </g></g></g>
+        <g stroke="#ff6154" stroke-width="1.6" fill="none"><path d="M107 294 66 64m41 230V42" stroke-dasharray="5 6"/><path d="M91 202a94 94 0 0 1 16-2M141 299l208-51m-208 51 215-16" stroke-dasharray="5 6"/><path d="M264 270a128 128 0 0 1 4 19"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
  <section class="station section" id="station">
   <div class="wrap station-grid">
    <div class="station-copy">
@@ -164,18 +241,55 @@
     <details><summary>Как можно оплатить?</summary><p>Принимаем наличные, карты, банковский перевод и оплату по QR-коду.</p></details>
    </div>
    <div class="album" role="group" aria-label="Фотографии станции">
-    <button aria-label="Увеличить фото магазина"><img src="img/shelves.webp" alt="Полки с маслами в магазине Wheel на втором этаже" width="1440" height="1339" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
-    <button aria-label="Увеличить фото мастера"><img src="img/engine.webp" alt="Мастер проверяет уровень масла" width="828" height="850" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
-    <button aria-label="Увеличить фото в боксе"><img src="img/work.webp" alt="Автомобиль с открытым капотом в боксе Wheel" width="1440" height="1004" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <figure><img src="img/shelves.webp" alt="Полки с маслами в магазине Wheel на втором этаже" width="1440" height="1339" loading="lazy"></figure>
+    <figure><img src="img/engine.webp" alt="Мастер проверяет уровень масла" width="828" height="850" loading="lazy"></figure>
+    <figure><img src="img/work.webp" alt="Автомобиль с открытым капотом в боксе Wheel" width="1440" height="1004" loading="lazy"></figure>
    </div>
   </div>
  </section>
- <section class="wrap section" id="reviews">
+ <section class="section wheel-gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+   <div class="gallery-head">
+    <h2 id="gallery-title">Галерея Wheel</h2>
+    <div class="gallery-filters" role="group" aria-label="Фильтр фотографий">
+     <button type="button" aria-pressed="true" data-filter="all">Все фото</button>
+     <button type="button" aria-pressed="false" data-filter="bay">В боксе</button>
+     <button type="button" aria-pressed="false" data-filter="store">Магазин</button>
+     <button type="button" aria-pressed="false" data-filter="exterior">Снаружи</button>
+    </div>
+   </div>
+   <div class="gallery-grid">
+    <button type="button" class="gallery-shot featured" data-category="bay" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Рабочие посты"><img src="img/service.webp" alt="Два автомобиля над смотровыми ямами в сервисе Wheel" loading="lazy" decoding="async"><span class="shot-caption">Рабочие посты<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="bay" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Развал-схождение"><img src="img/hunter.webp" alt="Механик устанавливает измерительную мишень на колесо автомобиля" loading="lazy" decoding="async"><span class="shot-caption">Развал-схождение<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="bay" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Стенд Hunter"><img src="img/gallery/stand.webp" alt="Стенд Hunter с монитором рядом с инструментами" loading="lazy" decoding="async"><span class="shot-caption">Стенд Hunter<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="exterior" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Въезд в сервис"><img src="img/entrance.webp" alt="Здание Wheel с красной лестницей слева и въездом в бокс справа" loading="lazy" decoding="async"><span class="shot-caption">Въезд в сервис<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="store" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Моторные масла"><img src="img/gallery/oils.webp" alt="Витрина магазина Wheel с канистрами моторных масел" loading="lazy" decoding="async"><span class="shot-caption">Моторные масла<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="bay" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Работа с подвеской"><img src="img/suspension.webp" alt="Механик осматривает подвеску поднятого автомобиля" loading="lazy" decoding="async"><span class="shot-caption">Работа с подвеской<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="bay" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Подъёмник"><img src="img/gallery/lift.webp" alt="Автомобиль на синем подъёмнике в боксе" loading="lazy" decoding="async"><span class="shot-caption">Подъёмник<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="exterior" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Вход в магазин"><img src="img/gallery/front.webp" alt="Фасад Wheel с вывеской автомагазина и лестницей" loading="lazy" decoding="async"><span class="shot-caption">Вход в магазин<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="bay" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Проверка углов колёс"><img src="img/gallery/monitor.webp" alt="Механик изучает показания стенда Hunter на мониторе" loading="lazy" decoding="async"><span class="shot-caption">Проверка углов колёс<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="store" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Автохимия"><img src="img/gallery/care.webp" alt="Баллоны с автохимией на стеклянной витрине" loading="lazy" decoding="async"><span class="shot-caption">Автохимия<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="store" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, В дорогу"><img src="img/gallery/safety.webp" alt="Знаки аварийной остановки и огнетушитель на витрине" loading="lazy" decoding="async"><span class="shot-caption">В дорогу<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+    <button type="button" class="gallery-shot" data-category="store" aria-haspopup="dialog" aria-controls="viewer" aria-label="Увеличить фото, Присадки"><img src="img/gallery/additives.webp" alt="Флаконы автомобильных присадок на полке" loading="lazy" decoding="async"><span class="shot-caption">Присадки<svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+   </div>
+   <button type="button" class="gallery-more" hidden>Ещё фото</button>
+  </div>
+ </section>
+<section class="section wx-visit" id="visit" aria-labelledby="wx-visit-heading">
+  <div class="wrap"><h2 id="wx-visit-heading">Перед визитом</h2>
+    <ol class="wx-steps">
+      <li><h3>Опишите машину</h3><p>Укажите марку, модель, год выпуска и объём двигателя. Для замены масла в коробке добавьте тип коробки, если знаете.</p></li>
+      <li><h3>Уточните детали</h3><p>Сообщите, какие работы нужны, и спросите о наличии расходников. Согласуйте с мастером день и время приезда.</p><a href="tel:+79147060686">+7 914 706-06-86 <svg aria-hidden="true"><use href="#phone"/></svg></a></li>
+      <li><h3>Приезжайте в бокс</h3><p>Владивосток, Фадеева, 42 ст3. Боксы на первом этаже. Подождать машину можно в магазине наверху, вход по красной лестнице.</p><a href="#contacts">Как добраться <svg aria-hidden="true"><use href="#arr"/></svg></a></li>
+    </ol>
+  </div>
+</section>
+ <section class="wrap section" id="reviews" aria-labelledby="review-title">
   <div class="reviews-top">
-   <h2>Что говорят водители</h2>
+   <h2 id="review-title">Что говорят водители</h2>
    <a class="rating" target="_blank" rel="noopener noreferrer" href="https://2gis.ru/firm/3518965489894209/tab/reviews"><svg aria-hidden="true"><use href="#star"/></svg><strong>4,7</strong> по 241 оценке в 2ГИС <svg aria-hidden="true"><use href="#up"/></svg></a>
   </div>
-  <div class="reviews">
+  <div class="reviews review-track" id="review-track" role="region" aria-label="Отзывы водителей" tabindex="0">
    <figure>
     <figcaption><strong>Татьяна Гончаренко</strong><time datetime="2026-07-16">16 июля 2026</time></figcaption>
     <div class="stars" role="img" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></div>
@@ -195,8 +309,58 @@
     <blockquote>Более 10 лет меняю здесь масло! Быстро, качественно, сервисная книжка! Масла по умеренным ценам, скидки постоянным клиентам.</blockquote>
     <a target="_blank" rel="noopener noreferrer" href="https://2gis.ru/firm/3518965489894209/tab/reviews">Отзыв в 2ГИС <svg aria-hidden="true"><use href="#up"/></svg></a>
    </figure>
+   <figure>
+    <figcaption><strong>Евгения Севостьянова</strong><time datetime="2026-02-24">24 февраля 2026</time></figcaption>
+    <div class="stars" role="img" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></div>
+    <blockquote>20 лет с ребятами. Автопарк менялся за эти годы регулярно, а технические жидкости меняю только тут. Быстро, качественно и на любой кошелек.</blockquote>
+    <a target="_blank" rel="noopener noreferrer" href="https://2gis.ru/firm/3518965489894209/tab/reviews">Отзыв в 2ГИС <svg aria-hidden="true"><use href="#up"/></svg></a>
+   </figure>
+   <figure>
+    <figcaption><strong>Александр</strong><time datetime="2026-04-27">27 апреля 2026</time></figcaption>
+    <div class="stars" role="img" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></div>
+    <blockquote>Оперативно помогли решить проблемы с ходовой частью автомобиля .Приняли экстренно ,сработали быстро ,очень понравилось .</blockquote>
+    <a target="_blank" rel="noopener noreferrer" href="https://2gis.ru/firm/3518965489894209/tab/reviews">Отзыв в 2ГИС <svg aria-hidden="true"><use href="#up"/></svg></a>
+   </figure>
+   <figure>
+    <figcaption><strong>Сергей Н</strong><time datetime="2025-11-23">23 ноября 2025</time></figcaption>
+    <div class="stars" role="img" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></div>
+    <blockquote>Менял масло в грузовике и в легковой, приехал со своим маслом и фильтрами,масло поменяли быстро и аккуратно.В боксах чистота,вежливые механики и менеджеры.Рекомендую!</blockquote>
+    <a target="_blank" rel="noopener noreferrer" href="https://2gis.ru/firm/3518965489894209/tab/reviews">Отзыв в 2ГИС <svg aria-hidden="true"><use href="#up"/></svg></a>
+   </figure>
+   <figure>
+    <figcaption><strong>Алина Мартыненко</strong><time datetime="2025-10-08">8 октября 2025</time></figcaption>
+    <div class="stars" role="img" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></div>
+    <blockquote>Ребята прекрасные, масло поменяли за 20 минут, также отвечают на ватсап все быстро и понятно❤️</blockquote>
+    <a target="_blank" rel="noopener noreferrer" href="https://2gis.ru/firm/3518965489894209/tab/reviews">Отзыв в 2ГИС <svg aria-hidden="true"><use href="#up"/></svg></a>
+   </figure>
+   <figure>
+    <figcaption><strong>Valeriya Shishlyannikova</strong><time datetime="2025-05-15">15 мая 2025</time></figcaption>
+    <div class="stars" role="img" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></div>
+    <blockquote>Я была с маленьким ребенком , помогли достать коляску , сами загнали машину в бокс , сами достали масло фильтр. Быстро сделали развал схождение и поменяли масло , спасибо вам большое 💚</blockquote>
+    <a target="_blank" rel="noopener noreferrer" href="https://2gis.ru/firm/3518965489894209/tab/reviews">Отзыв в 2ГИС <svg aria-hidden="true"><use href="#up"/></svg></a>
+   </figure>
+   <figure>
+    <figcaption><strong>Виктор Задорожный</strong><time datetime="2025-07-23">23 июля 2025</time></figcaption>
+    <div class="stars" role="img" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></div>
+    <blockquote>Сделали диагностику ходовой, сход-развал, поменяли масло, профессионально, качественно и не дорого! Живая очередь - очень хорошо для тех, кому нужно сегодня, а не ждать по записи!</blockquote>
+    <a target="_blank" rel="noopener noreferrer" href="https://2gis.ru/firm/3518965489894209/tab/reviews">Отзыв в 2ГИС <svg aria-hidden="true"><use href="#up"/></svg></a>
+   </figure>
+  </div>
+  <div class="review-pager">
+   <span class="review-count" aria-live="polite" aria-atomic="true"></span>
+   <button type="button" class="previous" aria-label="Предыдущий отзыв" aria-controls="review-track"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+   <button type="button" class="following" aria-label="Следующий отзыв" aria-controls="review-track"><svg aria-hidden="true"><use href="#arr"/></svg></button>
   </div>
  </section>
+<section class="section wx-faq" id="faq" aria-labelledby="wx-faq-heading">
+  <div class="wrap wx-faq-grid"><div><h2 id="wx-faq-heading">Вопросы <br>водителей</h2></div>
+    <div class="wx-questions"><details><summary>Можно приехать со своим маслом?</summary><div class="wx-answer"><p>Да, моторное масло можно привезти с собой. В калькуляторе выберите тип автомобиля и пункт «Привезу своё», чтобы увидеть стоимость работы. Масло и фильтр в эту сумму не входят.</p></div></details>
+      <details><summary>Почему у замены масла в коробке нет одной цены?</summary><div class="wx-answer"><p>Для АКПП и вариатора жидкость и её объём зависят от модели коробки. Сообщите, какая у вас машина, чтобы мастер посчитал работу и жидкость отдельно.</p></div></details>
+      <details><summary>В диагностику ходовой входит ремонт?</summary><div class="wx-answer"><p>Диагностика включает проверку подвески. Если понадобится ремонт ходовой или стоек, мастер отдельно уточнит стоимость после осмотра.</p></div></details>
+      <details><summary>Фреон входит в стоимость заправки?</summary><div class="wx-answer"><p>Фреон оплачивается отдельно. Сумма за него зависит от объёма заправки.</p></div></details>
+      <details><summary>Чем можно оплатить работы?</summary><div class="wx-answer"><p>Подойдут наличные, банковская карта, перевод или оплата по QR-коду.</p></div></details></div>
+  </div>
+</section>
  <section id="contacts" class="contacts section">
   <div class="wrap find">
    <div class="address">
@@ -223,18 +387,29 @@
   </div>
  </section>
 </main>
-<footer><div class="wrap foot">
- <a class="brand" href="#top"><img src="img/wheel.svg" alt="Wheel, к началу" width="112" height="56"></a><span>© СТО Wheel, 2026</span>
+<footer>
+ <div class="wrap footer-contact">
+  <div><h2>Выберите время визита</h2><p>Напишите, какая у вас машина и когда удобно приехать.</p><a href="https://wa.me/79147060686" target="_blank" rel="noopener noreferrer">WhatsApp +7 914 706-06-86</a></div>
+  <button class="btn book" aria-controls="booking">Записаться на СТО <svg aria-hidden="true"><use href="#up"/></svg></button>
+ </div>
+ <div class="wheel-word" aria-hidden="true">WHEEL</div>
+ <div class="wrap foot">
+ <a class="brand" href="#top"><img src="img/wheel.svg" alt="Wheel, к началу" width="112" height="56"></a><span>© СТО Wheel, 2026<br>Владивосток, ул. Фадеева, 42 ст3</span>
  <a href="politika.html">Политика конфиденциальности</a>
- <a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта</a>
+ <a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта <svg aria-hidden="true"><use href="#up"/></svg></a>
 </div></footer>
 <dialog id="menu" aria-label="Меню">
  <div class="wrap">
   <div class="menu-bar"><a href="#top" class="brand"><img src="img/wheel.svg" alt="Wheel, в начало" width="100" height="50"></a><button class="round close" data-ares-close autofocus aria-label="Закрыть меню"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
   <nav data-ares-nav aria-label="Разделы сайта">
-   <a href="#prices">Услуги и цены <svg aria-hidden="true"><use href="#arr"/></svg></a>
-   <a href="#station">О сервисе <svg aria-hidden="true"><use href="#arr"/></svg></a>
+   <a href="#services">Услуги <svg aria-hidden="true"><use href="#arr"/></svg></a>
+   <a href="#prices">Цены <svg aria-hidden="true"><use href="#arr"/></svg></a>
+   <a href="#alignment">Развал-схождение <svg aria-hidden="true"><use href="#arr"/></svg></a>
+   <a href="#station">Магазин <svg aria-hidden="true"><use href="#arr"/></svg></a>
+   <a href="#gallery">Галерея <svg aria-hidden="true"><use href="#arr"/></svg></a>
+   <a href="#visit">Перед визитом <svg aria-hidden="true"><use href="#arr"/></svg></a>
    <a href="#reviews">Отзывы <svg aria-hidden="true"><use href="#arr"/></svg></a>
+   <a href="#faq">Вопросы <svg aria-hidden="true"><use href="#arr"/></svg></a>
    <a href="#contacts">Контакты <svg aria-hidden="true"><use href="#arr"/></svg></a>
   </nav>
   <div class="numbers">
