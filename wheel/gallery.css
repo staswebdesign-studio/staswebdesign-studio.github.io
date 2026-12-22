@@ -14,7 +14,7 @@
   margin-bottom:clamp(22px,3vw,42px);
 }
 .gallery-filters { flex-wrap:wrap; }
-.gallery-filters button,.gallery-more,.gallery-fold {
+.gallery-filters button,.gallery-more {
   min-height:44px;
   padding:8px 17px;
   border:1px solid #bec3c8;
@@ -76,10 +76,10 @@
 }
 .featured .shot-caption {inset:auto 20px 20px;font-size:clamp(20px,2.2vw,32px);}
 .shot-caption svg {width:23px;height:23px;flex-shrink:0;}
-.gallery-more,.gallery-fold {display:block;margin:22px auto 0;}
+.gallery-more {display:block;margin:22px auto 0;}
 @media (hover:hover) {
   .gallery-shot:hover img {transform:scale(1.045);}
-  .gallery-filters button:hover,.gallery-more:hover,.gallery-fold:hover {border-color:var(--ink);}
+  .gallery-filters button:hover,.gallery-more:hover {border-color:var(--ink);}
 }
 #viewer #enlarged {flex:1;min-height:0;max-height:calc(100% - 70px);object-fit:contain;}
 #viewer .prev:disabled,#viewer .next:disabled {opacity:.3;cursor:default;}

@@ -23,27 +23,21 @@
     let index = 0;
     let request = 0;
 
-    // Keep the disclosure control anchored below the original five pictures.
     const deck = document.createElement('div');
     const panel = document.createElement('div');
     const clip = document.createElement('div');
     const extra = document.createElement('div');
-    const fold = document.createElement('button');
     deck.className = 'gallery-deck';
     panel.className = 'gallery-panel';
     panel.id = 'gallery-additional';
     panel.hidden = true;
     clip.className = 'gallery-clip';
     extra.className = 'gallery-grid gallery-extra';
-    fold.type = 'button';
-    fold.className = 'gallery-fold';
-    fold.textContent = 'Свернуть галерею';
     more.setAttribute('aria-controls',panel.id);
-    fold.setAttribute('aria-controls',panel.id);
     grid.before(deck);
-    deck.append(grid,more,panel);
+    deck.append(grid,panel,more);
     panel.append(clip);
-    clip.append(extra,fold);
+    clip.append(extra);
 
     let revision = 0;
     const thumbnails = new Map();
@@ -127,7 +121,12 @@
       if (button.getAttribute('aria-pressed') !== 'true') filter(button);
     }));
 
-    async function toggle(wantOpen,fromBottom = false,byKeyboard = false) {
+    function scrollToExtraStart() {
+      const top = scrollY + grid.getBoundingClientRect().bottom - innerHeight * .45;
+      window.scrollTo({top,behavior:reduced.matches ? 'instant' : 'smooth'});
+    }
+
+    async function toggle(wantOpen,byKeyboard) {
       const current = ++revision;
       stopDeckMotion();
       // A filter whose images are still loading may have been interrupted.
@@ -148,17 +147,17 @@
         panel.classList.add('is-open');
         if (byKeyboard) rest[0].focus({preventScroll:true});
         // Only move the viewport when the new row would otherwise open below it.
-        if (more.getBoundingClientRect().bottom > innerHeight - 120) {
-          more.scrollIntoView({block:'center',behavior:reduced.matches ? 'instant' : 'smooth'});
+        if (grid.getBoundingClientRect().bottom > innerHeight - 120) {
+          scrollToExtraStart();
         }
       } else {
-        if (fromBottom) {
-          more.focus({preventScroll:true});
-          more.scrollIntoView({block:'center',behavior:reduced.matches ? 'instant' : 'smooth'});
+        const clearance = document.querySelector('.mast').getBoundingClientRect().height + 24;
+        if (!panel.hidden && grid.getBoundingClientRect().bottom < clearance) {
+          scrollToExtraStart();
           if (!reduced.matches) {
             // Keep the photographs in place while scrolling back to the control.
             const deadline = performance.now() + 1400;
-            while (current === revision && more.getBoundingClientRect().top < 0 && performance.now() < deadline) {
+            while (current === revision && grid.getBoundingClientRect().bottom < clearance && performance.now() < deadline) {
               await new Promise(requestAnimationFrame);
             }
           }
@@ -170,8 +169,7 @@
         if (current === revision) panel.hidden = true;
       }
     }
-    more.addEventListener('click',event => toggle(!expanded,false,event.detail === 0));
-    fold.addEventListener('click',() => toggle(false,true));
+    more.addEventListener('click',event => toggle(!expanded,event.detail === 0));
     const nearby = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         nearby.disconnect();
