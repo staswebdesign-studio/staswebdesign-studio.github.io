@@ -1,212 +1,166 @@
 'use strict';
-const $ = (s, scope=document) => scope.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let keyboard=false;
-document.addEventListener('keydown',()=>keyboard=true,true);
-document.addEventListener('pointerdown',()=>keyboard=false,true);
-function move(el,from,duration=245,end='none'){
-  el.getAnimations().forEach(a=>a.cancel());
-  if (!motion.matches && !keyboard) {
-    el.animate([from, {transform:end,opacity:1}], {duration,easing:'cubic-bezier(.23,1,.32,1)'});
-  }
+const $ = (q, el = document) => el.querySelector(q);
+const all = (q, el = document) => [...el.querySelectorAll(q)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let smooth;
+function motion() {
+  smooth?.destroy();
+  smooth = !reduce.matches && window.Lenis ? new Lenis({autoRaf:true,lerp:.115,anchors:false,stopInertiaOnNavigate:true}) : null;
 }
-const menu=$('#menu'), burger=$('[data-ares-menu]'), viewer=$('#viewer'), booking=$('#booking');
-let origin;
-function show(panel,source){
-  origin=source;
-  panel.showModal();
-  panel.scrollTop=0;
-  move(panel,{opacity:.25,transform:panel===menu?'translateY(-14px)':'scale(.97)'},260);
+motion();
+reduce.addEventListener('change', motion);
+function goTo(el) {
+  const offset = -$('header').offsetHeight;
+  if (smooth) {
+    smooth.resize();
+    smooth.scrollTo(el, {offset,duration:.85,force:true});
+  } else el.scrollIntoView({block:'start'});
 }
-function dismiss(panel){
-  panel.close();
-  if(panel===menu)burger.setAttribute('aria-expanded','false');
-  origin?.focus({preventScroll:true});
+const menu = $('#menu');
+const toggle = $('[data-ares-menu]');
+function showModal(dialog) {
+  smooth?.stop();
+  dialog.showModal();
+  dialog.scrollTop = 0;
 }
-burger.onclick=()=>{burger.setAttribute('aria-expanded','true');show(menu,burger)};
-for(const panel of [menu,viewer,booking]){
-  $('[data-ares-close]',panel).onclick=()=>dismiss(panel);
-  panel.oncancel=e=>{e.preventDefault();dismiss(panel)};
-  panel.onclick=e=>{
-    if(e.target===panel&&panel!==menu) {
-      const r=panel.getBoundingClientRect();
-      if(panel===viewer||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss(panel);
-    }
-  };
-}
-$$('#menu a').forEach(a=>a.onclick=()=>dismiss(menu));
-$$('details').forEach(d=>d.addEventListener('toggle',()=>{
-  if(d.open)move($('.lines',d),{opacity:.2,transform:'translateY(-6px)'});
-}));
-const works=$$('.work'),album=$('.album'),front=$('.front'),light=$('.light-pic');
-let index=0, current=0, fromAlbum=false, browsed=false;
-const wrap=i=>(i+works.length)%works.length;
-const number=i=>String(i+1).padStart(2,'0');
-function preload(i){
-  for(const delta of [-1,1]) $('img',works[wrap(i+delta)]).loading='eager';
-}
-function updatePrint(container,i){
-  const photo=$('img',container);
-  const source=$('img',works[i]);
-  photo.src=source.src;
-  photo.alt=source.alt;
-  $('.caption',container).firstChild.data=works[i].dataset.caption;
-}
-preload(index);
-function flip(delta){
-  browsed=true;
-  index=wrap(index+delta);
-  updatePrint(front,index);
-  front.setAttribute('aria-label','Рассмотреть работу «'+works[index].dataset.caption+'»');
-  updatePrint($('.back'),wrap(index+1));
-  $('.counter b',album).textContent=number(index);
-  if(!viewer.open){
-    move(front,{transform:'translateX('+delta*12+'%) rotate('+(7+delta*6)+'deg)'},280,'rotate(7deg)');
-    move($('.print',$('.back')),{transform:'rotate(-4deg) translateX(-4%)'},260);
-  }
-  preload(index);
-}
-function display(i,direction){
-  current=wrap(i);
-  const photo=$('img',works[current]).cloneNode();
-  photo.loading='eager';
-  photo.draggable=false;
-  light.replaceChildren(photo);
-  $('p',viewer).textContent=works[current].dataset.caption;
-  $('.counter b',viewer).textContent=number(current);
-  if(direction)move(photo,{transform:'translateX('+direction*6+'%)',opacity:.35});
-  preload(current);
-}
-function openWork(i,trigger){
-  fromAlbum=trigger===front;
-  display(i,0);
-  show(viewer,trigger);
-}
-front.onclick=()=>openWork(index,front);
-works.forEach((w,i)=>w.onclick=()=>openWork(i,w));
-function browse(el,zone,step){
-  $('.prev',el).onclick=()=>step(-1);
-  $('.next',el).onclick=()=>step(1);
-  el.addEventListener('keydown',e=>{
-    if(['ArrowLeft','ArrowRight'].includes(e.key)){
-      e.preventDefault();
-      step(e.key==='ArrowRight'?1:-1);
-    }
+all('dialog').forEach(dialog => {
+  dialog.addEventListener('close', () => {
+    if (dialog === menu) toggle.setAttribute('aria-expanded','false');
+    smooth?.start();
   });
-  let start=null, suppress=false;
-  zone.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary){start=null;return}
-    if(e.button!==0)return;
-    start={x:e.clientX,y:e.clientY,time:e.timeStamp};suppress=false;
-    zone.setPointerCapture(e.pointerId);
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog && !dialog.matches(':hover')) dialog.close();
   });
-  zone.addEventListener('pointercancel',()=>start=null);
-  zone.addEventListener('pointerup',e=>{
-    if(!start||!e.isPrimary)return;
-    const dx=e.clientX-start.x,dy=e.clientY-start.y;
-    const distance=Math.abs(dx),elapsed=e.timeStamp-start.time;
-    start=null;
-    if((distance>32 || (distance>18 && elapsed<140)) && distance>Math.abs(dy)*1.3){
-      suppress=true;step(dx<0?1:-1);
-    }
-  });
-  zone.addEventListener('click',e=>{
-    if(suppress&&e.detail){e.preventDefault();e.stopImmediatePropagation();suppress=false}
-  },true);
-}
-browse(album,front,flip);
-browse(viewer,light,d=>{display(current+d,d);if(fromAlbum)flip(d)});
-const select=$('#choice'),picked=$('.picked');
-let sample='';
-function setMessage(){
-  const option=select.selectedOptions[0],price=option.dataset.price;
-  $('.choice-field span').textContent=option.textContent;
-  $('.cost').textContent=price||'';
-  const isCourse=select.value.includes('курс');
-  const isProduct=select.value.includes('Крем');
-  $('#bookingTitle').textContent=isProduct?'Заказ крема':isCourse?'Запись на курс':'';
-  if(!isProduct&&!isCourse)$('#bookingTitle').innerHTML='Запись <em>в студию</em>';
-  $('#booking p').textContent=isProduct?'Подтвердим наличие и стоимость в переписке.':isCourse?'Согласуем даты обучения в переписке.':'Подтвердим стоимость и время визита в переписке.';
-  const intro=isProduct?'Хочу приобрести':isCourse?'Интересует обучение':'Хочу записаться на услугу';
-  const service=select.value?intro+' «'+select.value+'» ('+price+').':sample?'Хочу записаться в студию.':'Помогите, пожалуйста, выбрать услугу.';
-  const details=sample?' Мне понравилась работа «'+sample+'» из вашего альбома. Можно сделать похожий дизайн?':'';
-  const question=isProduct?' Подскажите, есть ли в наличии?':isCourse?' Когда можно пройти курс?':' Подскажите, когда есть свободное время?';
-  const text=encodeURIComponent('Здравствуйте! '+service+details+question);
-  $('.chats .primary').href='https://wa.me/79502814816?text='+text;
-  $('.chats .secondary').href='https://t.me/your_smart_instructor?text='+text;
-}
-function clearSample(){
-  sample='';picked.hidden=true;setMessage();
-}
-$('.picked button').onclick=()=>{browsed=false;clearSample();select.focus({preventScroll:true})};
-select.onchange=()=>{
-  if(select.value && (select.value.includes('без покрытия') || ['Подология','Домашний уход','Обучение мастеров'].includes(select.selectedOptions[0].parentElement.label)))return clearSample();
-  setMessage();
-};
-$$('[data-book]').forEach(button=>button.onclick=()=>{
-  let trigger=button;
-  select.value=button.dataset.book;
-  clearSample();
-  if(menu.open){dismiss(menu);trigger=burger}
-  const useAlbum=button.hasAttribute('data-ares-cta') && browsed;
-  const design=viewer.open ? current : (useAlbum ? index : null);
-  if(viewer.open){
-    trigger=origin;
-    dismiss(viewer);
-  }
-  if(design!==null){
-    sample=works[design].dataset.caption;
-    picked.hidden=false;
-    $('img',picked).src=$('img',works[design]).src;
-    $('span',picked).textContent=sample;
-    setMessage();
-  }
-  show(booking,trigger);
 });
-// The street map is optional. Until explicitly requested, only the local directions are shown.
-$('#showmap').onclick=async function(){
-  const btn=this,box=$('#map'),note=$('.map-error');
-  const load=(tag,attrs)=>new Promise((ok,fail)=>{
-    const el=Object.assign(document.createElement(tag),attrs);
-    el.onload=ok;el.onerror=fail;document.head.append(el);
-  });
-  btn.disabled=true;
-  note.textContent='Загружаем карту…';
-  let map;
-  try{
-    if(!window.L) await Promise.all([load('link',{rel:'stylesheet',href:'js/leaflet.css'}),load('script',{src:'js/leaflet.js'})]);
-    const center=[43.154461,131.918568];
-    box.hidden=false;box.style.visibility='hidden';
-    map=L.map(box,{scrollWheelZoom:false,dragging:!matchMedia('(pointer:coarse)').matches,attributionControl:false}).setView(center,17);
-    L.control.attribution({prefix:false}).addTo(map);
-    const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      minZoom:14,maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    });
-    await new Promise((resolve,reject)=>{
-      const stop=setTimeout(reject,8500);
-      let visible=false;
-      tiles.on('tileload',()=>visible=true);
-      tiles.once('load',()=>{clearTimeout(stop);visible?resolve():reject()});
-      tiles.addTo(map);
-    });
-    L.marker(center,{icon:L.divIcon({html:'<img src="favicon.svg" width="44" height="44" alt="">',iconSize:[44,44]}),title:'Смарт территория'}).addTo(map)
-     .bindTooltip('Карбышева, 4 · каб. 107',{permanent:true,direction:'top',offset:[0,-22]});
-    const directions=$('#directions');
-    box.style.visibility='visible';$('.route').style.visibility='hidden';
-    directions.hidden=false;
-    directions.onclick=()=>{
-      map.remove();
-      box.hidden=true;
-      directions.hidden=true;
-      $('.route').style.visibility='visible';
-      note.textContent='';
-      btn.disabled=false;
-      btn.focus({preventScroll:true});
-    };
-    directions.focus({preventScroll:true});
-  }catch{
-    if(map)map.remove();box.hidden=true;
-    btn.disabled=false;note.textContent='Карта недоступна. Откройте адрес в 2ГИС.';
+toggle?.addEventListener('click', () => {
+  toggle.setAttribute('aria-expanded','true');
+  showModal(menu);
+});
+$('[data-ares-close]')?.addEventListener('click', () => menu.close());
+all('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  e.preventDefault();
+  if (menu?.open) {
+    menu.close();
+    smooth?.start();
   }
-};
+  if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+  target.setAttribute('tabindex','-1');
+  target.focus({preventScroll:true});
+  requestAnimationFrame(() => goTo(target));
+}));
+function animate(el,from) {
+  if (reduce.matches || !el.animate) return;
+  el.getAnimations().forEach(a=>a.cancel());
+  el.animate([from,{transform:'none',opacity:1,clipPath:'inset(0%)'}],{duration:510,easing:'cubic-bezier(.2,.75,.2,1)'});
+}
+const art = $('.course-art');
+let revision = 0;
+all('.choices details').forEach(item => {
+  const summary = $('summary',item);
+  summary.addEventListener('click', () => {
+    if (item.open) return;
+    const y = summary.getBoundingClientRect().top;
+    const previous = $('.choices details[open]');
+    if(previous && previous.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      previous.open = false;
+      requestAnimationFrame(()=>{
+        const movement = summary.getBoundingClientRect().top - y;
+        if (summary.getBoundingClientRect().top < $('header').offsetHeight || movement < -100) goTo(item);
+      });
+    }
+  });
+  item.addEventListener('toggle', async () => {
+    if (!item.open || !art) return;
+    const index = ++revision;
+    const img = new Image();
+    img.src = 'img/'+item.dataset.image+'.webp';
+    img.alt = item.dataset.caption;
+    img.width=600; img.height=690;
+    try { await img.decode(); } catch {return;}
+    if (index !== revision || !item.open) return;
+    $('img',art).replaceWith(img);
+    $('figcaption',art).textContent = img.alt;
+    animate(img, {transform:'scale(1.06)',clipPath:'inset(0 0 65% 0)',opacity:.3});
+  });
+});
+function arrows(scope, move) {
+  $('.prev',scope).addEventListener('click',()=>move(-1));
+  $('.next',scope).addEventListener('click',()=>move(1));
+}
+function swipes(el,move) {
+  let start;
+  el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  el.addEventListener('touchend',e=>{
+    if(!start) return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>44 && Math.abs(dx)>Math.abs(dy)*1.5) move(dx>0?-1:1);
+    start=null;
+  },{passive:true});
+}
+function initAlbum(){
+  const gallery=$('#gallery'), items=all('.work'), view=$('#viewer'), photo=$('img',view);
+  const quotes=all('#quotes figure');
+  let current=0, review=0;
+  function changeReview(dir) {
+    quotes[review].hidden=true;
+    review=(review+dir+quotes.length)%quotes.length;
+    quotes[review].hidden=false;
+    $('.review-nav span').textContent='0'+(review+1)+' / 0'+quotes.length;
+  }
+  arrows($('.reviews'),changeReview);
+  swipes($('#quotes'),changeReview);
+  arrows($('.album'),dir=>{
+    const end=gallery.scrollWidth-gallery.clientWidth;
+    let next=gallery.scrollLeft+dir*(items[1].offsetLeft-items[0].offsetLeft);
+    if(dir>0 && gallery.scrollLeft>=end-2) next=0;
+    if(dir<0 && gallery.scrollLeft<=2) next=end;
+    gallery.scrollTo({left:next,behavior:reduce.matches?'instant':'smooth'});
+  });
+  function display(i,dir=1) {
+    current=(i+items.length)%items.length;
+    const row=items[current],title=row.dataset.title;
+    photo.src=$('img',row).src;
+    photo.alt=title;
+    $('#caption').textContent=title;
+    const url=new URL(photo.src);
+    $('.btn',view).href='https://wa.me/79502814816?text='+encodeURIComponent('Оксана, здравствуйте! Хочу записаться на '+(title.includes('педикюр')?'педикюр':title.includes('Виниры')?'виниры':'маникюр')+'. Нравится работа «'+title+'». Подскажите стоимость и ближайшее время. '+url.href);
+    animate(photo,{opacity:.28,transform:'translateX('+dir*28+'px)'});
+    for (const j of [current-1,current+1]) $('img',items[(j+items.length)%items.length]).loading='eager';
+  }
+  const shift=dir=>display(current+dir,dir);
+  items.forEach((el,i)=>el.addEventListener('click',()=>{showModal(view);display(i)}));
+  arrows(view,shift);
+  swipes(photo,shift);
+  $('.close',view).addEventListener('click',()=>view.close());
+  view.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft') shift(-1);
+    if(e.key==='ArrowRight') shift(1);
+  });
+  view.addEventListener('close',()=>{
+    items[current].focus({preventScroll:true});
+    items[current].scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  });
+}
+if($('#gallery')) initAlbum();
+function initMap(box) {
+  if(!window.L) return;
+  const pos=[43.154461,131.918568];
+  const map=L.map(box,{scrollWheelZoom:false,dragging:!matchMedia('(pointer:coarse)').matches,attributionControl:false}).setView(pos,17);
+  L.control.attribution({prefix:false}).addTo(map);
+  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    minZoom:14,maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+  });
+  tiles.once('tileload',()=>{box.classList.add('loaded');map.invalidateSize()});
+  tiles.addTo(map);
+  L.marker(pos,{icon:L.divIcon({className:'marker',html:'<img src="logo.svg?v=2" alt="" width="24" height="34">',iconSize:[48,48]}),title:'SMART территория'}).addTo(map)
+    .bindTooltip('Карбышева, 4 · каб. 107',{permanent:true,direction:'top',offset:[0,-23]});
+}
+if ($('#map')) {
+  const watch = new IntersectionObserver(entries=>{
+    if(entries.some(x=>x.isIntersecting)) {watch.disconnect();initMap($('#map'))}
+  },{rootMargin:'480px'});
+  watch.observe($('#map'));
+}
