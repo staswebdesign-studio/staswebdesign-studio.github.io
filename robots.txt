@@ -1,2 +1,13 @@
+# Превью публичных ссылок. Индексация страниц по-прежнему закрыта в HTML.
+User-agent: TelegramBot
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: VKShare
+User-agent: LinkedInBot
+User-agent: Discordbot
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
 User-agent: *
 Disallow: /
