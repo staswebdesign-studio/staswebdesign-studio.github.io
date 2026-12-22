@@ -61,11 +61,6 @@ all('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
   target.focus({preventScroll:true});
   requestAnimationFrame(() => goTo(target));
 }));
-function animate(el,from) {
-  if (reduce.matches || !el.animate) return;
-  el.getAnimations().forEach(a=>a.cancel());
-  el.animate([from,{transform:'none',opacity:1,clipPath:'inset(0%)'}],{duration:510,easing:'cubic-bezier(.2,.75,.2,1)'});
-}
 const art = $('.course-art');
 let revision = 0;
 const compact = matchMedia('(max-width:760px)');
@@ -94,10 +89,9 @@ all('.choices details').forEach(item => {
     }
   });
   item.addEventListener('toggle', async () => {
-    if (!item.open || !art) return;
+    if (!item.open || !art || !chosen) return;
     placePhoto(item);
-    if (chosen && compact.matches) {
-      item.getAnimations().forEach(effect=>effect.finish());
+    if (compact.matches) {
       requestAnimationFrame(()=>{ if (item.open) goTo(item); });
     }
     const index = ++revision;
@@ -109,7 +103,7 @@ all('.choices details').forEach(item => {
     if (index !== revision || !item.open) return;
     $('img',art).replaceWith(img);
     $('figcaption',art).textContent = img.alt;
-    animate($('.course-frame',art), {transform:'scale(1.06)',clipPath:'inset(0 0 65% 0)',opacity:.3});
+    if (!art.matches('.rise-pending, .rise-active')) art.classList.add('rise-active');
   });
 });
 function arrows(scope, move) {
@@ -302,68 +296,44 @@ function initRail(track) {
     if (!decay) decay = requestAnimationFrame(slowDown);
   },{passive:true});
 }
-// Preserve the heading's inline emphasis, spaces, line breaks and accessible text.
-function liftTitle(heading) {
-  const walker = document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  const letters = [];
-  const original = [...heading.childNodes].map(node => node.cloneNode(true));
-  for (const node of nodes) {
-    const words = node.textContent.split(/(\s+)/).map(word => {
-      if (!word.trim()) return word;
-      const wrap = document.createElement('span');
-      wrap.className = 'lift-word';
-      for (const ch of word) {
-        const letter = document.createElement('span');
-        letter.textContent = ch;
-        letters.push(letter);
-        wrap.append(letter);
-      }
-      return wrap;
-    });
-    node.replaceWith(...words);
-  }
-  const effects = letters.map((letter,i) => letter.animate([
-    {opacity:0,transform:'translateY(.99em) rotateX(-78deg) rotate(-7deg)'},
-    {opacity:1,transform:'translateY(-.055em) rotateX(6deg) rotate(1deg)',offset:.74},
-    {opacity:1,transform:'none'}
-  ],{duration:690, delay:Math.min(30,390/letters.length)*i, easing:'cubic-bezier(.2,.65,.26,1)',fill:'backwards'}));
-  Promise.allSettled(effects.map(effect => effect.finished)).then(()=>heading.replaceChildren(...original));
-}
+// Observe whole layout units. Nothing is split, resized or moved in the DOM.
 function initReveals() {
-  // Avoid starting many off-screen effects at once during a fast fling.
-  let lastY = scrollY, lastTime = performance.now(), fastUntil = 0;
-  addEventListener('scroll', () => {
-    const now = performance.now();
-    const velocity = Math.abs(scrollY - lastY) / Math.max(8, now - lastTime);
-    if (velocity > 3.5 && now - lastTime < 100) fastUntil = now + 75;
-    lastY = scrollY;
-    lastTime = now;
-  }, {passive:true});
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
+  const targets = all([
+    '.rail', '.intro > *', '.syllabus > .course-art', '.choices > details',
+    '.byline h2', '.byline .role', '.story > *', '.journal > figure',
+    '.study-title > *', '.steps > *', '.review-head > *', '#quotes', '.review-nav',
+    '.price > details', '.model', '.gallery', '.store > img', '.store > div > *',
+    '.contacts > div:first-child > *', '.location', 'footer .links', '.signoff',
+    'footer .legal', 'footer .network-note', '.policy > :not(h1)'
+  ].join(','));
   const observer = new IntersectionObserver(entries => {
-    let step = 0;
-    for (const {target,isIntersecting} of entries) {
+    let order = 0;
+    for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      if (reduce.matches || target.open || performance.now()<fastUntil) continue;
-      if (target.matches('h2,h3')) {
-        liftTitle(target);
-        continue;
-      }
-      const isImage = target.matches('figure,.work');
-      const entrance = isImage
-        ? {opacity:.06,transform:'translateY(40px) scale(.96)',clipPath:'inset(0 0 48% 0)'}
-        : {opacity:.06,transform:'translateY(30px)'};
-      target.animate([entrance,{opacity:1,transform:'none',clipPath:'inset(0)'}],{duration:isImage?890:690, delay:Math.min(4,step++)*66, easing:'cubic-bezier(.19,.76,.26,1)',fill:'backwards'});
+      target.style.setProperty('--wait', Math.min(3,order++) * 65 + 'ms');
+      target.classList.replace('rise-pending','rise-active');
     }
-  },{rootMargin:'0px 0px -5% 0px'});
-  all('main h2, main h3, .intro p, .course-art, .choices details, .price details, .story p, .steps section, .journal figure, .store p, .contacts p, .location, .work').forEach(el=>observer.observe(el));
+  });
+  // Only arm content below the fold. A restored scroll position must never flash.
+  const pending = targets.filter(el => el.getBoundingClientRect().top >= innerHeight);
+  for (const el of pending) {
+    el.classList.add('rise-pending');
+    observer.observe(el);
+  }
+  reduce.addEventListener('change', () => {
+    observer.disconnect();
+    for (const el of pending) el.classList.remove('rise-pending','rise-active');
+  },{once:true});
 }
-if ($('.rail') && Element.prototype.animate) {
-  initRail($('.rail > div'));
-  initReveals();
-}
+document.addEventListener('animationend', e => {
+  if (e.animationName !== 'rise' || !e.target.classList.contains('rise-active')) return;
+  e.target.classList.remove('rise-active');
+  e.target.style.removeProperty('--wait');
+});
+initReveals();
+if ($('.rail') && Element.prototype.animate) initRail($('.rail > div'));
 
 if ($('#map')) {
   const watch = new IntersectionObserver(entries=>{
