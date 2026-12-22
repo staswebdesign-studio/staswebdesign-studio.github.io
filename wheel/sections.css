@@ -44,6 +44,9 @@
 @media(prefers-reduced-motion:no-preference) {
   .wx-wheel-art.wx-in-view .wx-float {animation:wx-float 4.8s ease-in-out infinite}
 }
+/* The shop photographs have different compositions from the workshop portraits. */
+#station .album figure:nth-child(2) img {object-position:50% 63%}
+#station .album figure:nth-child(3) img {object-position:50% 65%}
 /* Visit and questions */
 .wx-visit {background:#fff}
 .wx-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:visit;gap:clamp(24px,3.4vw,50px);padding:0;margin:clamp(34px,4vw,60px) 0 0;list-style:none}
@@ -76,9 +79,21 @@
   .wx-options a {min-height:48px;line-height:1.22;border:1px solid #b8bdc2;border-radius:6px;padding:9px 10px;font-size:15px;gap:5px}
   .wx-options a[aria-selected=true] {background:#23272b;color:white;border-color:#23272b}
   .wx-options svg {width:14px;height:14px}
-  .wx-panel {min-height:330px}
-  .wx-panel-copy {padding:20px}
-  .wx-panel::before {background:linear-gradient(0deg,#101215 0%,#101215e0 40%,#101215a6 68%,#10121522 100%)}
+  .wx-panel {min-height:0;align-content:start}
+  .wx-panel>img {position:static;z-index:auto;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  #wx-ac>img {object-position:55% 52%}
+  #wx-oil>img {object-position:54% 37%}
+  #wx-shock>img {object-position:42% 42%}
+  #wx-wheel>img {object-position:54% 43%}
+  .wx-panel-copy {padding:22px 20px 24px}
+  .wx-panel::before {content:none}
+  #station .station-grid {gap:0}
+  #station .station-copy {display:contents}
+  #station .station-copy>p {margin:14px 0 22px}
+  #station .album {grid-row:3;min-height:0;aspect-ratio:auto;grid-template: auto auto / repeat(2,minmax(0,1fr));gap:8px}
+  #station .album figure:first-child {aspect-ratio:1.55}
+  #station .album figure:not(:first-child) {aspect-ratio:4/5}
+  #station .wx-shop-details {grid-row:4;margin-top:24px}
   .wx-align-grid,.wx-faq-grid {gap:28px}
   .wx-angles div {display:grid;grid-template-columns:max-content 1fr;gap:15px}
   .wx-angles dd {margin:0}

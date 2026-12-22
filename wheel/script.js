@@ -96,6 +96,8 @@
     i = (i + slides.length) % slides.length;
     if (i === post) return;
     post = i;
+    one('.direction-count b').textContent = String(i + 1).padStart(2,'0');
+    one('.direction-scale').style.setProperty('--direction', i);
     postButtons.forEach((button,n) => button.setAttribute('aria-pressed', String(n === post)));
     title.classList.toggle('long', post === 1);
     title.innerHTML = slides[post].title;
@@ -187,19 +189,35 @@
   }
   window.addEventListener('scroll',resizeHeader,{passive:true});
   resizeHeader();
-  if ('IntersectionObserver' in window && Element.prototype.animate) {
+  if ('IntersectionObserver' in window && !reduced.matches && !keys) {
     const sectionObserver = new IntersectionObserver(entries => {
-      let delay = 0;
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
         sectionObserver.unobserve(target);
-        if (reduced.matches || keys) continue;
-        target.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],
-          {duration:680,delay:Math.min(delay,160),fill:'backwards',easing:'cubic-bezier(.22,.61,.25,1)'});
-        delay += 45;
+        target.classList.remove('entry-pending');
       }
-    },{threshold:0.03});
-    all('main section:not(.scene) h2, .rate, .album figure, .contacts .address, .location, .footer-contact, .section article, #faq details').forEach(el => sectionObserver.observe(el));
+    }, {rootMargin:'32px 0px'});
+    const selector = 'main section:not(.scene) h2, .rate, .album figure, .contacts .address, .location, .footer-contact, .section article, #faq details';
+    for (const node of all(selector)) {
+      if (node.parentElement.closest(selector) || !node.getClientRects().length) continue;
+      const rect = node.getBoundingClientRect();
+      if (rect.top < innerHeight && rect.bottom > 0) continue;
+      node.classList.add('entry-motion','entry-pending');
+      sectionObserver.observe(node);
+    }
+    const showAll = () => {
+      sectionObserver.disconnect();
+      all('.entry-motion').forEach(node => node.classList.remove('entry-motion','entry-pending'));
+    };
+    reduced.addEventListener('change', e => { if (e.matches) showAll(); });
+    document.addEventListener('keydown', showAll, {once:true,capture:true});
+    document.addEventListener('focusin', e => {
+      const node = e.target.closest('.entry-pending');
+      if (node) {
+        sectionObserver.unobserve(node);
+        node.classList.remove('entry-motion','entry-pending');
+      }
+    });
   }
 
   const burger = one('.burger');
@@ -422,6 +440,7 @@
     status.textContent = 'Карта не загрузилась. Можно открыть адрес в 2ГИС.';
     status.hidden = false;
   }
+  one('.foot-map').addEventListener('click', () => { if (mapEl.hidden) toggle.click(); });
   toggle.onclick = () => {
     if (!mapEl.hidden) {displayMap(false); return;}
     displayMap(true);
