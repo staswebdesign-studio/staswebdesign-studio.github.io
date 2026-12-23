@@ -572,6 +572,9 @@ body:has(.hero) .mast {color:var(--ink);background:rgb(255 250 247 / .90);backdr
 .photos .frame,.photos .frame.active {inset:0;width:100%;height:100%;background:var(--mist);visibility:visible;transform:none;opacity:0;transition:opacity .55s ease;z-index:0}
 .photos .frame.active {opacity:1;z-index:1}
 .photos .frame img,.photos .frame:not(:first-child) img {width:100%;height:100%;transform:none;mask-image:none;object-position:50% 50%}
+/* Keep the detail pass static while the parent frames crossfade. */
+.photos .detail-fine {filter:url("#hero-fine-detail")}
+.photos .detail-soft {filter:url("#hero-soft-detail")}
 .intro {position:relative;width:49%;margin:auto 0;padding:38px 0}
 .intro h1 {font-size:clamp(50px,5.1vw,96px);line-height:1;margin:20px 0 0}
 .intro h1 span {display:block}

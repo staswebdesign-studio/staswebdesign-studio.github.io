@@ -8,8 +8,8 @@
 <meta property="og:url" content="https://demo.aresagency.ru/lola/">
 <meta property="og:site_name" content="Студия красоты «Лола»">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://demo.aresagency.ru/lola/og.jpg?v=8086dfb1deac">
-<meta property="og:image:secure_url" content="https://demo.aresagency.ru/lola/og.jpg?v=8086dfb1deac">
+<meta property="og:image" content="https://demo.aresagency.ru/lola/og.jpg?v=efb8bf3bd687">
+<meta property="og:image:secure_url" content="https://demo.aresagency.ru/lola/og.jpg?v=efb8bf3bd687">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Лола | Студия красоты и солярий в Комсомольске-на-Амуре">
 <meta name="twitter:description" content="Маникюр, педикюр, уход за волосами и вертикальный солярий на Орехова, 22. Посмотрите работы мастеров, рассчитайте стоимость визита и запишитесь в WhatsApp.">
-<meta name="twitter:image" content="https://demo.aresagency.ru/lola/og.jpg?v=8086dfb1deac">
+<meta name="twitter:image" content="https://demo.aresagency.ru/lola/og.jpg?v=efb8bf3bd687">
 <meta name="twitter:image:alt" content="Студия красоты «Лола» в Комсомольске-на-Амуре. Маникюр с чёрной графикой и золотой фольгой.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -41,6 +41,16 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 <body id="top"><div class="cursor-ring" aria-hidden="true"></div>
 <a class="skip" href="#main">К содержанию</a>
 <svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <filter id="hero-fine-detail" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feGaussianBlur in="SourceGraphic" stdDeviation="0.92" edgeMode="duplicate" result="soft"/>
+   <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.52" k3="-0.52"/>
+  </filter>
+  <filter id="hero-soft-detail" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" edgeMode="duplicate" result="soft"/>
+   <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.34" k3="-0.34"/>
+  </filter>
+ </defs>
  <symbol id="i-sun" viewBox="0 0 48 48"><path d="M24.00 17.00L24.00 1.00M25.22 17.11L27.99 1.35M26.39 17.42L31.87 2.39M27.50 17.94L35.50 4.08M28.50 18.64L38.78 6.38M29.36 19.50L41.62 9.22M30.06 20.50L43.92 12.50M30.58 21.61L45.61 16.13M30.89 22.78L46.65 20.01M31.00 24.00L47.00 24.00M30.89 25.22L46.65 27.99M30.58 26.39L45.61 31.87M30.06 27.50L43.92 35.50M29.36 28.50L41.62 38.78M28.50 29.36L38.78 41.62M27.50 30.06L35.50 43.92M26.39 30.58L31.87 45.61M25.22 30.89L27.99 46.65M24.00 31.00L24.00 47.00M22.78 30.89L20.01 46.65M21.61 30.58L16.13 45.61M20.50 30.06L12.50 43.92M19.50 29.36L9.22 41.62M18.64 28.50L6.38 38.78M17.94 27.50L4.08 35.50M17.42 26.39L2.39 31.87M17.11 25.22L1.35 27.99M17.00 24.00L1.00 24.00M17.11 22.78L1.35 20.01M17.42 21.61L2.39 16.13M17.94 20.50L4.08 12.50M18.64 19.50L6.38 9.22M19.50 18.64L9.22 6.38M20.50 17.94L12.50 4.08M21.61 17.42L16.13 2.39M22.78 17.11L20.01 1.35"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
  <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -71,10 +81,10 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 </dialog><main id="main">
 <section class="hero" aria-label="Студия Лола" data-ares-scene>
  <div class="photos">
-  <span class="frame active" aria-hidden="false"><img src="img/gold.webp" width="1170" height="1464" alt="Маникюр с тонкой графикой и золотой фольгой" fetchpriority="high" draggable="false"></span>
-  <span class="frame" aria-hidden="true"><img src="img/onyx.webp" width="1440" height="1508" alt="Чёрный маникюр с золотой фольгой" fetchpriority="low" draggable="false"></span>
-  <span class="frame" aria-hidden="true"><img src="img/feet.webp" width="1440" height="1004" alt="Педикюр с белым френчем" fetchpriority="low" draggable="false"></span>
-  <span class="frame" aria-hidden="true"><img src="img/hair.webp" width="1440" height="2380" alt="Длинные волосы с цветными прядями" fetchpriority="low" draggable="false"></span>
+  <span class="frame active" aria-hidden="false"><img class="detail-fine" src="img/gold.webp" width="1170" height="1464" alt="Маникюр с тонкой графикой и золотой фольгой" fetchpriority="high" draggable="false"></span>
+  <span class="frame" aria-hidden="true"><img class="detail-soft" src="img/onyx.webp" width="1440" height="1508" alt="Чёрный маникюр с золотой фольгой" fetchpriority="low" draggable="false"></span>
+  <span class="frame" aria-hidden="true"><img class="detail-soft" src="img/feet.webp" width="1440" height="1004" alt="Педикюр с белым френчем" fetchpriority="low" draggable="false"></span>
+  <span class="frame" aria-hidden="true"><img class="detail-soft" src="img/hair.webp" width="1440" height="2380" alt="Длинные волосы с цветными прядями" fetchpriority="low" draggable="false"></span>
  </div>
  <div class="wrap stage"><svg class="petal" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-petal"/></svg>
  <div class="intro">
