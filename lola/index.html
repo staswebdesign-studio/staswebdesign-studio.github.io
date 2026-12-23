@@ -8,17 +8,17 @@
 <meta property="og:url" content="https://demo.aresagency.ru/lola/">
 <meta property="og:site_name" content="Студия красоты «Лола»">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://demo.aresagency.ru/lola/og.jpg?v=b8bb537f4b80">
-<meta property="og:image:secure_url" content="https://demo.aresagency.ru/lola/og.jpg?v=b8bb537f4b80">
+<meta property="og:image" content="https://demo.aresagency.ru/lola/og.jpg?v=8086dfb1deac">
+<meta property="og:image:secure_url" content="https://demo.aresagency.ru/lola/og.jpg?v=8086dfb1deac">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Студия красоты «Лола» в Комсомольске-на-Амуре. Светлый зал студии и мастера за работой на улице Орехова, 22.">
+<meta property="og:image:alt" content="Студия красоты «Лола» в Комсомольске-на-Амуре. Маникюр с чёрной графикой и золотой фольгой.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Лола | Студия красоты и солярий в Комсомольске-на-Амуре">
 <meta name="twitter:description" content="Маникюр, педикюр, уход за волосами и вертикальный солярий на Орехова, 22. Посмотрите работы мастеров, рассчитайте стоимость визита и запишитесь в WhatsApp.">
-<meta name="twitter:image" content="https://demo.aresagency.ru/lola/og.jpg?v=b8bb537f4b80">
-<meta name="twitter:image:alt" content="Студия красоты «Лола» в Комсомольске-на-Амуре. Светлый зал студии и мастера за работой на улице Орехова, 22.">
+<meta name="twitter:image" content="https://demo.aresagency.ru/lola/og.jpg?v=8086dfb1deac">
+<meta name="twitter:image:alt" content="Студия красоты «Лола» в Комсомольске-на-Амуре. Маникюр с чёрной графикой и золотой фольгой.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#fcf6f3">
@@ -30,7 +30,12 @@
 <link rel="preload" href="fonts/cormorant-cyrillic-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="js/leaflet.css">
 <link rel="stylesheet" href="style.css">
-<script>if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ready');</script>
+<script>
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('preparing-entries');
+  setTimeout(() => document.documentElement.classList.remove('preparing-entries'), 2500);
+}
+</script>
 <script src="js/leaflet.js" defer></script><script src="studio-data.js" defer></script><script src="script.js" defer></script>
 </head>
 <body id="top"><div class="cursor-ring" aria-hidden="true"></div>
@@ -66,7 +71,7 @@
 </dialog><main id="main">
 <section class="hero" aria-label="Студия Лола" data-ares-scene>
  <div class="photos">
-  <span class="frame active" aria-hidden="false"><img src="img/studio.webp" width="1440" height="2380" alt="Интерьер студии красоты «Лола»" fetchpriority="high" draggable="false"></span>
+  <span class="frame active" aria-hidden="false"><img src="img/gold.webp" width="1170" height="1464" alt="Маникюр с тонкой графикой и золотой фольгой" fetchpriority="high" draggable="false"></span>
   <span class="frame" aria-hidden="true"><img src="img/onyx.webp" width="1440" height="1508" alt="Чёрный маникюр с золотой фольгой" fetchpriority="low" draggable="false"></span>
   <span class="frame" aria-hidden="true"><img src="img/feet.webp" width="1440" height="1004" alt="Педикюр с белым френчем" fetchpriority="low" draggable="false"></span>
   <span class="frame" aria-hidden="true"><img src="img/hair.webp" width="1440" height="2380" alt="Длинные волосы с цветными прядями" fetchpriority="low" draggable="false"></span>
@@ -177,8 +182,8 @@
  <div class="works-head"><h2>Альбом <em>студии</em></h2></div>
  <p>Выберите направление и откройте фотографию, чтобы рассмотреть детали.</p>
  <div class="filters" role="group" aria-label="Категории фотографий"></div>
- <div class="collection" aria-label="Фотографии студии"></div>
- <button class="more-photos btn" type="button" aria-expanded="false">Показать больше фото</button>
+ <div class="collection" id="gallery-photos" aria-label="Фотографии студии"></div>
+ <button class="more-photos btn" aria-controls="gallery-photos" type="button" aria-expanded="false">Показать больше фото</button>
 </section>
 <dialog id="viewer" aria-labelledby="work-name">
  <div class="viewer-bar"><span id="work-count">1 / 6</span><button class="close circle" aria-label="Закрыть фотографию" autofocus><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>

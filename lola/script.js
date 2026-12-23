@@ -197,15 +197,38 @@
   }
   pediPicker.addEventListener('change',choosePedicure);
   choosePedicure();
-  const reveal = document.documentElement.classList.contains('motion-ready')
+  function animateStars(card,delay) {
+    if (!card || motion.matches || !Element.prototype.animate) return;
+    $$('.stars .icon',card).forEach((star,i) => {
+      star.getAnimations().forEach(animation => animation.cancel());
+      star.animate([
+        {opacity:0,transform:'scale(.42) rotate(-22deg)'},
+        {opacity:1,transform:'scale(1.12) rotate(4deg)',offset:.7},
+        {opacity:1,transform:'scale(1) rotate(0)'}
+      ],{duration:500,delay:delay+i*75,fill:'backwards',easing:'cubic-bezier(.2,.8,.3,1)'});
+    });
+  }
+  const reveal = 'IntersectionObserver' in window && Element.prototype.animate && !motion.matches
     ? new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('in-view');
-          reveal.unobserve(entry.target);
+        let stagger = 0;
+        for (const {target,isIntersecting} of entries) {
+          if (!isIntersecting) continue;
+          reveal.unobserve(target);
+          target.classList.remove('awaiting-entry');
+          if (motion.matches) continue;
+          const delay = Math.min(stagger++ * 75,225);
+          target.animate([{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],{
+            duration:800,delay,fill:'backwards',easing:'cubic-bezier(.22,.61,.25,1)'
+          });
         }
-      },{rootMargin:'0px 0px 45px'}) : null;
-  $$('.section h2,.service,.steps>div,.questions details,.quotes,.footer-invite').forEach(el => reveal?.observe(el));
+      },{rootMargin:'0px 0px -24px 0px'}) : null;
+  function observeEntry(element) {
+    if (!reveal || motion.matches) return;
+    element.classList.add('awaiting-entry');
+    reveal.observe(element);
+  }
+  $$('.section h2,.service,.service-images,.pedicure h2+p,.pedicure-picker,.care h2+p,.estimate,.table-prices,.guide-title p,.guide-title .source,.visit-photo,.steps>div,.steps>.btn,#works>p,.filters,.collection .work,.reviews-title .source,.quotes,.questions details,.contact-info p,.contact-info .phone,.contact-info .service-actions,.directions,.footer-invite').forEach(observeEntry);
+  document.documentElement.classList.remove('preparing-entries');
   const row = $('.collection');
   const more = $('.more-photos');
   const filters = $('.filters');
@@ -213,7 +236,7 @@
   const photos = window.lolaPhotos || [];
   const categories = ['Все', ...new Set(photos.map(photo => photo.category))];
   const batch = 6;
-  let filtered = photos, chosen = 0, firstWork, visible = 0, resizing;
+  let filtered = photos, chosen = 0, firstWork, expanded = false, resizing;
   function makeCard(photo,index) {
     const card = document.createElement('button');
     card.type = 'button';
@@ -241,43 +264,79 @@
     });
     return card;
   }
-  let buttonExit;
-  function addBatch(animate) {
+  function removeAfter(count) {
+    [...row.children].slice(count).forEach(card => {
+      reveal?.unobserve(card);
+      card.remove();
+    });
+  }
+  function stopResize() {
+    if (!resizing) return;
+    cancelAnimationFrame(resizing.frame);
+    resizing.listeners.abort();
+    row.style.removeProperty('height');
+    resizing = null;
+    document.documentElement.classList.remove('gallery-resizing');
+  }
+  function renderGallery(open,animate) {
     const start = row.getBoundingClientRect().height;
-    resizing?.cancel();
-    const end = Math.min(visible+batch,filtered.length);
-    for (let i=visible;i<end;i++) {
+    const buttonTop = more.getBoundingClientRect().top;
+    stopResize();
+    expanded = open;
+    const end = open ? filtered.length : Math.min(batch,filtered.length);
+    for (let i=row.childElementCount;i<end;i++) {
       const card = makeCard(filtered[i],i);
       row.append(card);
-      reveal?.observe(card);
+      observeEntry(card);
     }
-    visible = end;
-    buttonExit?.cancel();
-    buttonExit = null;
-    more.disabled = false;
-    const complete = end >= filtered.length;
-    if (animate && complete && !motion.matches) {
-      more.disabled = true;
-      const style = getComputedStyle(more);
-      buttonExit = more.animate([
-        {height:more.offsetHeight+'px',minHeight:style.minHeight,marginTop:style.marginTop,paddingBlock:style.paddingBlock,borderWidth:style.borderTopWidth,opacity:1},
-        {height:'0px',minHeight:'0px',marginTop:'0px',paddingBlock:'0px',borderWidth:'0px',opacity:0}
-      ],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});
-      buttonExit.onfinish = () => { more.hidden = true; };
-    } else {
-      more.hidden = complete;
+    [...row.children].forEach((card,i) => { card.inert = i>=end; });
+    more.hidden = filtered.length<=batch;
+    more.textContent = open ? 'Показать меньше' : 'Показать больше фото';
+    more.setAttribute('aria-expanded',String(open));
+    if (!animate || !end) { removeAfter(end); return; }
+
+    const first = row.firstElementChild;
+    const bottom = Math.max(...[...row.children].slice(0,end).map(card=>card.offsetTop+card.offsetHeight));
+    const height = bottom-first.offsetTop;
+    document.documentElement.classList.add('gallery-resizing');
+    let keepButton = !open;
+    const listeners = new AbortController();
+    const resize = resizing = {frame:0,listeners};
+    const releaseButton = () => { keepButton = false; };
+    for (const event of ['wheel','touchstart','pointerdown','keydown']) {
+      window.addEventListener(event,releaseButton,{passive:true,capture:true,signal:listeners.signal});
     }
-    more.setAttribute('aria-expanded',String(end>batch));
-    if (animate && !motion.matches) resizing = row.animate([{height:start+'px'},{height:row.offsetHeight+'px'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});
+    function alignButton() {
+      if (!keepButton) return;
+      const delta = more.getBoundingClientRect().top - buttonTop;
+      if (Math.abs(delta)>.5) window.scrollBy({top:delta,behavior:'instant'});
+    }
+    const finish = () => {
+      removeAfter(end);
+      row.style.removeProperty('height');
+      alignButton();
+      stopResize();
+    };
+    if (motion.matches || Math.abs(start-height)<1) { finish(); return; }
+    const began = performance.now();
+    row.style.height = start+'px';
+    alignButton();
+    function draw(now) {
+      const t = Math.min(1,Math.max(0,(now-began)/440));
+      if (t===1) { finish(); return; }
+      const progress = 1-Math.pow(1-t,3);
+      row.style.height = (start+(height-start)*progress)+'px';
+      alignButton();
+      resize.frame = requestAnimationFrame(draw);
+    }
+    resize.frame = requestAnimationFrame(draw);
   }
   function filterPhotos(category) {
+    stopResize();
     [...filters.children].forEach(btn => btn.setAttribute('aria-pressed',String(btn.textContent===category)));
     filtered = category==='Все' ? photos : photos.filter(p => p.category===category);
-    resizing?.cancel();
-    [...row.children].forEach(card=>reveal?.unobserve(card));
-    row.replaceChildren();
-    visible = 0;
-    addBatch(false);
+    removeAfter(0);
+    renderGallery(false,false);
   }
   categories.forEach(category => {
     const button = document.createElement('button');
@@ -286,11 +345,7 @@
     button.addEventListener('click', () => filterPhotos(category));
     filters.append(button);
   });
-  more.addEventListener('click', () => {
-    const next = visible;
-    addBatch(true);
-    if (visible===filtered.length) row.children[next]?.focus({preventScroll:true});
-  });
+  more.addEventListener('click', () => renderGallery(!expanded,true));
   filterPhotos('Все');
   let loadId = 0;
   function displayWork(step) {
@@ -341,12 +396,19 @@
   }
   const opinions = $$('.opinion');
   let selected = 0;
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const starObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) animateStars(opinions[selected],220);
+    },{rootMargin:'0px 0px -24px 0px'});
+    starObserver.observe(holder);
+  }
   function quote(step) {
     selected = indexFor(selected+step,opinions);
     opinions.forEach((item,i) => {
       item.classList.toggle('active', i===selected);
       item.setAttribute('aria-hidden',String(i!==selected));
     });
+    animateStars(opinions[selected],120);
   }
   controls($('.quotes'),quote);
   swipe($('.quotes'),quote);

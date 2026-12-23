@@ -637,10 +637,10 @@ h2 em,.faq .link {color:var(--ocean)}
 .pin-label .logo {font-size:24px;gap:3px;max-width:100%}
 .pin-label .logo .icon {width:16px;height:16px}
 footer.dark {position:relative;isolation:isolate;overflow:clip;background:#48313f}
-.footer-invite {position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:clamp(65px,8vw,130px) 0 28px}
+.footer-invite {position:relative;z-index:1;display:grid;justify-items:center;text-align:center;gap:22px;padding:clamp(54px,6vw,90px) 0 22px}
 .footer-invite h2 {font-size:clamp(62px,7vw,116px);line-height:.89}
 .footer-invite h2 em {color:#f3c7d6}
-.footer-invite p {margin-top:22px;color:#eddee3}
+.footer-invite p {margin-top:14px;color:#eddee3}
 .booking-glow {background:#f9dbe5;color:#4e2c3c;gap:13px;box-shadow:0 0 35px #ff9fc16b,0 0 84px #ff8fbb5e}
 .footer-word {font:500 clamp(80px,26vw,420px)/.8 var(--title);text-align:center;letter-spacing:-.06em;background:linear-gradient(176deg,#ffe4f1a8,#f0c1d512 82%);color:transparent;background-clip:text}
 .footer-top {padding-block:20px}
@@ -648,13 +648,10 @@ footer .credits {color:#e4d3db}
 .dev {display:inline-flex;align-items:center;gap:6px}
 .dev .icon {width:15px;height:15px}
 @keyframes float-petal {to{transform:translate(5px,-9px) rotate(12deg)}}
-@keyframes star-pulse {0%,75%,100%{transform:scale(1)}85%{transform:scale(1.16) rotate(6deg)}}
 @keyframes drift-arrow {50%{transform:translate(2px,-2px)}}
 @media (prefers-reduced-motion:no-preference) {
  .petal,.hero .trace {animation:float-petal 5s ease-in-out infinite alternate}
  .guide-title>svg {animation:float-petal 7s ease-in-out infinite alternate}
- .opinion.active .stars .icon {animation:star-pulse 4s ease-in-out infinite;animation-delay:calc(var(--star,0) * .1s)}
- .stars svg:nth-child(2){--star:1}.stars svg:nth-child(3){--star:2}.stars svg:nth-child(4){--star:3}.stars svg:nth-child(5){--star:4}
  .dev .icon {animation:drift-arrow 2.4s ease-in-out infinite}
  .view-photo img.current {animation:none}
 }
@@ -689,7 +686,7 @@ footer .credits {color:#e4d3db}
  .work b {font-size:14px}
  .work i {width:30px;height:30px;bottom:8px;right:8px}
  .work i svg {width:16px;height:16px}
- .footer-invite {flex-direction:column;align-items:start;gap:26px;padding-top:60px}
+ .footer-invite {gap:18px;padding-top:48px}
  .footer-word {margin:24px 0 0;font-size:28vw}
  .footer-invite p {font-size:15px}
 }
@@ -716,7 +713,6 @@ footer .credits {color:#e4d3db}
  .procedures {display:flex;width:auto;gap:12px}
 }
 
-.photos .frame:first-child img {object-position:35% 54%}
 .pedicure {background:linear-gradient(115deg,#f3e5e9,#fdf5f1);border-block:1px solid #ebd8de}
 .pedicure h2,.care h2 {max-width:7.5em}
 .pedicure h2+p,.care h2+p {margin-top:24px;max-width:40ch}
@@ -769,21 +765,18 @@ footer .credits {color:#e4d3db}
 :is(a,button,input,select,summary,[tabindex="0"]):focus-visible {outline-color:#88465e}
 :is(.hero,.mast,dialog,footer,.dark) :focus-visible {outline:3px solid #aa5a78;box-shadow:0 0 0 4px #fff3f6}
 @media (prefers-reduced-motion:no-preference) {
- .motion-ready :is(.section h2,.service,.steps>div,.questions details,.quotes,.collection .work,.footer-invite) {
-   transition:opacity .42s ease,translate .48s cubic-bezier(.22,.74,.24,1);
- }
- .motion-ready :is(.section h2,.service,.steps>div,.questions details,.quotes,.collection .work,.footer-invite):not(.in-view):not(:focus-within) {
-   opacity:0;translate:0 14px;
- }
- .motion-ready .quotes:not(.in-view) .stars svg {animation:none}
+ .preparing-entries :is(.section h2,.service,.service-images,.pedicure h2+p,.pedicure-picker,.care h2+p,.estimate,.table-prices,.guide-title p,.guide-title .source,.visit-photo,.steps>div,.steps>.btn,#works>p,.filters,.collection .work,.reviews-title .source,.quotes,.questions details,.contact-info p,.contact-info .phone,.contact-info .service-actions,.directions,.footer-invite):not(:focus-within),
+ .awaiting-entry:not(:focus-within) {opacity:0}
 }
+html.gallery-resizing {overflow-anchor:none}
 @media (max-height:530px) and (min-width:580px) {
  #menu nav {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
  #menu nav a {min-height:44px;font-size:clamp(18px,2.4vw,25px);padding:10px 0}
  .menu-inner {grid-template-columns:1.28fr 1fr;column-gap:24px}
 }
 
-.photos .frame:first-child img {object-position:35% 59%}
+.photos .frame:first-child img {object-position:48% 49%}
+@media (max-width:760px) { .photos .frame:first-child img {object-position:47% 47%} }
 @media (min-height:580px) and (max-height:680px) and (max-width:559px) {
  .photos {height:36svh}
  .stage {padding-top:calc(var(--bar) + var(--safe-top) + 36svh + 9px)}
