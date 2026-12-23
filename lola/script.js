@@ -110,7 +110,7 @@
     booking.href = choice.dataset.chat;
     booking.setAttribute('aria-label', 'Записаться в WhatsApp. ' + choice.textContent);
     updateShortcuts(true);
-    priceLink.href = index === 0 ? '#services' : '#' + choice.dataset.service;
+    priceLink.href = '#' + choice.dataset.service;
     $('span',priceLink).textContent = choice.dataset.link;
     revealService('#' + choice.dataset.service);
   }
