@@ -15,6 +15,7 @@
 
   function show(dialog, key) {
     dialog.classList.toggle('key-open', key);
+    stopPointer();
     dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -25,9 +26,21 @@
     show(menu, event.detail === 0);
   });
   menu.addEventListener('close', () => burger.setAttribute('aria-expanded', 'false'));
-  $('#menu .close').addEventListener('click', () => menu.close());
+  let menuTimer;
+  function closeMenu() {
+    if (!menu.open || menu.classList.contains('closing')) return;
+    if (motion.matches) { menu.close(); return; }
+    menu.classList.add('closing');
+    menuTimer = setTimeout(() => menu.close(),180);
+  }
+  menu.addEventListener('close', () => {
+    clearTimeout(menuTimer);
+    menu.classList.remove('closing');
+  });
+  menu.addEventListener('cancel', event => { event.preventDefault(); closeMenu(); });
+  $('#menu .close').addEventListener('click', closeMenu);
   menu.addEventListener('click', event => {
-    if (event.target.closest('a')) menu.close();
+    if (event.target.closest('a')) closeMenu();
   });
   matchMedia('(min-width:1080px)').addEventListener('change', event => {
     if (event.matches && menu.open) menu.close();
@@ -84,6 +97,7 @@
   }
   function selectOffer(index) {
     current = index;
+    $('.frame-number').textContent = String(index+1).padStart(2,'0') + ' / 04';
     const choice = choices[index];
     choices.forEach((button, i) => {
       const selected = i === index;
@@ -105,6 +119,7 @@
     selectOffer(indexFor(current + step, choices));
     choices[current].focus({preventScroll:true});
   });
+  controls($('.hero-controls'), step => selectOffer(indexFor(current + step, choices)));
   swipe(hero, step => selectOffer(indexFor(current + step, choices)));
 
   const sections = $$('.service');
@@ -169,61 +184,161 @@
   });
   calculate();
 
+  const pediPicker = $('.pedicure-picker');
+  function choosePedicure() {
+    const full = $('input[name="area"]:checked',pediPicker).value === 'full';
+    const polish = $('input[name="polish"]:checked',pediPicker).value === 'yes';
+    const price = polish ? (full ? 2400 : 2000) : (full ? 2000 : 1700);
+    const title = polish ? (full ? 'Полный педикюр' : 'Мини-педикюр') : 'Гигиенический педикюр';
+    const description = (full ? 'пальчики и стопы' : 'только пальчики') + (polish ? ', с покрытием' : ', без покрытия');
+    $('#pedi-title').textContent = title;
+    $('#pedi-price').textContent = rubles.format(price) + ' ₽';
+    $('#pedi-chat').href = chat('Интересует педикюр (' + description + '). Подскажите, актуальна ли цена ' + rubles.format(price) + ' ₽ и на какое время можно записаться?');
+  }
+  pediPicker.addEventListener('change',choosePedicure);
+  choosePedicure();
+  const reveal = document.documentElement.classList.contains('motion-ready')
+    ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('in-view');
+          reveal.unobserve(entry.target);
+        }
+      },{rootMargin:'0px 0px 45px'}) : null;
+  $$('.section h2,.service,.steps>div,.questions details,.quotes,.footer-invite').forEach(el => reveal?.observe(el));
   const row = $('.collection');
-  const works = $$('.work',row);
-  const gallery = $('#works');
+  const more = $('.more-photos');
+  const filters = $('.filters');
   const viewer = $('#viewer');
-  let chosen = 0, firstWork;
-  function galleryButtons() {
-    $('.prev',gallery).disabled = row.scrollLeft <= 1;
-    $('.next',gallery).disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2;
-  }
-  function moveGallery(direction, key) {
-    // When navigating the photos themselves, Enter must open the focused design.
-    const focused = works.indexOf(document.activeElement);
-    if (key && focused !== -1) {
-      const next = works[focused + direction];
-      if (next) {
-        next.focus({preventScroll:true});
-        next.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
-      }
-      return;
-    }
-    const step = works[1].offsetLeft - works[0].offsetLeft;
-    const target = direction > 0 ? Math.floor((row.scrollLeft + 2)/step)+1 : Math.ceil((row.scrollLeft - 2)/step)-1;
-    row.scrollTo({left:target * step, behavior:smooth(key)});
-  }
-  row.addEventListener('scroll',galleryButtons,{passive:true});
-  addEventListener('resize',galleryButtons,{passive:true});
-  controls(gallery,moveGallery);
-  galleryButtons();
-  function displayWork(step) {
-    chosen = indexFor(chosen + step,works);
-    const original = $('img',works[chosen]);
-    const item = original.cloneNode(false);
-    item.loading = 'eager';
-    item.className = 'current';
-    $('.view-photo').replaceChildren(item);
-    $('#work-count').textContent = (chosen+1) + ' / ' + works.length;
-    $('#work-name').textContent = original.alt;
-    $('#design-chat').href = chat('Хочу записаться на маникюр. Понравилась работа «' + original.alt + '» на вашем сайте. Сколько будет стоить такой дизайн?');
-    [-1,1].forEach(d => {
-      const next = $('img',works[indexFor(chosen+d,works)]);
-      next.loading = 'eager';
-      next.decode().catch(() => {});
+  const photos = window.lolaPhotos || [];
+  const categories = ['Все', ...new Set(photos.map(photo => photo.category))];
+  const batch = 6;
+  let filtered = photos, chosen = 0, firstWork, visible = 0, resizing;
+  function makeCard(photo,index) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'work';
+    card.setAttribute('aria-haspopup','dialog');
+    card.setAttribute('aria-controls','viewer');
+    const picture = document.createElement('span');
+    const img = new Image();
+    img.src = photo.src;
+    img.loading = 'lazy';
+    img.alt = photo.title;
+    const zoom = document.createElement('i');
+    zoom.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>';
+    zoom.firstChild.setAttribute('viewBox','0 0 24 24');
+    picture.append(img,zoom);
+    const caption = document.createElement('b');
+    caption.textContent = photo.title;
+    card.append(picture,caption);
+    card.setAttribute('aria-label','Увеличить. ' + photo.title);
+    card.addEventListener('click',event => {
+      chosen = index;
+      firstWork = card;
+      displayWork(0);
+      show(viewer,event.detail === 0);
     });
+    return card;
   }
-  works.forEach((work,i) => work.addEventListener('click', e => {
-    firstWork = work;
-    chosen = i;
-    displayWork(0);
-    show(viewer,e.detail === 0);
-  }));
+  let buttonExit;
+  function addBatch(animate) {
+    const start = row.getBoundingClientRect().height;
+    resizing?.cancel();
+    const end = Math.min(visible+batch,filtered.length);
+    for (let i=visible;i<end;i++) {
+      const card = makeCard(filtered[i],i);
+      row.append(card);
+      reveal?.observe(card);
+    }
+    visible = end;
+    buttonExit?.cancel();
+    buttonExit = null;
+    more.disabled = false;
+    const complete = end >= filtered.length;
+    if (animate && complete && !motion.matches) {
+      more.disabled = true;
+      const style = getComputedStyle(more);
+      buttonExit = more.animate([
+        {height:more.offsetHeight+'px',minHeight:style.minHeight,marginTop:style.marginTop,paddingBlock:style.paddingBlock,borderWidth:style.borderTopWidth,opacity:1},
+        {height:'0px',minHeight:'0px',marginTop:'0px',paddingBlock:'0px',borderWidth:'0px',opacity:0}
+      ],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});
+      buttonExit.onfinish = () => { more.hidden = true; };
+    } else {
+      more.hidden = complete;
+    }
+    more.setAttribute('aria-expanded',String(end>batch));
+    if (animate && !motion.matches) resizing = row.animate([{height:start+'px'},{height:row.offsetHeight+'px'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+  function filterPhotos(category) {
+    [...filters.children].forEach(btn => btn.setAttribute('aria-pressed',String(btn.textContent===category)));
+    filtered = category==='Все' ? photos : photos.filter(p => p.category===category);
+    resizing?.cancel();
+    [...row.children].forEach(card=>reveal?.unobserve(card));
+    row.replaceChildren();
+    visible = 0;
+    addBatch(false);
+  }
+  categories.forEach(category => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = category;
+    button.addEventListener('click', () => filterPhotos(category));
+    filters.append(button);
+  });
+  more.addEventListener('click', () => {
+    const next = visible;
+    addBatch(true);
+    if (visible===filtered.length) row.children[next]?.focus({preventScroll:true});
+  });
+  filterPhotos('Все');
+  let loadId = 0;
+  function displayWork(step) {
+    chosen = indexFor(chosen + step,filtered);
+    const photo = filtered[chosen];
+    const request = ++loadId;
+    const item = new Image();
+    item.alt = photo.title;
+    item.className = 'current';
+    item.src = photo.src;
+    const slot = $('.view-photo');
+    if (!viewer.open) slot.replaceChildren(item);
+    item.decode().then(() => {
+      if (request !== loadId) return;
+      slot.replaceChildren(item);
+      if (step && !motion.matches) item.animate([{opacity:.5},{opacity:1}],{duration:160});
+    }).catch(() => { if (request===loadId) slot.replaceChildren(item); });
+    $('#work-count').textContent = (chosen+1) + ' / ' + filtered.length;
+    $('#work-name').textContent = photo.title;
+    $('#design-chat').href = chat('Интересует фото «' + photo.title + '» в альбоме вашей студии. Подскажите, пожалуйста, подробности и свободное время.');
+    [-1,1].forEach(d => { const next = new Image(); next.src=filtered[indexFor(chosen+d,filtered)].src; });
+  }
   controls(viewer, displayWork);
   swipe($('.view-photo'),displayWork);
   $('.close',viewer).addEventListener('click', () => viewer.close());
   viewer.addEventListener('close', () => firstWork?.focus({preventScroll:true}));
 
+  const holder = $('.opinions');
+  const reviewTemplate = $('.opinion',holder);
+  if (window.lolaReviews?.length) {
+    holder.replaceChildren(...window.lolaReviews.map((review,i) => {
+      const card = reviewTemplate.cloneNode(true);
+      card.classList.toggle('active',i===0);
+      card.setAttribute('aria-hidden',String(i!==0));
+      card.setAttribute('aria-label',(i+1)+' из '+window.lolaReviews.length);
+      $('blockquote',card).textContent = review.text;
+      $('figcaption b',card).textContent = review.name;
+      const date = $('time',card);
+      date.dateTime = review.date || '';
+      date.textContent = review.date ? new Date(review.date+'T12:00:00').toLocaleDateString('ru-RU',{year:'numeric',month:'long',day:'numeric'}) : '';
+      const stars = $('.stars',card);
+      const rating = Number(review.rating);
+      stars.hidden = !rating;
+      stars.setAttribute('aria-label','Оценка '+rating+' из 5');
+      [...stars.children].slice(rating || 0).forEach(star=>star.remove());
+      return card;
+    }));
+  }
   const opinions = $$('.opinion');
   let selected = 0;
   function quote(step) {
@@ -248,7 +363,7 @@
     $('span', toggle).textContent = 'Показать карту';
     message.textContent = error ? 'Не удалось загрузить карту. Адрес и маршрут доступны в 2ГИС.' : '';
   }
-  toggle.addEventListener('click', () => {
+  function toggleMap() {
     if (map) { closeMap(false); return; }
     if (!window.L) { closeMap(true); return; }
     surface.hidden = false;
@@ -263,8 +378,8 @@
     L.control.attribution({prefix:false}).addTo(instance);
     const logo = $('.mast .logo').innerHTML;
     const pin = L.divIcon({
-      className:'studio-marker',iconSize:[1,1],iconAnchor:[0,10],
-      html:'<div class="pin-label"><span class="logo">' + logo + '</span>Орехова, 22</div>'
+      className:'studio-marker',iconSize:[80,52],iconAnchor:[40,59],
+      html:'<div class="pin-label"><span class="logo">' + logo + '</span></div>'
     });
     L.marker(point,{icon:pin,title:'Лола, ул. Орехова, 22',interactive:false,keyboard:false}).addTo(instance);
     const layer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
@@ -282,5 +397,37 @@
     });
     layer.once('load', () => requestAnimationFrame(failed));
     layer.addTo(instance);
-  });
+  }
+  toggle.addEventListener('click',toggleMap);
+  if ('IntersectionObserver' in window) {
+    const mapObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      mapObserver.disconnect();
+      if (!map) toggleMap();
+    },{rootMargin:'250px'});
+    mapObserver.observe(surface.parentElement);
+  }
+  const pointer = $('.cursor-ring');
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  let x=0,y=0,targetX=0,targetY=0,frame=0;
+  function stopPointer() {
+    pointer.classList.remove('visible');
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  function followPointer() {
+    x += (targetX-x)*.24;
+    y += (targetY-y)*.24;
+    pointer.style.transform = 'translate3d('+(x-11.5)+'px,'+(y-11.5)+'px,0)';
+    frame = Math.abs(x-targetX)+Math.abs(y-targetY)>.3 ? requestAnimationFrame(followPointer) : 0;
+  }
+  document.addEventListener('pointermove',event => {
+    if (!fine.matches || motion.matches || event.pointerType !== 'mouse' || document.querySelector('dialog[open]')) { stopPointer(); return; }
+    targetX = event.clientX; targetY = event.clientY;
+    if (!pointer.classList.contains('visible')) { x=targetX; y=targetY; pointer.classList.add('visible'); }
+    if (!frame) followPointer();
+  },{passive:true});
+  document.addEventListener('pointerout',event => { if (!event.relatedTarget) stopPointer(); });
+  addEventListener('blur',stopPointer);
+  document.addEventListener('visibilitychange',stopPointer);
 })();
