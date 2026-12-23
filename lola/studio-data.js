@@ -1,10 +1,5 @@
 window.lolaPhotos = [
   {
-    "src": "img/gold.webp",
-    "category": "С дизайном",
-    "title": "Графика с золотой фольгой"
-  },
-  {
     "src": "img/pink.webp",
     "category": "Френч",
     "title": "Розовый френч"
@@ -48,6 +43,11 @@ window.lolaPhotos = [
     "src": "img/satin.webp",
     "category": "Нюд",
     "title": "Сатиновый блеск"
+  },
+  {
+    "src": "img/studio.webp",
+    "category": "Студия",
+    "title": "В маникюрном зале «Лолы»"
   }
 ];
 
