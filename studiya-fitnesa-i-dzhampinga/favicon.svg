@@ -1,8 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
- <circle cx="32" cy="32" r="32" fill="#2248f5"/>
- <g transform="translate(5 11) scale(.96)" stroke="white" stroke-width="5" fill="none" stroke-linecap="round">
- <path id="upper" d="M6 13C17 4 51 1 51 9S6 28 6 21"/>
- <path id="middle" d="M6 21C6 14 49 10 49 19S11 42 12 34"/>
- <path id="lower" d="M12 34C13 26 49 23 44 37L41 40"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -8 220 220" fill="none">
+ <defs>
+  <linearGradient id="s" x1="0" y1="0" x2=".36" y2="1">
+   <stop stop-color="#fcf351"/><stop offset=".27" stop-color="#ffe955"/><stop offset=".43" stop-color="#cbf83e"/><stop offset=".60" stop-color="#00bfff"/><stop offset=".76" stop-color="#962ae7"/><stop offset=".9" stop-color="#fe19a9"/><stop offset="1" stop-color="#44d26b"/>
+  </linearGradient>
+  <linearGradient id="side"><stop stop-color="#d3ef3f"/><stop offset=".27" stop-color="#fffa4d"/><stop offset=".53" stop-color="#ffd931" stop-opacity=".16"/><stop offset=".76" stop-color="#42c8ff" stop-opacity=".16"/><stop offset="1" stop-color="#5425d3"/></linearGradient>
+  <linearGradient id="foot"><stop stop-color="#ff1291"/><stop offset=".48" stop-color="#eb14aa"/><stop offset="1" stop-color="#7aff47"/></linearGradient>
+  <path id="person" d="M574 311C582 308 598 311 600 317Q605 325 600 326L596 332 598 337 595 337 590 346Q588 348 583 345L582 350Q586 353 595 357Q600 359 604 366L614 378Q621 371 620 360Q611 353 619 349Q628 344 629 352Q628 374 621 390C616 399 602 382 593 376C581 400 560 399 580 425C589 441 572 453 548 456C568 456 575 460 589 454C594 452 596 455 596 461C596 472 604 486 599 493Q595 497 590 483L585 480Q586 495 581 496Q577 497 576 486C575 467 511 485 490 474Q479 465 490 455C504 440 523 428 540 419Q548 415 542 394Q533 377 546 361C537 362 518 370 507 366Q505 364 511 346C515 330 517 319 527 325Q533 328 528 335L523 338 517 353C538 343 542 345 558 345Q563 344 568 332L566 317C553 320 561 343 539 337C532 335 531 323 541 317C539 326 546 326 553 315Q564 299 574 311Z"/>
+ </defs>
+ <rect x="-42" y="-8" width="220" height="220" rx="51" fill="#101015"/><g transform="translate(68 102) rotate(-14) translate(-554 -400)">
+  <use href="#person" fill="url(#s)"/><use href="#person" fill="url(#side)"/>
+  <path d="M488 470 Q488 459 511 442L541 421L577 444 Q573 451 539 457Q570 456 588 455Q596 455 594 468Q577 473 563 470Q497 481 488 470Z" fill="url(#foot)" opacity=".85"/>
+  <path d="M493 469Q496 455 542 427M544 457Q567 458 581 464Q588 466 589 478" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+  <use href="#person" stroke="white" stroke-width="5" stroke-linejoin="round"/>
  </g>
 </svg>
