@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 258" role="img" aria-label="Самурай, автокомпания">
-  <path fill="#f16922" d="M0 0H746V200H0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 202" role="img" aria-label="Самурай">
+  <path fill="#ed390c" d="M0 59H746V158H0Z"/>
   <g transform="translate(0 -11)" fill-rule="evenodd">
     <defs>
       <g id="letters">
@@ -14,21 +14,7 @@
     </defs>
     <use href="#letters" fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
     <path fill="#fff" d="M158 134 178 128 169 98Z M460 103 486 84 464 69Z M549 134 570 128 563 98Z"/>
-    <use href="#letters" fill="#20232a"/>
+    <use href="#letters" fill="#191918"/>
     <path fill="#fff" d="M56.6 152.8 Q67.3 58.7 106 70.1 Q86.2 58.6 70.9 85.5 Q56.9 110.5 56.6 152.8 Z M54.3 121.5 L50.3 151.8 L51.7 132.6 Z M60.3 170.5 Q72.9 166.7 88 150.8 Q71.6 171.1 60.3 170.5 Z M200.7 124.4 L211.3 120.7 L203 124.8 Z M164.5 76.1 L148.4 115.6 L157.1 90.4 Z M304.6 124.7 L297 179 L298.5 157.9 Z M245.1 104.7 L236.1 170.6 L238.9 137.3 Z M367.1 162.7 L387.7 137 L379 151.1 Z M441.8 90.9 L446.6 62.1 L450.7 61.9 Z M462.8 65.3 Q475 65.7 484.9 73.8 L476.9 69.2 Z M454.3 132.1 L460.5 128.1 L456.3 131.4 Z M446.5 160.4 L438 177.4 L443.4 164 Z M590.5 121.9 L601.9 118.2 L593.3 122.4 Z M550.4 88.6 L540 121.4 L543.2 107.1 Z M555.8 66.9 L570.7 45.2 L564.6 60.8 Z M635.7 98.5 L627.4 164.6 L631.4 121.8 Z M675.6 94 L685.9 79.9 L683 86 Z"/>
-  </g>
-  <g fill="#d75519" fill-rule="evenodd" transform="translate(32 210) scale(1 .96)">
-    <path transform="translate(0 0)" d="M0 49 13 0H31L44 49H30L28 40H16L14 49ZM18 29H26L22 12Z"/>
-    <path transform="translate(58 0)" d="M2 0H34Q43 0 43 9V17Q43 23 38 24Q44 25 44 32V40Q44 49 34 49H2ZM16 11V19H29V11ZM16 30V38H30V30Z"/>
-    <path transform="translate(116 0)" d="M0 0H44V12H29V49H15V12H0Z"/>
-    <path transform="translate(174 0)" d="M11 0H33Q44 0 44 10V39Q44 49 33 49H11Q0 49 0 39V10Q0 0 11 0ZM14 12V37H30V12Z"/>
-    <path transform="translate(232 0)" d="M1 0H15V18H21L30 0H45L32 23L46 49H30L21 30H15V49H1Z"/>
-    <path transform="translate(290 0)" d="M11 0H33Q44 0 44 10V39Q44 49 33 49H11Q0 49 0 39V10Q0 0 11 0ZM14 12V37H30V12Z"/>
-    <path transform="translate(348 0)" d="M0 49V0H15L23 20L31 0H46V49H33V23L27 39H19L13 23V49Z"/>
-    <path transform="translate(406 0)" d="M1 49V0H43V49H29V12H15V49Z"/>
-    <path transform="translate(464 0)" d="M0 49 13 0H31L44 49H30L28 40H16L14 49ZM18 29H26L22 12Z"/>
-    <path transform="translate(522 0)" d="M1 0H15V18H29V0H43V49H29V30H15V49H1Z"/>
-    <path transform="translate(580 0)" d="M1 0H15V27L30 0H44V49H30V22L15 49H1Z"/>
-    <path transform="translate(638 0)" d="M43 0V49H29V34H23L14 49H-2L9 32Q1 31 1 23V10Q1 0 11 0ZM15 11V23H29V11Z"/>
   </g>
 </svg>

@@ -312,7 +312,7 @@ function setupMap(){
     dragging: !L.Browser.mobile,
     zoomControl: false,
     fadeAnimation: !reduced.matches
-  }).setView(position, 16);
+  }).setView(position, 15);
 
   map.attributionControl.setPrefix(false);
   L.control.zoom({zoomInTitle:'Приблизить', zoomOutTitle:'Отдалить'}).addTo(map);
@@ -330,9 +330,9 @@ function setupMap(){
   marker.rel = 'noopener';
   marker.className = 'map-sign';
   marker.setAttribute('aria-label','Самурай, ул. Фархутдинова, 54 ст1. Открыть в OpenStreetMap');
-  marker.innerHTML = '<img src="img/mark.svg" width="120" height="42" alt="Самурай">';
+  marker.innerHTML = '<img src="img/mark.svg?v=99dbcbcb42" width="148" height="40" alt="Самурай">';
   L.marker(position, {
-    icon: L.divIcon({className:'map-pin', html:marker, iconSize:[132,54], iconAnchor:[66,66]}),
+    icon: L.divIcon({className:'map-pin', html:marker, iconSize:[148,64], iconAnchor:[74,64]}),
     keyboard: false,
     interactive: false
   }).addTo(map);
