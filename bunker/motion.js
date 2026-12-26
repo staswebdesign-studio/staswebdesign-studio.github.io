@@ -1,5 +1,11 @@
 'use strict';
 
+// Keep previously shared file links working, including their tab and anchor.
+if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('.html')) {
+  const clean = location.pathname.replace(/(?:index)?\.html$/, '');
+  history.replaceState(history.state, '', clean + location.search + location.hash);
+}
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const masthead = document.querySelector('.masthead');
 const navLinks = Array.from(masthead.querySelectorAll('nav a[href^="#"],nav a[data-section]'), link => ({
@@ -45,7 +51,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
       target.classList.remove('waiting');
     }
   }, {rootMargin:'0px 0px 36px'});
-  const targets = '.sectionhead, .frame, .picks, .terms, #booking, .quotes, .review-controls, .address, .map-shell, .signature, .footer-row, .privacy > *';
+  const targets = '.sectionhead, .frame, .picks, #booking, .quotes, .review-controls, .address, .map-shell, .signature, .footer-row, .privacy > *';
   const below = [...document.querySelectorAll(targets)].filter(el => el.getBoundingClientRect().top >= innerHeight);
   for (const el of below) {
     el.classList.add('reveal', 'waiting');

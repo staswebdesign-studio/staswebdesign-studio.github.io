@@ -107,7 +107,7 @@ frames.forEach((frame, index) => {
 const form = one('#booking');
 const day = one('#day');
 const time = one('#time');
-const place = one('#place');
+const place = form.elements.namedItem('place');
 const guests = one('#guests');
 const warning = one('#booking-warning');
 const pickers = new Map();
@@ -238,6 +238,29 @@ function renderCalendar(picker, date) {
   }
 }
 
+const slotDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric',month:'short',timeZone:'UTC'});
+const [less, more] = all('[data-guests]', form);
+function syncGuests() {
+  less.disabled = guests.valueAsNumber <= Number(guests.min);
+  more.disabled = guests.valueAsNumber >= Number(guests.max);
+}
+for (const button of [less, more]) {
+  button.addEventListener('click', () => {
+    guests.stepUp(Number(button.dataset.guests));
+    guests.dispatchEvent(new Event('input', {bubbles:true}));
+  });
+}
+guests.addEventListener('input', syncGuests);
+addEventListener('pageshow', syncGuests);
+syncGuests();
+
+const access = one('.access-toggle', form);
+access.addEventListener('click', () => {
+  const open = access.getAttribute('aria-expanded') !== 'true';
+  access.setAttribute('aria-expanded', String(open));
+  one('#entry-info').inert = !open;
+});
+
 function renderList({popup, control, choose}) {
   popup.replaceChildren();
   for (const option of control.options) {
@@ -248,6 +271,10 @@ function renderList({popup, control, choose}) {
     item.setAttribute('aria-selected', String(option.selected));
     item.tabIndex = option.selected ? 0 : -1;
     item.textContent = option.textContent;
+    const date = document.createElement('span');
+    date.className = 'slot-date';
+    date.textContent = slotDate.format(day.valueAsDate);
+    item.append(date);
     item.onclick = () => choose(option.value);
     popup.append(item);
   }
@@ -306,8 +333,13 @@ function makePicker(control) {
   }
   function position() {
     const anchor = trigger.getBoundingClientRect();
+    // Fit the popup horizontally before measuring available height on narrow screens.
+    const width = document.documentElement.clientWidth;
+    const left = isDate && width <= 480 ? (width - popup.offsetWidth) / 2 :
+      Math.max(10, Math.min(anchor.left, width - popup.offsetWidth - 12));
+    popup.style.left = Math.round(left - anchor.left) + 'px';
     const top = inset - 6;
-    const bottom = innerHeight - 10;
+    const bottom = document.documentElement.clientHeight - 10;
     const above = anchor.top - top - 8;
     const below = bottom - anchor.bottom - 8;
     popup.style.maxHeight = 'none';
@@ -317,9 +349,6 @@ function makePicker(control) {
     popup.style.maxHeight = height + 'px';
     const y = up ? anchor.top - height - 8 : anchor.bottom + 8;
     popup.style.top = Math.round(Math.max(top, Math.min(y, bottom - height)) - field.getBoundingClientRect().top) + 'px';
-    const left = isDate && innerWidth <= 480 ? (innerWidth - popup.offsetWidth) / 2 :
-      Math.max(10, Math.min(anchor.left, document.documentElement.clientWidth - popup.offsetWidth - 12));
-    popup.style.left = Math.round(left - anchor.left) + 'px';
   }
   function show() {
     openPicker?.close();
@@ -378,7 +407,7 @@ function makePicker(control) {
   sync();
   popup.inert = true;
 }
-[day, time, place].forEach(makePicker);
+[day, time].forEach(makePicker);
 for (const type of ['pointerdown', 'focusin']) {
   document.addEventListener(type, event => {
     if (openPicker && !openPicker.field.contains(event.target)) openPicker.close();

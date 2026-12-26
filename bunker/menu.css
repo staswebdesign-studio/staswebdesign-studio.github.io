@@ -5,7 +5,8 @@
 .shop .topbar{gap:32px}
 .shop .topbar .brand{width:134px}
 .shop .back{display:inline-flex;align-items:center;gap:10px;font-size:.97rem;min-height:44px}
-.shop .phone{margin-left:auto;font-size:1rem}
+.shop .network-links{margin-left:auto}
+.shop .phone{font-size:1rem}
 .shop .basket,.floating{min-height:47px;gap:10px;font-size:.98rem;padding:12px 22px}
 .basket b{font-weight:600;padding-left:12px;border-left:1px solid #ffffff5c}
 .menu-hero{position:relative;isolation:isolate;background:#150e19;overflow:hidden}
@@ -14,8 +15,8 @@
 .menu-hero:after{z-index:0;pointer-events:none;background:linear-gradient(90deg,#100b17 2%,#130c19cc 19%,transparent 63%),linear-gradient(0deg,#0d0912 0%,transparent 19%)}
 .menu-hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:clamp(204px,16.6vw,286px);padding-block:24px 27px}
 .hero-tab{position:absolute;z-index:-1;inset:0;opacity:0;background-position:center;background-size:cover;transition:opacity .4s}
-.hero-bar{background-image:url("img/menu/hero-bar.webp")}
-.hero-services{background:linear-gradient(90deg,#100b17 10%,#100b17 35%,#100b1720 80%),url("img/stage.webp") right 46% / 65% auto no-repeat,#100b17}
+.hero-bar{background:#100b17 url("img/menu/hero-bar.webp") center 7% / cover no-repeat}
+.hero-services{background:#100b17 url("img/menu/hero-services.webp") center / cover no-repeat}
 .menu-hero[data-view=bar] .hero-bar,.menu-hero[data-view=services] .hero-services{opacity:1}
 .menu-hero h1{position:relative;margin:0;font-size:clamp(4.1rem,6.65vw,7rem);line-height:1.1}
 .menu-hero h1 svg{width:.54em;position:absolute;top:0;left:103%;color:#ff56ad;filter:drop-shadow(0 0 12px #ff249ea1)}
@@ -36,7 +37,7 @@
 .search-box input::placeholder{color:#b8acbf}
 .search-box input::-webkit-search-cancel-button{display:none}
 .search-box:not(.filled) .clean{display:none}
-.shelf{display:grid;grid-template-columns:clamp(190px,17vw,264px) minmax(0,1fr);gap:clamp(22px,3.3vw,56px);margin-top:28px}
+.shelf{display:grid;margin-bottom:clamp(50px,7vw,108px);grid-template-columns:clamp(190px,17vw,264px) minmax(0,1fr);gap:clamp(22px,3.3vw,56px);margin-top:28px}
 .shelf aside{min-width:0}
 .category-list{position:sticky;top:calc(var(--bar) + 24px);overflow:auto;overscroll-behavior:contain;max-height:calc(100dvh - var(--bar) - 40px);scrollbar-width:thin;scrollbar-color:#623049 transparent}
 .category-list a{justify-content:space-between;gap:10px;min-height:50px;padding:12px 15px;color:#d6cddd;font-weight:600;font-size:clamp(.925rem,1.1vw,1.04rem);border-radius:13px;line-height:1.32;outline-offset:-3px}
@@ -79,11 +80,9 @@
 .where,#found:not(:empty){margin-bottom:20px;color:var(--soft)}
 .category-list a:focus-visible{outline-offset:-3px}
 #cart .cart-content{scroll-padding-block:12px}
-.order-note{max-width:730px;margin:72px auto 38px;color:#bfb2c6;font-size:.9rem;text-align:center}
-.order-note a{color:#fff;white-space:nowrap}
 .floating{display:none}
 @media(hover:hover) and (pointer:fine){
- .back:hover,.tabs button:hover,.search-box button:hover,.order-note a:hover,.delete:hover{color:#ff88bf}
+ .back:hover,.tabs button:hover,.search-box button:hover,.delete:hover{color:#ff88bf}
  .category-list a:not([aria-current]):hover{background:#25192d;color:#fff}
  .dish:hover{background:#291c32;box-shadow:0 8px 30px #06020977}
  .dish:hover .visual img{transform:scale(1.055)}
@@ -197,7 +196,7 @@
  .shop .topbar .brand{margin-left:35px}
  .shop .topbar [data-ares-nav]{position:absolute;inset:0 auto 0 0;width:34px}
  .shop .topbar .phone{display:none}
- .shop .basket{margin-left:auto;padding:10px 14px;font-size:.9rem;gap:7px}
+ .shop .basket{padding:10px 14px;font-size:.9rem;gap:7px}
  .shop .basket b{padding-left:8px}
  .shop .basket:has(b:not([hidden])) span{display:none}
  .shop .basket:has(b:not([hidden])) b{border:0;padding:0}
@@ -205,7 +204,8 @@
  .menu-hero h1{font-size:clamp(2.6rem,10.2vw,3.8rem)}
  .menu-hero p{font-size:.94rem;margin-top:12px;gap:7px;line-height:1.28;max-width:152px}
  .menu-hero p .icon{width:23px;height:23px}
- .menu-hero:before,.hero-bar{background-position:59% center}
+ .menu-hero:before{background-position:59% center}
+ .hero-bar{background-position:59% 7%}
  .menu-hero:after{background:linear-gradient(90deg,#100b17f2,#130c19ab 35%,transparent 64%),linear-gradient(0deg,#0d0912,transparent 18%)}
  .tabs{gap:clamp(16px,5vw,28px)}
  .tabs button{font-size:clamp(.91rem,3.7vw,1.05rem);gap:6px}
@@ -223,7 +223,6 @@
  .floating b{margin-left:auto}
  .floating span{font-size:.83rem;border-radius:30px;background:#ffffff35;padding:3px 7px}
  .shop body:has(.floating:not([hidden])) footer{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
- .order-note{margin-top:40px;font-size:.85rem}
  .course h2{font-size:1.34rem}
  .line-list .rate span{flex-direction:column-reverse;align-items:end;gap:3px}
  .line-list .rate b{min-width:auto}
@@ -270,6 +269,40 @@
  #order-lines li{grid-template-columns:48px minmax(0,1fr) auto}
  .cart-shell{--in:14px}
 }
+@media(min-width:1000px){
+ .hero-services{background-size:auto 156%;background-position:right center}
+ .hero-services:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100b17 22%,transparent 48%)}
+}
+@media(max-width:760px){
+ .hero-services{background-position:26% center}
+ .shop .topbar{gap:6px}
+ .shop .topbar .network-links{gap:0}
+ .shop .topbar .network-links a{width:40px}
+ .shop .topbar .network-links .icon{width:21px;height:21px}
+}
+@media(max-width:424px){
+ .hero-bar{background-position:60% 7%}
+ .shop .topbar .brand{width:clamp(88px,26vw,109px)}
+ .shop .basket{padding-inline:10px;font-size:.85rem;gap:5px}
+}
+@media(max-width:379px){
+ .menu-hero h1{font-size:10.45vw}
+ .hero-bar{background-position:0 0,56% top;background-image:linear-gradient(0deg,#100b17 calc(100% - 37vw),transparent 52%),url("img/menu/hero-bar.webp");background-size:100% 100%,116% auto}
+ .shop .basket span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ .shop .basket{min-width:44px}
+ .shop .basket:has(b:not([hidden])){padding-inline:8px;font-size:.77rem}
+ .shop .basket:has(b:not([hidden])) .icon{width:17px}
+ .shop .topbar .network-links a{width:36px}
+}
+@media(max-width:345px){
+ .shop .topbar .brand{width:78px;margin-left:30px}
+ .shop .topbar{gap:4px}
+ .shop .topbar .network-links a{width:34px}
+ .shop .basket:has(b:not([hidden])){padding-inline:7px}
+}
+
+
+
 @media(max-height:550px){
  .cart-head,.cart-bottom{padding-block:6px}
  .cart-bottom .button{min-height:44px;margin-top:5px;padding-block:10px}
