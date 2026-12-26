@@ -4,6 +4,7 @@ const all = (selector, root = document) => Array.from(root.querySelectorAll(sele
 const nav = one('#navigation');
 const menuButton = one('[data-ares-menu]');
 const viewer = one('#viewer');
+const pricebook = one('#pricebook');
 
 function showPanel(panel, from) {
   if (panel.open) return;
@@ -26,7 +27,7 @@ async function hidePanel(panel, hash) {
 }
 
 menuButton.addEventListener('click', () => showPanel(nav, menuButton));
-for (const panel of [nav, viewer]) {
+for (const panel of [nav, viewer, pricebook]) {
   one('[data-ares-close]', panel).addEventListener('click', () => hidePanel(panel));
   panel.addEventListener('cancel', event => {
     event.preventDefault();
@@ -103,9 +104,7 @@ frames.forEach((frame, index) => {
   });
 });
 
-const groups = all('.courses details');
-const samples = all('.sample');
-// Let both rows move together. Snapshot the current height to allow rapid reversals.
+// Keep the current height on rapid reversals.
 function toggleCourse(group, expand) {
   const start = group.getBoundingClientRect().height;
   group.getAnimations().forEach(a => a.cancel());
@@ -128,21 +127,104 @@ function toggleCourse(group, expand) {
   };
 }
 
-groups.forEach((group, index) => {
-  group.removeAttribute('name');
-  one('summary', group).addEventListener('click', event => {
-    event.preventDefault();
-    const expand = !group.open || group.classList.contains('folding');
-    groups.forEach((other, n) => {
-      if (group === other) toggleCourse(group, expand);
-      else if (other.open && !other.classList.contains('folding')) toggleCourse(other, false);
-      if (expand) {
-        samples[n].classList.toggle('active', n === index);
-        samples[n].setAttribute('aria-hidden', String(n !== index));
-      }
-    });
+const chapters = all('.menu-chapter', pricebook);
+const preview = one('.highlights');
+const photos = all('.sample');
+const openPrices = one('#show-prices');
+const listBody = one('.menu-body', pricebook);
+const search = one('#find-dish');
+const result = one('.matches', pricebook);
+const shelves = all('.options .menu-switch button');
+const filters = all('.menu-switch button', pricebook);
+let featured = 0;
+let section = 0;
+
+function press(buttons, index) {
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+}
+function appear(element) {
+  if (reduced.matches) return;
+  element.getAnimations().forEach(a => a.cancel());
+  element.animate([{opacity:.3, translate:'0 5px'}, {opacity:1, translate:'none'}],
+    {duration:280, easing:'cubic-bezier(.22,.75,.2,1)'});
+}
+function feature(index) {
+  featured = index;
+  press(shelves, index);
+  photos.forEach((photo, n) => {
+    photo.classList.toggle('active', n === index);
+    photo.setAttribute('aria-hidden', String(n !== index));
   });
+  const selected = all('[data-pick]', chapters[index]).sort((a,b) => a.dataset.pick - b.dataset.pick);
+  preview.replaceChildren(...selected.map(row => {
+    const item = row.cloneNode(true);
+    one('p', item)?.remove();
+    item.removeAttribute('data-pick');
+    return item;
+  }));
+}
+feature(0);
+shelves.forEach((button, i) => button.addEventListener('click', () => {
+  if (i === featured) return;
+  feature(i);
+  appear(preview);
+}));
+
+function normalize(text) {
+  return text.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g, ' ').trim();
+}
+const categories = all('details', pricebook).map(group => {
+  const heading = one('summary', group);
+  heading.addEventListener('click', event => {
+    event.preventDefault();
+    toggleCourse(group, !group.open || group.classList.contains('folding'));
+  });
+  const rows = all('li', group).map(row => ({
+    row, key:normalize([heading.textContent, one('div', row).firstChild.nodeValue, one('p', row)?.textContent].join(' '))
+  }));
+  return {group, rows};
 });
+
+function displayMenu() {
+  const query = normalize(search.value);
+  const words = query.split(' ');
+  press(filters, query ? -1 : section);
+  let matches = 0;
+  for (const {group, rows} of categories) {
+    group.getAnimations().forEach(a => a.cancel());
+    group.classList.remove('folding');
+    let count = 0;
+    for (const {row, key} of rows) {
+      row.hidden = !!query && !words.every(word => key.includes(word));
+      if (!row.hidden) count++;
+    }
+    matches += count;
+    group.hidden = !count;
+    group.open = !!query && count > 0;
+    one('.detail-copy', group).inert = !group.open;
+  }
+  chapters.forEach((chapter, i) => {
+    chapter.hidden = query ? !one('details:not([hidden])', chapter) : section !== i;
+  });
+  result.textContent = !query ? '' : matches ? 'Найдено позиций — ' + matches : 'Ничего не нашли. Попробуйте другое название.';
+  listBody.scrollTop = 0;
+}
+function selectSection(i) {
+  section = i;
+  search.value = '';
+  displayMenu();
+}
+filters.forEach((button, i) => button.addEventListener('click', () => {
+  if (!search.value && section === i) return;
+  selectSection(i);
+  appear(listBody);
+}));
+openPrices.addEventListener('click', () => {
+  selectSection(featured);
+  showPanel(pricebook, openPrices);
+});
+search.addEventListener('input', displayMenu);
+
 
 // Draft for the table reservation. No remote calls until the visitor navigates.
 const form = one('#booking');
@@ -151,34 +233,10 @@ const time = one('#time');
 const place = one('#place');
 const guests = one('#guests');
 const warning = one('#booking-warning');
-const extra = one('#extra');
 const pickers = new Map();
 const ruDate = new Intl.DateTimeFormat('ru-RU', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC'
 });
-let course = '';
-for (const link of all('[data-choice]')) {
-  link.addEventListener('click', () => {
-    course = link.dataset.choice;
-    extra.hidden = false;
-    if (!reduced.matches) extra.animate([{opacity:0,translate:'0 -8px'}, {opacity:1,translate:'none'}], {duration:260});
-    one('span', extra).textContent = 'Уточнить цены в разделе «' + course + '»';
-  });
-}
-one('#remove').addEventListener('click', async () => {
-  if (!reduced.matches) {
-    const height = extra.offsetHeight;
-    await extra.animate([
-      {opacity:1, height:height+'px', marginTop:'16px'},
-      {opacity:0, height:'0px', marginTop:innerWidth <= 760 ? '8px' : '14px'}
-    ], {duration:260, easing:'ease-in-out'}).finished;
-  }
-  course = '';
-  extra.hidden = true;
-  one('span', extra).textContent = '';
-  pickers.get(place).trigger.focus({ preventScroll: true });
-});
-
 function localNow(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Vladivostok', hourCycle: 'h23', year: 'numeric',
@@ -194,17 +252,21 @@ function nextDay(iso) {
   return date.toISOString().slice(0, 10);
 }
 function available(timeSlot, date, now) {
+  // An early-morning visit belongs to the previous evening's shift.
+  const shift = new Date(date + 'T00:00:00Z');
+  if (timeSlot < '06:00') shift.setUTCDate(shift.getUTCDate() - 1);
+  if (shift.getUTCDay() === 1) return false;
   return date > now.date || (date === now.date && timeSlot > now.time);
 }
 function refreshTimes() {
   const now = localNow();
-  day.min = now.time >= '23:30' ? nextDay(now.date) : now.date;
+  const slots = Array.from(time.options);
+  day.min = slots.some(slot => available(slot.value, now.date, now)) ? now.date : nextDay(now.date);
   // Keep the calendar day independent of the visitor's time zone.
   if (!day.value || day.value < day.min) {
     day.value = day.min;
     if (now.time >= '23:30') time.value = '00:00';
   }
-  const slots = Array.from(time.options);
   for (const slot of slots) slot.disabled = !available(slot.value, day.value, now);
   if (!slots.some(slot => !slot.disabled && slot.selected)) {
     time.value = slots.find(slot => !slot.disabled)?.value || '';
@@ -229,20 +291,19 @@ form.addEventListener('submit', event => {
   }
 });
 
-function draft(date, hour, people, room, interest) {
+function draft(date, hour, people, room) {
   return [
     'Здравствуйте! Хочу забронировать стол в Bunker.',
     'Дата и время: ' + date.split('-').reverse().join('.') + ', ' + hour + '.',
-    'Гостей: ' + people + '. Пожелание: ' + room + '.',
-    'Есть ли свободные места? Сколько стоит вход на эту дату? Если нужен депозит за стол, подскажите сумму.',
-    interest && 'Подскажите также, что есть в разделе «' + interest + '» и какие сейчас цены.'
-  ].filter(Boolean).join('\n');
+    'Гостей: ' + people + '. Зал: ' + room + '.',
+    'Есть ли свободные места? Сколько стоит вход на эту дату? Если нужен депозит за стол, подскажите сумму.'
+  ].join('\n');
 }
 // The browser encodes just the text of the message in the WhatsApp link.
 form.addEventListener('formdata', event => {
   const data = event.formData;
   for (const key of Array.from(data.keys())) data.delete(key);
-  data.set('text', draft(day.value, time.value, guests.value, place.value, course));
+  data.set('text', draft(day.value, time.value, guests.value, place.value));
 });
 
 // Keep the native controls as the single source for validity and the WhatsApp draft.
