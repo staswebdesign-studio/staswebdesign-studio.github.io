@@ -54,11 +54,14 @@
       observer.observe(el);
     });
   };
-  reveal('.mast-row, .location, .tape-inner, h2:not(#gallery-title), .tips li, .gallery-head, .choices, .contact-copy, .signature, .foot, .legal h1');
-  reveal('.poster span:first-child, .courses, .guide-shot, .album, .lead, #map-panel, .legal p, .legal main .btn', 65);
-  reveal('.poster span + span, .guide-link, .draft, .album-progress', 125);
-  reveal('.intro p, .slide-bar', 170);
-  reveal('.actions', 220);
+  reveal('.mast-row, .location, .tape-inner, h2:not(#gallery-title), .gallery-head, .choices, .contact-copy, .signature, .foot, .legal h1');
+  reveal('.poster span:first-child, .courses, .guide-shot, .lead, #map-panel, .legal p, .legal main .btn', 90);
+  reveal('.poster span + span, .guide-link, .draft, .album-progress', 175);
+  reveal('.intro p, .slide-bar', 240);
+  reveal('.actions, .gallery-more', 305);
+  for (let i = 1; i <= 4; i++) {
+    reveal(`.tips li:nth-child(${i}), .album .photo:nth-child(${i})`, i * 85);
+  }
   reduced.addEventListener('change', () => {
     observer.disconnect();
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('arrived'));

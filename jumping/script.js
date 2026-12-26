@@ -5,7 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const instant = () => reduced.matches;
   function refresh(el) {
-    if (!instant()) el.animate([{opacity:.55, translate:'0 3px'}, {opacity:1, translate:'0'}], {duration:240, easing:'ease-out'});
+    if (!instant()) el.animate([{opacity:.25, translate:'0 9px'}, {opacity:1, translate:'0'}], {duration:340, easing:'ease-out'});
   }
 
   const mast = one('#mast');
@@ -295,11 +295,18 @@
   });
   updateMessage();
 
-  // Horizontal scrolling stays native so a vertical gesture can pass through.
+  // Desktop shows one more row at a time. Phones retain native swipe and snap.
   const album = one('.album');
+  const photos = all('.photo', album);
   const albumButtons = all('.gallery-controls button');
   const bar = one('.album-progress');
+  const more = one('.gallery-more');
+  const moreLabel = one('span', more);
+  const rowSize = 4;
+  let shown = rowSize;
+
   function updateRail() {
+    if (!stacked.matches) return;
     const max = album.scrollWidth - album.clientWidth;
     const fraction = album.clientWidth / album.scrollWidth;
     bar.style.setProperty('--size', fraction * 100 + '%');
@@ -307,6 +314,62 @@
     albumButtons[0].disabled = album.scrollLeft <= 1;
     albumButtons[1].disabled = album.scrollLeft >= max - 1;
   }
+
+  function renderAlbum() {
+    const compact = stacked.matches;
+    const done = shown === photos.length;
+    photos.forEach((photo, i) => {photo.hidden = !compact && i >= shown;});
+    more.hidden = compact || photos.length <= rowSize;
+    moreLabel.textContent = done ? 'Свернуть' : 'Показать ещё';
+    more.classList.toggle('collapse', done);
+    more.setAttribute('aria-expanded', String(shown > rowSize));
+    updateRail();
+  }
+
+  let collapsing = false;
+  function foldAlbum() {
+    collapsing = false;
+    shown = rowSize;
+    renderAlbum();
+  }
+  more.addEventListener('click', event => {
+    if (collapsing) return;
+    if (shown === photos.length) {
+      // Keep the rows in place during the return trip to avoid a jump to the form.
+      const gallery = one('#gallery');
+      if (!instant() && gallery.getBoundingClientRect().top < 0) {
+        collapsing = true;
+        const fallback = setTimeout(finish, 1100);
+        function finish() {
+          clearTimeout(fallback);
+          document.removeEventListener('scrollend', finish);
+          foldAlbum();
+        }
+        document.addEventListener('scrollend', finish);
+        gallery.scrollIntoView({behavior:'smooth'});
+      } else {
+        foldAlbum();
+        gallery.scrollIntoView({behavior:'instant'});
+      }
+    } else {
+      const start = shown;
+      shown = Math.min(shown + rowSize, photos.length);
+      renderAlbum();
+      const row = photos.slice(start, shown);
+      if (!instant()) {
+        row.forEach((el,i) => el.animate([
+          {opacity:0, transform:'translateY(44px) scale(.96)'},
+          {opacity:1, transform:'translateY(0) scale(1)'}
+        ], {duration:620,delay:i*70,easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'}));
+      }
+      if (!event.detail) row[0].focus({preventScroll:true});
+      if (more.getBoundingClientRect().bottom > innerHeight - 16) {
+        more.scrollIntoView({block:'end',behavior:instant() ? 'instant' : 'smooth'});
+      }
+    }
+  });
+  renderAlbum();
+  stacked.addEventListener('change',renderAlbum);
   album.addEventListener('scroll', updateRail, {passive:true});
   new ResizeObserver(updateRail).observe(album);
   albumButtons.forEach(button => button.addEventListener('click', () => {
@@ -329,10 +392,10 @@
     stage.replaceChildren(photo);
     if (step && previous && !instant()) {
       stage.prepend(previous);
-      const timing = {duration:330, easing:'cubic-bezier(.22,.8,.3,1)'};
-      previous.animate([{opacity:1},{opacity:0,transform:'translateX(' + -step*4 + '%)'}],timing)
+      const timing = {duration:420, easing:'cubic-bezier(.22,.8,.3,1)'};
+      previous.animate([{opacity:1},{opacity:0,transform:'translateX(' + -step*7 + '%)'}],timing)
         .onfinish = () => previous.remove();
-      photo.animate([{opacity:0,transform:'translateX(' + step*4 + '%)'},{opacity:1,transform:'none'}],timing);
+      photo.animate([{opacity:0,transform:'translateX(' + step*7 + '%)'},{opacity:1,transform:'none'}],timing);
     }
     one('.position', viewer).textContent = (index + 1) + ' / ' + group.length;
     one('.description', viewer).textContent = link.dataset.label;
