@@ -3,37 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta property="og:title" content="Life Balance | Джампинг и фитнес во Владивостоке">
-<meta property="og:description" content="Тренировки на мини-батутах, аэробика, танцы и детский фитнес на Калинина, 275в. Как подготовиться, уточнить расписание и записаться в Life Balance.">
+<meta property="og:description" content="Джампинг, аэробика, танцы и детский фитнес на Калинина, 275в. Фото занятий, запись в студию и карта с подсказками, как найти вход.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demo.aresagency.ru/studiya-fitnesa-i-dzhampinga/">
-<meta property="og:site_name" content="Life Balance · Студия фитнеса и джампинга">
+<meta property="og:site_name" content="Life Balance · Джампинг и фитнес">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://demo.aresagency.ru/studiya-fitnesa-i-dzhampinga/og.jpg?v=57381ba662a1">
-<meta property="og:image:secure_url" content="https://demo.aresagency.ru/studiya-fitnesa-i-dzhampinga/og.jpg?v=57381ba662a1">
+<meta property="og:image" content="https://demo.aresagency.ru/studiya-fitnesa-i-dzhampinga/og.jpg?v=b8ba01b15072">
+<meta property="og:image:secure_url" content="https://demo.aresagency.ru/studiya-fitnesa-i-dzhampinga/og.jpg?v=b8ba01b15072">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Джампинг и фитнес в Life Balance. Групповое занятие на мини-батутах во Владивостоке">
+<meta property="og:image:alt" content="Life Balance во Владивостоке. Группа на мини-батутах перед зеркалом с синей подсветкой">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Life Balance | Джампинг и фитнес во Владивостоке">
-<meta name="twitter:description" content="Тренировки на мини-батутах, аэробика, танцы и детский фитнес на Калинина, 275в. Как подготовиться, уточнить расписание и записаться в Life Balance.">
-<meta name="twitter:image" content="https://demo.aresagency.ru/studiya-fitnesa-i-dzhampinga/og.jpg?v=57381ba662a1">
-<meta name="twitter:image:alt" content="Джампинг и фитнес в Life Balance. Групповое занятие на мини-батутах во Владивостоке">
+<meta name="twitter:description" content="Джампинг, аэробика, танцы и детский фитнес на Калинина, 275в. Фото занятий, запись в студию и карта с подсказками, как найти вход.">
+<meta name="twitter:image" content="https://demo.aresagency.ru/studiya-fitnesa-i-dzhampinga/og.jpg?v=b8ba01b15072">
+<meta name="twitter:image:alt" content="Life Balance во Владивостоке. Группа на мини-батутах перед зеркалом с синей подсветкой">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0c0c11">
 <meta name="referrer" content="no-referrer">
 <title>Life Balance | Джампинг и фитнес во Владивостоке</title>
-<meta name="description" content="Тренировки на мини-батутах, аэробика, танцы и детский фитнес на Калинина, 275в. Как подготовиться, уточнить расписание и записаться в Life Balance.">
+<meta name="description" content="Джампинг, аэробика, танцы и детский фитнес на Калинина, 275в. Фото занятий, запись в студию и карта с подсказками, как найти вход.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/together.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/jumping.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/kalinina.svg">
 <link rel="stylesheet" href="js/leaflet.css">
+<link rel="stylesheet" href="style.css">
 <script src="js/leaflet.js" defer></script>
 <script src="script.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="motion.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#classes">Перейти к направлениям</a>
@@ -49,7 +52,7 @@
 <symbol id="caret" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
 <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 6M3.5 4.5v6h6"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16c-1 0-1.5-1-1.5-2V4.5q0-2 2-2H14q2.5 0 2.5 2"/></symbol>
-<symbol id="mapicon" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M5 9V5h4m6 0h4v4m0 6v4h-4m-6 0H5v-4"/></symbol>
 <symbol id="jumping" viewBox="0 0 32 32"><g stroke-width="2"><path d="m3 21 7-4h12l7 4v4l-7 4H10l-7-4zM3 21l7 4h12l7-4M7 28v2m18-2v2M10 15l6-5 6 5M10 8l6-5 6 5"/></g></symbol>
 <symbol id="bag" viewBox="0 0 32 32"><g stroke-width="2"><rect x="2" y="12" width="28" height="15" rx="3"/><path d="M10 16V9a6 6 0 0 1 12 0v7M7 13v13m18-13v13"/></g></symbol>
 <symbol id="say" viewBox="0 0 32 32"><g stroke-width="2"><path d="M4 28l2-7a13 12 0 1 1 5 4.5zM10 13h12m-12 5h7"/></g></symbol>
@@ -58,7 +61,7 @@
 <header class="mast" id="mast">
   <div class="wrap mast-row">
     <a class="logo" href="#top" aria-label="Life Balance, в начало"><img src="img/jump.svg" alt="" width="41" height="61"><span>Life Balance<small>Студия фитнеса</small></span></a>
-    <nav class="wide-nav" data-ares-nav aria-label="Разделы сайта"><a href="#classes">Направления</a><a href="#first">Первое занятие</a><a href="#schedule">Расписание</a><a href="#contacts">Контакты</a></nav>
+    <nav class="wide-nav" data-ares-nav aria-label="Разделы сайта"><a href="#classes">Направления</a><a href="#first">Первое занятие</a><a href="#gallery">Галерея</a><a href="#schedule">Расписание</a><a href="#contacts">Контакты</a></nav>
     <div class="comms"><a class="tel" href="tel:+79242453160"><svg class="icon " aria-hidden="true"><use href="#tel"/></svg>+7 924 245-31-60</a><div class="socials"><a href="https://t.me/lifebalancefitness" class="circle" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram"><svg class="icon " aria-hidden="true"><use href="#tg"/></svg></a><a href="https://wa.me/79242453160" class="circle" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp"><svg class="icon " aria-hidden="true"><use href="#wa"/></svg></a></div></div>
     <div class="compact">
       <a class="circle" href="tel:+79242453160" aria-label="Позвонить в студию"><svg class="icon " aria-hidden="true"><use href="#tel"/></svg></a>
@@ -69,7 +72,7 @@
 <dialog id="mobile-menu" aria-label="Меню">
   <div class="menu-wrap wrap">
     <div class="menu-top"><a class="logo" href="#top" aria-label="Life Balance, в начало"><img src="img/jump.svg" alt="" width="41" height="61"><span>Life Balance<small>Студия фитнеса</small></span></a><button type="button" data-ares-close class="circle" autofocus aria-label="Закрыть меню"><svg class="icon " aria-hidden="true"><use href="#x"/></svg></button></div>
-    <nav aria-label="Разделы" data-ares-nav><a href="#classes">Направления</a><a href="#first">Первое занятие</a><a href="#schedule">Расписание</a><a href="#contacts">Контакты</a></nav>
+    <nav aria-label="Разделы" data-ares-nav><a href="#classes">Направления</a><a href="#first">Первое занятие</a><a href="#gallery">Галерея</a><a href="#schedule">Расписание</a><a href="#contacts">Контакты</a></nav>
     <div class="menu-bottom">
       <a class="btn primary" href="#schedule">Записаться на занятие <svg class="icon " aria-hidden="true"><use href="#go"/></svg></a>
       <div class="comms"><a class="tel" href="tel:+79242453160"><svg class="icon " aria-hidden="true"><use href="#tel"/></svg>+7 924 245-31-60</a><div class="socials"><a href="https://t.me/lifebalancefitness" class="circle" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram"><svg class="icon " aria-hidden="true"><use href="#tg"/></svg></a><a href="https://wa.me/79242453160" class="circle" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp"><svg class="icon " aria-hidden="true"><use href="#wa"/></svg></a></div></div>
@@ -172,12 +175,62 @@
   <img class="guide-shot" src="img/stretch.webp" width="1240" height="1537" loading="lazy" alt="На растяжке в студии, крупный план полотна батута">
  </div>
 </section>
+<section id="gallery" class="wrap section" aria-labelledby="gallery-title">
+ <div class="gallery-head">
+  <h2 id="gallery-title">Галерея</h2>
+  <div class="gallery-controls"><button type="button" class="circle" aria-label="Назад, фото занятий" data-step="-1"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button type="button" class="circle" aria-label="Вперёд, фото занятий" data-step="1"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button></div>
+ </div>
+ <div class="album" role="group" aria-label="Тренировки в Life Balance">
+    <a class="photo" href="img/bands.webp" data-label="Джампинг с лентами" aria-label="Увеличить фото. Джампинг с лентами">
+     <img loading="lazy" decoding="async" src="img/bands.webp" alt="Упражнения с эластичными лентами на батутах" width="1240" height="1746">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/floor.webp" data-label="Упражнения на ковриках" aria-label="Увеличить фото. Упражнения на ковриках">
+     <img loading="lazy" decoding="async" src="img/floor.webp" alt="Группа на ковриках с небольшими дисками" width="820" height="1355">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/step.webp" data-label="Степ-аэробика" aria-label="Увеличить фото. Степ-аэробика">
+     <img loading="lazy" decoding="async" src="img/step.webp" alt="Упражнения на степ-платформах в студии" width="820" height="1355">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/welcome.webp" data-label="Растяжка в детской группе" aria-label="Увеличить фото. Растяжка в детской группе">
+     <img loading="lazy" decoding="async" src="img/welcome.webp" alt="Дети выполняют упражнения на батутах у зеркала" width="900" height="1116">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/mirror.webp" data-label="Занятие у зеркала" aria-label="Увеличить фото. Занятие у зеркала">
+     <img loading="lazy" decoding="async" src="img/mirror.webp" alt="Зеркальная стена и синяя подсветка в зале студии" width="820" height="1355">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/kids.webp" data-label="Детский фитнес" aria-label="Увеличить фото. Детский фитнес">
+     <img loading="lazy" decoding="async" src="img/kids.webp" alt="Дети на тренировке в студии Life Balance" width="1440" height="1339">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/rubber.webp" data-label="Тренировка с лентами" aria-label="Увеличить фото. Тренировка с лентами">
+     <img loading="lazy" decoding="async" src="img/rubber.webp" alt="В зале студии выполняют упражнение с лентой" width="820" height="1355">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/together.webp" data-label="Баланс на мини-батутах" aria-label="Увеличить фото. Баланс на мини-батутах">
+     <img loading="lazy" decoding="async" src="img/together.webp" alt="Участницы группы на мини-батутах перед зеркалом с синей подсветкой" width="1440" height="1785">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/stretch.webp" data-label="Растяжка на батуте" aria-label="Увеличить фото. Растяжка на батуте">
+     <img loading="lazy" decoding="async" src="img/stretch.webp" alt="На растяжке в студии, крупный план полотна батута" width="1240" height="1537">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/jumping.webp" data-label="Занятие по джампингу" aria-label="Увеличить фото. Занятие по джампингу">
+     <img loading="lazy" decoding="async" src="img/jumping.webp" alt="Группа занимается на отдельных мини-батутах с цветными ободками" width="880" height="1454">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+ </div>
+ <div class="album-progress" aria-hidden="true"></div>
+</section>
 <section id="schedule" class="wrap section" aria-labelledby="schedule-title">
  <h2 id="schedule-title">Расписание и&nbsp;запись</h2>
  <p class="lead">По&nbsp;будням с&nbsp;09:00 до&nbsp;21:00 работаем по&nbsp;предварительной записи. Выберите удобные дни и&nbsp;время. Расписание и&nbsp;стоимость уточним в&nbsp;чате.</p>
  <div class="booking">
   <div class="choices">
-    <label for="direction">Направление</label>
+    <label id="direction-label" for="direction">Направление</label>
     <div class="select-box">
       <select id="direction" name="direction"><option value="0">Джампинг</option><option value="1">Аэробика</option><option value="2">Танцы</option><option value="3">Детский фитнес</option><option value="4">Персональные тренировки</option></select>
       <svg class="icon " aria-hidden="true"><use href="#caret"/></svg>
@@ -197,7 +250,7 @@
    <p id="message" aria-live="polite">Здравствуйте! Хочу записаться на первое занятие по джампингу. Подскажите, пожалуйста, ближайшее время и стоимость.</p>
    <span class="copy-status" role="status"></span>
    <div class="messengers"><a class="btn primary" id="chat-tg" href="https://t.me/lifebalancefitness?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%B4%D0%B6%D0%B0%D0%BC%D0%BF%D0%B8%D0%BD%D0%B3%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C." target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#tg"/></svg> Telegram</a><a class="btn ghost" id="chat-wa" href="https://wa.me/79242453160?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%B4%D0%B6%D0%B0%D0%BC%D0%BF%D0%B8%D0%BD%D0%B3%D1%83.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B5%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C." target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#wa"/></svg> WhatsApp</a></div>
-   <p class="fine">Отправьте сообщение в чате и дождитесь подтверждения записи. Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="politika.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+   <p class="fine">Оплатить занятие можно наличными или переводом с карты. Отправьте сообщение в чате и дождитесь подтверждения записи. Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="politika.html" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
   </div>
  </div>
 </section>
@@ -205,33 +258,52 @@
  <div class="wrap section">
   <h2 id="contact-title">Как нас найти</h2>
   <div class="contact-grid">
+   <div id="map-panel">
+    <div id="map" role="region" aria-label="Карта района. Life Balance, Калинина, 275в"></div>
+    <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+   </div>
    <div class="contact-copy">
     <h3>Владивосток<br>ул. Калинина, 275в, 6&nbsp;этаж</h3>
-    <p>Ищите белую дверь под козырьком. Справа от&nbsp;входа зелёная табличка с&nbsp;надписью Life&nbsp;Balance.</p>
-    <p>От остановки «Радиоприбор» около 200&nbsp;м. Рядом есть бесплатная парковка.</p>
-    <p>С понедельника по пятницу с&nbsp;09:00 до&nbsp;21:00. Оплатить занятие можно наличными или переводом с карты.</p>
+    <p>По будням с&nbsp;09:00 до&nbsp;21:00<br>По предварительной записи</p>
     <div class="comms"><a class="tel" href="tel:+79242453160"><svg class="icon " aria-hidden="true"><use href="#tel"/></svg>+7 924 245-31-60</a><div class="socials"><a href="https://t.me/lifebalancefitness" class="circle" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram"><svg class="icon " aria-hidden="true"><use href="#tg"/></svg></a><a href="https://wa.me/79242453160" class="circle" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp"><svg class="icon " aria-hidden="true"><use href="#wa"/></svg></a></div></div>
-    <div class="route-actions">
-      <button type="button" class="btn ghost" id="map-show" aria-controls="map-panel" aria-expanded="false"><svg class="icon " aria-hidden="true"><use href="#mapicon"/></svg> <span>На карте</span></button>
-      <a href="https://2gis.ru/vladivostok/firm/70000001067123876" class="select-link" rel="noopener noreferrer" target="_blank">Открыть в 2ГИС <svg class="icon " aria-hidden="true"><use href="#go"/></svg></a>
-    </div>
-   </div>
-   <div class="landmarks">
-    <div id="entry">
-     <figure><img loading="lazy" src="img/building.webp" alt="Кирпичное здание со стороны парковки" width="700" height="1064"><figcaption>Калинина, 275в</figcaption></figure>
-     <figure><img loading="lazy" src="img/entrance.webp" alt="Белая дверь с зелёной табличкой справа" width="700" height="798"><figcaption>Вход в здание</figcaption></figure>
-    </div>
-    <div id="map-panel" hidden>
-     <div id="map" role="region" aria-label="Студия на карте OpenStreetMap"></div>
-     <div id="map-note" role="status" hidden>Карта не загрузилась. <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=43.093119&amp;mlon=131.903033#map=17/43.093119/131.903033">Открыть адрес на OpenStreetMap</a></div>
-    </div>
+    <a href="https://2gis.ru/vladivostok/firm/70000001067123876" class="btn primary" rel="noopener noreferrer" target="_blank">Открыть в 2ГИС <svg class="icon " aria-hidden="true"><use href="#go"/></svg></a>
+    <details class="directions">
+     <summary>Как найти вход <svg class="icon " aria-hidden="true"><use href="#caret"/></svg></summary>
+     <div class="entry-info">
+      <p>От остановки «Радиоприбор» около 200&nbsp;м. Рядом есть бесплатная парковка.</p>
+      <p>Войдите в белую дверь под козырьком. Справа от&nbsp;неё зелёная табличка с&nbsp;надписью Life&nbsp;Balance.</p>
+      <div id="entry">
+    <a class="photo" href="img/building.webp" data-label="Здание со стороны парковки" aria-label="Увеличить фото. Здание со стороны парковки">
+     <img loading="lazy" decoding="async" src="img/building.webp" alt="Кирпичное здание со стороны парковки" width="700" height="1064">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+    <a class="photo" href="img/entrance.webp" data-label="Вход под козырьком" aria-label="Увеличить фото. Вход под козырьком">
+     <img loading="lazy" decoding="async" src="img/entrance.webp" alt="Белая дверь с зелёной табличкой справа" width="700" height="798">
+     <span><svg class="icon " aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+      </div>
+     </div>
+    </details>
    </div>
   </div>
  </div>
-</section></main>
+</section>
+<a class="signature wrap" href="#top" aria-label="Life Balance, в начало">
+ <img src="img/jump.svg" alt="" width="136" height="204">
+ <span>Life <b>Balance</b><small>Студия фитнеса</small></span>
+</a>
+</main>
+<dialog id="viewer" aria-label="Просмотр фотографий">
+ <button class="circle dismiss" type="button" aria-label="Закрыть фото" autofocus><svg class="icon " aria-hidden="true"><use href="#x"/></svg></button>
+ <div class="viewer-frame"></div>
+ <div class="viewer-controls">
+   <div role="status" aria-atomic="true"><span class="position"></span><span class="description"></span></div>
+   <button type="button" class="circle" aria-label="Назад, фотография" data-step="-1"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button type="button" class="circle" aria-label="Вперёд, фотография" data-step="1"><svg class="icon " aria-hidden="true"><use href="#arrow"/></svg></button>
+ </div>
+</dialog>
 <footer>
  <div class="wrap foot">
-  <a class="logo" href="#top" aria-label="Life Balance, в начало"><img src="img/jump.svg" alt="" width="41" height="61"><span>Life Balance<small>Студия фитнеса</small></span></a>
   <span>© 2026 Life Balance</span>
   <a href="politika.html">Политика конфиденциальности</a>
   <a class="dev" href="https://aresagency.ru" target="_blank" rel="noopener">Разработка сайта</a>
