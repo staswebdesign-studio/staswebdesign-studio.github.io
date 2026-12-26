@@ -2,8 +2,8 @@
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const masthead = document.querySelector('.masthead');
-const navLinks = Array.from(masthead.querySelectorAll('nav a'), link => ({
-  link, section: document.querySelector(link.hash)
+const navLinks = Array.from(masthead.querySelectorAll('nav a[href^="#"],nav a[data-section]'), link => ({
+  link, section: document.querySelector(link.hash || '#' + link.dataset.section)
 })).reverse();
 
 // Measure on layout changes only. Pinning the bar never resizes the page.
@@ -45,7 +45,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
       target.classList.remove('waiting');
     }
   }, {rootMargin:'0px 0px 36px'});
-  const targets = '.sectionhead, .frame, .samples, .options, .terms, #booking, .quotes, .review-controls, .address, .map-shell, .signature, .footer-row, .privacy > *';
+  const targets = '.sectionhead, .frame, .picks, .terms, #booking, .quotes, .review-controls, .address, .map-shell, .signature, .footer-row, .privacy > *';
   const below = [...document.querySelectorAll(targets)].filter(el => el.getBoundingClientRect().top >= innerHeight);
   for (const el of below) {
     el.classList.add('reveal', 'waiting');
@@ -90,7 +90,7 @@ addEventListener('wheel', event => {
   const {deltaMode, deltaX, deltaY, target} = event;
   if (reduced.matches || !event.cancelable || event.defaultPrevented || !deltaY ||
       Math.abs(deltaX) >= Math.abs(deltaY) || event.ctrlKey || event.metaKey || event.shiftKey ||
-      target.closest('dialog, .popup, select, textarea') || document.querySelector('dialog[open]')) {
+      target.closest('dialog, .popup, .category-list, select, textarea') || document.querySelector('dialog[open]')) {
     stopScroll();
     return;
   }
