@@ -1,40 +1,30 @@
 'use strict';
 const one = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const nav = one('#navigation');
 const menuButton = one('[data-ares-menu]');
 const viewer = one('#viewer');
 
-function reveal(element, distance = 12) {
-  if (!reduced.matches && !document.activeElement?.matches(':focus-visible') && element.animate) {
-    element.animate([
-      { opacity: .4, transform: 'translateY(' + distance + 'px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' });
-  }
-}
-
-let returnPoint = 0;
-let trigger;
 function showPanel(panel, from) {
   if (panel.open) return;
-  trigger = from;
-  returnPoint = window.scrollY;
-  document.body.style.setProperty('--locked', -returnPoint + 'px');
   panel.showModal();
   if (panel === nav) menuButton.setAttribute('aria-expanded', 'true');
   panel.scrollTop = 0;
-  reveal(panel.firstElementChild, panel === nav ? -18 : 12);
+  panel.returnFocus = from;
 }
 
-function hidePanel(panel) {
-  if (!panel.open) return;
+async function hidePanel(panel, hash) {
+  if (!panel.open || panel.classList.contains('leaving')) return;
+  panel.classList.add('leaving');
+  if (!reduced.matches) await Promise.allSettled(panel.getAnimations().map(a => a.finished));
   panel.close();
+  panel.classList.remove('leaving');
   if (panel === nav) menuButton.setAttribute('aria-expanded', 'false');
-  document.body.style.removeProperty('--locked');
-  window.scrollTo({ top: returnPoint, behavior: 'instant' });
-  trigger?.focus({ preventScroll: true });
+  if (!hash) panel.returnFocus.focus({preventScroll: true});
+  if (hash) {
+    if (location.hash !== hash) location.hash = hash;
+    else document.querySelector(hash).scrollIntoView();
+  }
 }
 
 menuButton.addEventListener('click', () => showPanel(nav, menuButton));
@@ -45,7 +35,9 @@ for (const panel of [nav, viewer]) {
     hidePanel(panel);
   });
   panel.addEventListener('click', event => {
-    if (event.target.closest('a') || event.target === panel || event.target.matches('.lightbox')) hidePanel(panel);
+    const link = event.target.closest('a');
+    if (link?.hash) event.preventDefault();
+    if (link || event.target === panel || event.target.matches('.lightbox')) hidePanel(panel, link?.hash);
   });
 }
 
@@ -60,6 +52,10 @@ function carousel(root, items, update) {
       item.setAttribute('aria-hidden', String(n !== index));
     });
     update(index);
+    if (!reduced.matches) {
+      const caption = one('.position b, .photo-tools [aria-live]', root);
+      caption.animate([{opacity:.3, translate:'0 5px'}, {opacity:1, translate:'none'}], {duration:280});
+    }
   }
   for (const button of all('[data-step]', root)) {
     button.addEventListener('click', () => show(index + Number(button.dataset.step)));
@@ -111,15 +107,38 @@ frames.forEach((frame, index) => {
 
 const groups = all('.courses details');
 const samples = all('.sample');
+// Let both rows move together. Snapshot the current height to allow rapid reversals.
+function toggleCourse(group, expand) {
+  const start = group.offsetHeight;
+  group.getAnimations().forEach(a => a.cancel());
+  group.classList.toggle('folding', !expand);
+  group.open = true;
+  const copy = one('.detail-copy', group);
+  copy.inert = !expand;
+  const end = expand ? group.offsetHeight : one('summary', group).offsetHeight + 1;
+  function finish() {
+    group.open = expand;
+    group.classList.remove('folding');
+  }
+  if (reduced.matches) return finish();
+  const movement = group.animate([{height: start+'px'}, {height: end+'px'}],
+    {duration: 360, easing:'cubic-bezier(.25,.75,.2,1)'});
+  movement.onfinish = finish;
+}
+
 groups.forEach((group, index) => {
-  group.addEventListener('toggle', () => {
-    if (!group.open) return;
+  group.removeAttribute('name');
+  one('summary', group).addEventListener('click', event => {
+    event.preventDefault();
+    const expand = !group.open || group.classList.contains('folding');
     groups.forEach((other, n) => {
-      if (n !== index) other.open = false;
-      samples[n].classList.toggle('active', n === index);
-      samples[n].setAttribute('aria-hidden', String(n !== index));
+      if (group === other) toggleCourse(group, expand);
+      else if (other.open && !other.classList.contains('folding')) toggleCourse(other, false);
+      if (expand) {
+        samples[n].classList.toggle('active', n === index);
+        samples[n].setAttribute('aria-hidden', String(n !== index));
+      }
     });
-    reveal(one('.detail-copy', group), -5);
   });
 });
 
@@ -131,7 +150,7 @@ const place = one('#place');
 const guests = one('#guests');
 const warning = one('#booking-warning');
 const extra = one('#extra');
-const dateDisplay = one('#date-display');
+const pickers = new Map();
 const ruDate = new Intl.DateTimeFormat('ru-RU', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC'
 });
@@ -140,14 +159,22 @@ for (const link of all('[data-choice]')) {
   link.addEventListener('click', () => {
     course = link.dataset.choice;
     extra.hidden = false;
+    if (!reduced.matches) extra.animate([{opacity:0,translate:'0 -8px'}, {opacity:1,translate:'none'}], {duration:260});
     one('span', extra).textContent = 'Уточнить цены в разделе «' + course + '»';
   });
 }
-one('#remove').addEventListener('click', () => {
+one('#remove').addEventListener('click', async () => {
+  if (!reduced.matches) {
+    const height = extra.offsetHeight;
+    await extra.animate([
+      {opacity:1, height:height+'px', marginTop:'16px'},
+      {opacity:0, height:'0px', marginTop:'14px'}
+    ], {duration:260, easing:'ease-in-out'}).finished;
+  }
   course = '';
   extra.hidden = true;
   one('span', extra).textContent = '';
-  place.focus({ preventScroll: true });
+  pickers.get(place).trigger.focus({ preventScroll: true });
 });
 
 function localNow(now = new Date()) {
@@ -171,19 +198,18 @@ function refreshTimes() {
   const now = localNow();
   day.min = now.time >= '23:30' ? nextDay(now.date) : now.date;
   // Keep the calendar day independent of the visitor's time zone.
-  dateDisplay.textContent = day.valueAsDate ? ruDate.format(day.valueAsDate) : '';
+  if (!day.value || day.value < day.min) {
+    day.value = day.min;
+    if (now.time >= '23:30') time.value = '00:00';
+  }
   const slots = Array.from(time.options);
   for (const slot of slots) slot.disabled = !available(slot.value, day.value, now);
   if (!slots.some(slot => !slot.disabled && slot.selected)) {
     time.value = slots.find(slot => !slot.disabled)?.value || '';
   }
+  pickers.forEach(picker => picker.sync());
   time.setCustomValidity('');
   warning.textContent = '';
-}
-if (!day.value) {
-  const now = localNow();
-  day.value = now.time >= '23:30' ? nextDay(now.date) : now.date;
-  if (now.time >= '23:30') time.value = '00:00';
 }
 refreshTimes();
 day.addEventListener('input', refreshTimes);
@@ -197,7 +223,7 @@ form.addEventListener('submit', event => {
     event.preventDefault();
     refreshTimes();
     warning.textContent = 'Это время уже прошло. Проверьте дату и выберите время ещё раз.';
-    day.focus();
+    pickers.get(day).trigger.focus();
   }
 });
 
@@ -217,67 +243,265 @@ form.addEventListener('formdata', event => {
   data.set('text', draft(day.value, time.value, guests.value, place.value, course));
 });
 
-// Load Leaflet and map tiles only after a visitor explicitly requests the map.
-const loadMap = one('#load-map');
-const mapBox = one('#map');
-const cover = one('.map-cover');
-const mapStatus = one('#map-feedback');
-function leaflet() {
-  if (window.L) return Promise.resolve();
-  const css = document.createElement('link');
-  css.rel = 'stylesheet';
-  css.href = 'js/leaflet.css';
-  const js = document.createElement('script');
-  js.src = 'js/leaflet.js';
-  return Promise.all([css, js].map(file => new Promise((resolve, reject) => {
-    file.onload = resolve;
-    file.onerror = reject;
-    document.head.append(file);
-  })));
-}
-loadMap.addEventListener('click', async () => {
-  loadMap.disabled = true;
-  mapStatus.textContent = 'Открываем карту…';
-  let map;
-  let timer;
-  let done = false;
-  function fallback() {
-    if (done) return;
-    done = true;
-    clearTimeout(timer);
-    if (map) map.remove();
-    mapBox.hidden = true;
-    cover.hidden = false;
-    loadMap.disabled = false;
-    mapStatus.textContent = 'Карта недоступна. Откройте адрес в 2ГИС.';
-    loadMap.focus({preventScroll:true});
+// Keep the native controls as the single source for validity and the WhatsApp draft.
+let openPicker;
+const isoDate = date => date.toISOString().slice(0, 10);
+const monthTitle = new Intl.DateTimeFormat('ru-RU', {month:'long', year:'numeric', timeZone:'UTC'});
+const dateLabel = new Intl.DateTimeFormat('ru-RU', {dateStyle:'full', timeZone:'UTC'});
+
+function renderCalendar(picker, date) {
+  const {popup, choose} = picker;
+  const y = date.getUTCFullYear();
+  const m = date.getUTCMonth();
+  const first = new Date(Date.UTC(y, m, 1));
+  const last = new Date(Date.UTC(y, m + 1, 0));
+  const offset = (first.getUTCDay() + 6) % 7;
+  const weekday = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  const today = localNow().date;
+  popup.innerHTML = `
+    <div class="month">
+      <button type="button" aria-label="Предыдущий месяц" data-month="-1">${one('.i-left').outerHTML}</button>
+      <strong aria-live="polite">${monthTitle.format(first).replace(/\sг\.$/, '')}</strong>
+      <button type="button" aria-label="Следующий месяц" data-month="1">${one('.i-right').outerHTML}</button>
+    </div>
+    <div class="days">${weekday.map(s => '<span>'+s+'</span>').join('')}</div>`;
+  const grid = one('.days', popup);
+  for (let d = 1; d <= last.getUTCDate(); d++) {
+    const value = new Date(Date.UTC(y, m, d));
+    const iso = isoDate(value);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = d;
+    button.dataset.day = iso;
+    button.setAttribute('aria-label', dateLabel.format(value));
+    button.setAttribute('aria-pressed', String(iso === day.value));
+    if (iso === today) button.setAttribute('aria-current', 'date');
+    if (d === 1) button.style.gridColumnStart = offset + 1;
+    button.disabled = iso < day.min;
+    button.tabIndex = iso === isoDate(date) ? 0 : -1;
+    button.onclick = () => choose(iso);
+    grid.append(button);
   }
-  try {
-    await leaflet();
-    const point = [50.593473, 137.055029];
-    mapBox.hidden = false;
-    map = L.map(mapBox, { scrollWheelZoom: false, dragging: !L.Browser.touch, attributionControl: true }).setView(point, 17);
-    map.attributionControl.setPrefix(false);
-    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
-      minZoom: 13, maxZoom: 19
+  for (const button of all('[data-month]', popup)) {
+    const step = Number(button.dataset.month);
+    button.disabled = step < 0 && isoDate(first) <= day.min;
+    button.onclick = () => {
+      const target = new Date(Date.UTC(y, m + step, 1));
+      renderCalendar(picker, target < new Date(day.min) ? new Date(day.min) : target);
+      const next = one('[data-month="'+step+'"]', popup);
+      (next.disabled ? one('[tabindex="0"]', popup) : next).focus({preventScroll:true});
+      picker.position();
+    };
+  }
+  if (!reduced.matches) grid.animate([{opacity:.35}, {opacity:1}], {duration:230});
+}
+
+function renderList({popup, control, choose}) {
+  popup.replaceChildren();
+  for (const option of control.options) {
+    if (option.disabled) continue;
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.setAttribute('role', 'option');
+    item.setAttribute('aria-selected', String(option.selected));
+    item.tabIndex = option.selected ? 0 : -1;
+    item.textContent = option.textContent;
+    item.onclick = () => choose(option.value);
+    popup.append(item);
+  }
+}
+
+function makePicker(control) {
+  const field = control.parentElement;
+  const label = one('label', field);
+  const isDate = control === day;
+  const trigger = document.createElement('button');
+  const popup = document.createElement('div');
+  const value = document.createElement('span');
+  value.id = control.id + '-value';
+  trigger.type = 'button';
+  trigger.id = control.id + '-trigger';
+  trigger.className = 'picker-trigger';
+  trigger.append(value);
+  if (isDate) trigger.append(one('.i-date').cloneNode(true));
+  popup.id = control.id + '-options';
+  popup.className = isDate ? 'popup calendar' : 'popup choices';
+  popup.setAttribute('role', isDate ? 'dialog' : 'listbox');
+  popup.setAttribute('aria-labelledby', label.id);
+  trigger.setAttribute('aria-labelledby', label.id+' '+value.id);
+  trigger.setAttribute('aria-controls', popup.id);
+  trigger.setAttribute('aria-haspopup', popup.getAttribute('role'));
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-describedby', 'booking-warning');
+  control.hidden = true;
+  label.htmlFor = trigger.id;
+  popup.hidden = true;
+  field.append(trigger, popup);
+  const picker = {trigger, popup, control, field, sync, choose, close, position};
+  pickers.set(control, picker);
+
+  function sync() {
+    const text = isDate ? ruDate.format(control.valueAsDate) : control.selectedOptions[0]?.textContent;
+    if (text === value.textContent) return;
+    value.textContent = text;
+    if (!reduced.matches) value.animate([{opacity:.25,translate:'0 4px'}, {opacity:1,translate:'none'}], {duration:220});
+  }
+  function choose(selected) {
+    control.value = selected;
+    control.dispatchEvent(new Event('change', {bubbles:true}));
+    close(true);
+  }
+  function close(restore = false) {
+    popup.classList.remove('expanded');
+    popup.inert = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    openPicker = null;
+    Promise.allSettled(popup.getAnimations().map(a => a.finished)).then(() => {
+      if (popup.inert) popup.hidden = true;
     });
-    let rendered = 0;
-    tiles.on('tileload', () => rendered++);
-    tiles.once('load', () => {
-      if (done) return;
-      if (!rendered) { fallback(); return; }
-      done = true;
-      clearTimeout(timer);
-      mapStatus.textContent = '';
-      cover.hidden = true;
-      mapBox.focus({preventScroll:true});
-    });
-    timer = setTimeout(fallback, 9000);
-    tiles.addTo(map);
-    const icon = L.divIcon({ html: '<img width="36" height="36" src="favicon.svg" alt="">',
-      iconSize: [50,50], className: 'our-marker' });
-    L.marker(point, {icon, title:'Bunker, Лазо, 23'}).addTo(map)
-      .bindTooltip('Bunker · Лазо, 23',{permanent:true,direction:'top',offset:[0,-26]}).openTooltip();
-  } catch { fallback(); }
+    if (restore) trigger.focus({preventScroll:true});
+  }
+  function position() {
+    const anchor = trigger.getBoundingClientRect();
+    const top = masthead.firstElementChild.offsetHeight + 10;
+    const bottom = innerHeight - 10;
+    const above = anchor.top - top - 8;
+    const below = bottom - anchor.bottom - 8;
+    popup.style.maxHeight = 'none';
+    const height = Math.min(popup.scrollHeight + 2, isDate ? 400 : 254, bottom - top);
+    const up = below < height && above > below;
+    popup.classList.toggle('above', up);
+    popup.style.maxHeight = height + 'px';
+    const y = up ? anchor.top - height - 8 : anchor.bottom + 8;
+    popup.style.top = Math.round(Math.max(top, Math.min(y, bottom - height)) - field.getBoundingClientRect().top) + 'px';
+    const left = isDate && innerWidth <= 480 ? (innerWidth - popup.offsetWidth) / 2 :
+      Math.max(10, Math.min(anchor.left, document.documentElement.clientWidth - popup.offsetWidth - 12));
+    popup.style.left = Math.round(left - anchor.left) + 'px';
+  }
+  function show() {
+    openPicker?.close();
+    refreshTimes();
+    popup.hidden = false;
+    if (isDate) renderCalendar(picker, control.valueAsDate);
+    else renderList(picker);
+    openPicker = picker;
+    position();
+    trigger.setAttribute('aria-expanded','true');
+    popup.inert = false;
+    popup.classList.add('expanded');
+    const selected = one('[tabindex="0"]', popup);
+    selected?.focus({preventScroll:true});
+    popup.scrollTop = selected && !isDate ? selected.offsetTop - popup.clientHeight/2 : 0;
+  }
+  control.addEventListener('change', sync);
+  trigger.addEventListener('click', () => openPicker === picker ? close() : show());
+  trigger.addEventListener('keydown', event => {
+    if (['ArrowUp','ArrowDown'].includes(event.key)) {
+      event.preventDefault();
+      show();
+    }
+  });
+  popup.addEventListener('keydown', event => {
+    const key = event.key;
+    if (key === 'Escape') {
+      event.preventDefault();
+      close(true);
+      return;
+    }
+    const moves = {ArrowUp:isDate ? -7 : -1, ArrowDown:isDate ? 7 : 1, ArrowRight:1, ArrowLeft:-1};
+    if (!(key in moves) && key !== 'Home' && key !== 'End') return;
+    const items = all('button:not(:disabled, [data-month])', popup);
+    const current = items.indexOf(event.target);
+    if (current < 0) return;
+    event.preventDefault();
+    const index = key === 'Home' ? 0 : key === 'End' ? items.length - 1 : current + moves[key];
+    let next = items[index];
+    if (!next && isDate) {
+      const date = new Date(event.target.dataset.day);
+      date.setUTCDate(date.getUTCDate() + moves[key]);
+      if (isoDate(date) < day.min) return;
+      renderCalendar(picker, date);
+      position();
+      next = one('[tabindex="0"]', popup);
+    }
+    if (!next) return;
+    event.target.tabIndex = -1;
+    next.tabIndex = 0;
+    next.focus({preventScroll:true});
+    if (next.offsetTop < popup.scrollTop || next.offsetTop + next.offsetHeight > popup.scrollTop + popup.clientHeight) {
+      popup.scrollTop = next.offsetTop - popup.clientHeight / 2;
+    }
+  });
+  sync();
+  popup.inert = true;
+}
+[day, time, place].forEach(makePicker);
+for (const type of ['pointerdown', 'focusin']) {
+  document.addEventListener(type, event => {
+    if (openPicker && !openPicker.field.contains(event.target)) openPicker.close();
+  });
+}
+addEventListener('resize', () => openPicker?.position());
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') openPicker?.close(true);
 });
+form.addEventListener('submit', () => openPicker?.close());
+
+// Reviews use native horizontal scrolling and snap points, including for touch.
+const track = one('.quotes');
+const cards = all('figure', track);
+const arrows = all('[data-move]');
+const progress = one('.review-progress i');
+
+function updateReviews() {
+  const step = cards[1].offsetLeft - cards[0].offsetLeft;
+  const count = Math.round(track.clientWidth / step);
+  const index = Math.max(0, Math.min(cards.length - count, Math.round(track.scrollLeft / step)));
+  const end = track.scrollWidth - track.clientWidth;
+  arrows[0].disabled = track.scrollLeft < 2;
+  arrows[1].disabled = track.scrollLeft >= end - 2;
+  progress.style.width = (count / cards.length * 100) + '%';
+  progress.style.transform = 'translateX(' + (100 * index / count) + '%)';
+  const status = one('#review-status');
+  const message = (count > 1 ? 'Отзывы с ' + (index+1) + ' по ' + (index+count) : 'Отзыв ' + (index+1)) + ' из ' + cards.length;
+  if (status.textContent !== message) status.textContent = message;
+}
+function moveReviews(delta) {
+  const step = cards[1].offsetLeft - cards[0].offsetLeft;
+  track.scrollTo({left: (Math.round(track.scrollLeft / step) + delta) * step, behavior:reduced.matches ? 'instant' : 'smooth'});
+}
+arrows.forEach(button => button.onclick = () => moveReviews(Number(button.dataset.move)));
+track.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  moveReviews(event.key === 'ArrowLeft' ? -1 : 1);
+});
+track.addEventListener('scroll', updateReviews, {passive:true});
+addEventListener('resize', updateReviews);
+updateReviews();
+
+// Local OSM extract, projected at zoom 16. No tile requests or geolocation.
+function showMap() {
+  const point = [50.593473, 137.055029];
+  const map = L.map('map', {
+    minZoom:16, maxZoom:18, zoomSnap:.5, zoomDelta:.5,
+    zoomControl:false, scrollWheelZoom:false, dragging:!L.Browser.touch,
+    maxBoundsViscosity:1, zoomAnimation:!reduced.matches, fadeAnimation:!reduced.matches
+  }).setView(point, 16);
+  const center = map.project(point, 16);
+  const bounds = L.latLngBounds(map.unproject(center.subtract([640,532]), 16),
+    map.unproject(center.add([640,532]), 16));
+  map.setMaxBounds(bounds);
+  map.attributionControl.setPrefix(false);
+  L.imageOverlay('img/lazo.svg', bounds, {
+    alt:'Улица Лазо между Московским проспектом и проспектом Победы',
+    attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
+  }).addTo(map);
+  L.control.zoom({position:'bottomright', zoomInTitle:'Приблизить', zoomOutTitle:'Отдалить'}).addTo(map);
+  const icon = L.divIcon({
+    html:'<a target="_blank" rel="noopener noreferrer" aria-label="Bunker, Лазо, 23 в 2ГИС" href="https://2gis.ru/firm/70000001080662349"><img width="32" height="32" src="favicon.svg" alt=""><span>Bunker<small>Лазо, 23</small></span></a>',
+    iconAnchor:[63,65], iconSize:[126,54], className:'our-marker'
+  });
+  L.marker(point, {icon, keyboard:false,interactive:false}).addTo(map);
+}
+if (window.L) showMap();
