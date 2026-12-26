@@ -4,7 +4,6 @@ const all = (selector, root = document) => Array.from(root.querySelectorAll(sele
 const nav = one('#navigation');
 const menuButton = one('[data-ares-menu]');
 const viewer = one('#viewer');
-const pricebook = one('#pricebook');
 
 function showPanel(panel, from) {
   if (panel.open) return;
@@ -27,7 +26,7 @@ async function hidePanel(panel, hash) {
 }
 
 menuButton.addEventListener('click', () => showPanel(nav, menuButton));
-for (const panel of [nav, viewer, pricebook]) {
+for (const panel of [nav, viewer]) {
   one('[data-ares-close]', panel).addEventListener('click', () => hidePanel(panel));
   panel.addEventListener('cancel', event => {
     event.preventDefault();
@@ -103,128 +102,6 @@ frames.forEach((frame, index) => {
     showPanel(viewer, frame);
   });
 });
-
-// Keep the current height on rapid reversals.
-function toggleCourse(group, expand) {
-  const start = group.getBoundingClientRect().height;
-  group.getAnimations().forEach(a => a.cancel());
-  group.classList.toggle('folding', !expand);
-  group.open = true;
-  one('.detail-copy', group).inert = !expand;
-  const end = expand ? group.getBoundingClientRect().height :
-    one('summary', group).getBoundingClientRect().height + parseFloat(getComputedStyle(group).borderBottomWidth);
-  function finish() {
-    group.open = expand;
-    group.classList.remove('folding');
-  }
-  if (reduced.matches || Math.abs(end - start) < .5) return finish();
-  const movement = group.animate([{height:start+'px'}, {height:end+'px'}], {
-    duration:380, easing:'cubic-bezier(.33,.06,.2,1)', fill:'both'
-  });
-  movement.onfinish = () => {
-    finish();
-    movement.cancel();
-  };
-}
-
-const chapters = all('.menu-chapter', pricebook);
-const preview = one('.highlights');
-const photos = all('.sample');
-const openPrices = one('#show-prices');
-const listBody = one('.menu-body', pricebook);
-const search = one('#find-dish');
-const result = one('.matches', pricebook);
-const shelves = all('.options .menu-switch button');
-const filters = all('.menu-switch button', pricebook);
-let featured = 0;
-let section = 0;
-
-function press(buttons, index) {
-  buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-}
-function appear(element) {
-  if (reduced.matches) return;
-  element.getAnimations().forEach(a => a.cancel());
-  element.animate([{opacity:.3, translate:'0 5px'}, {opacity:1, translate:'none'}],
-    {duration:280, easing:'cubic-bezier(.22,.75,.2,1)'});
-}
-function feature(index) {
-  featured = index;
-  press(shelves, index);
-  photos.forEach((photo, n) => {
-    photo.classList.toggle('active', n === index);
-    photo.setAttribute('aria-hidden', String(n !== index));
-  });
-  const selected = all('[data-pick]', chapters[index]).sort((a,b) => a.dataset.pick - b.dataset.pick);
-  preview.replaceChildren(...selected.map(row => {
-    const item = row.cloneNode(true);
-    one('p', item)?.remove();
-    item.removeAttribute('data-pick');
-    return item;
-  }));
-}
-feature(0);
-shelves.forEach((button, i) => button.addEventListener('click', () => {
-  if (i === featured) return;
-  feature(i);
-  appear(preview);
-}));
-
-function normalize(text) {
-  return text.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g, ' ').trim();
-}
-const categories = all('details', pricebook).map(group => {
-  const heading = one('summary', group);
-  heading.addEventListener('click', event => {
-    event.preventDefault();
-    toggleCourse(group, !group.open || group.classList.contains('folding'));
-  });
-  const rows = all('li', group).map(row => ({
-    row, key:normalize([heading.textContent, one('div', row).firstChild.nodeValue, one('p', row)?.textContent].join(' '))
-  }));
-  return {group, rows};
-});
-
-function displayMenu() {
-  const query = normalize(search.value);
-  const words = query.split(' ');
-  press(filters, query ? -1 : section);
-  let matches = 0;
-  for (const {group, rows} of categories) {
-    group.getAnimations().forEach(a => a.cancel());
-    group.classList.remove('folding');
-    let count = 0;
-    for (const {row, key} of rows) {
-      row.hidden = !!query && !words.every(word => key.includes(word));
-      if (!row.hidden) count++;
-    }
-    matches += count;
-    group.hidden = !count;
-    group.open = !!query && count > 0;
-    one('.detail-copy', group).inert = !group.open;
-  }
-  chapters.forEach((chapter, i) => {
-    chapter.hidden = query ? !one('details:not([hidden])', chapter) : section !== i;
-  });
-  result.textContent = !query ? '' : matches ? 'Найдено позиций — ' + matches : 'Ничего не нашли. Попробуйте другое название.';
-  listBody.scrollTop = 0;
-}
-function selectSection(i) {
-  section = i;
-  search.value = '';
-  displayMenu();
-}
-filters.forEach((button, i) => button.addEventListener('click', () => {
-  if (!search.value && section === i) return;
-  selectSection(i);
-  appear(listBody);
-}));
-openPrices.addEventListener('click', () => {
-  selectSection(featured);
-  showPanel(pricebook, openPrices);
-});
-search.addEventListener('input', displayMenu);
-
 
 // Draft for the table reservation. No remote calls until the visitor navigates.
 const form = one('#booking');
