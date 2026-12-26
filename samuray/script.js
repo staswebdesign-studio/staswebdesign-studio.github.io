@@ -303,25 +303,42 @@ $$('.controls button').forEach(btn=>btn.onclick=()=>{
  const step=rail.children[1].offsetLeft-rail.children[0].offsetLeft;
  rail.scrollBy({left:btn.classList.contains('prev')?-step:step,behavior:reduced.matches||keyboard?'instant':'smooth'});
 });
-const map=$('.map'),toggle=$('.map-toggle');
-toggle.onclick=()=>{
- map.hidden=!map.hidden;
- toggle.setAttribute('aria-expanded',String(!map.hidden));
- toggle.querySelector('span').textContent=map.hidden?'Показать на карте':'Фото входа';
- if(!map.hidden&&!map.children.length){
-  map.innerHTML='<a class="marker" href="https://www.openstreetmap.org/?mlat=46.90769&amp;mlon=142.713025#map=16/46.90769/142.713025" target="_blank" rel="noopener">Самурай ↗</a>';
-  const frame=document.createElement('iframe');
-  frame.title='Карта OpenStreetMap, улица Фархутдинова';
-  frame.src='https://www.openstreetmap.org/export/embed.html?bbox=142.701025%2C46.89949%2C142.725025%2C46.91589&layer=mapnik&marker=46.90769%2C142.713025';
-  if(navigator.onLine)map.prepend(frame);
-  else {
-   const offline=document.createElement('p');
-   offline.textContent='Для карты нужен интернет. Наш адрес: Южно-Сахалинск, ул. им. И. П. Фархутдинова, 54 ст1.';
-   map.prepend(offline);
-   window.addEventListener('online',()=>offline.replaceWith(frame),{once:true});
-  }
- }
-};
+function setupMap(){
+  if (!window.L) return;
+  const link = $('.map-link');
+  const position = [46.90769, 142.713025];
+  const map = L.map('map', {
+    scrollWheelZoom: false,
+    dragging: !L.Browser.mobile,
+    zoomControl: false,
+    fadeAnimation: !reduced.matches
+  }).setView(position, 16);
+
+  map.attributionControl.setPrefix(false);
+  L.control.zoom({zoomInTitle:'Приблизить', zoomOutTitle:'Отдалить'}).addTo(map);
+  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  tiles.on('tileload', () => { link.hidden = true; });
+  tiles.on('load', () => { link.hidden = !!map.getContainer().querySelector('.leaflet-tile-loaded'); });
+  window.addEventListener('online', () => tiles.redraw());
+
+  const marker = document.createElement('a');
+  marker.href = link.href;
+  marker.target = '_blank';
+  marker.rel = 'noopener';
+  marker.className = 'map-sign';
+  marker.setAttribute('aria-label','Самурай, ул. Фархутдинова, 54 ст1. Открыть в OpenStreetMap');
+  marker.innerHTML = '<img src="img/mark.svg" width="120" height="42" alt="Самурай">';
+  L.marker(position, {
+    icon: L.divIcon({className:'map-pin', html:marker, iconSize:[132,54], iconAnchor:[66,66]}),
+    keyboard: false,
+    interactive: false
+  }).addTo(map);
+  new ResizeObserver(() => map.invalidateSize({animate:false})).observe(map.getContainer());
+}
+setupMap();
 
 const entrances=new IntersectionObserver(entries=>{
  for(const entry of entries){
