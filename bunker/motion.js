@@ -4,73 +4,137 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const masthead = document.querySelector('.masthead');
 const navLinks = Array.from(masthead.querySelectorAll('nav a'), link => ({
   link, section: document.querySelector(link.hash)
-}));
+})).reverse();
 
-let activeLink;
+// Measure on layout changes only. Pinning the bar never resizes the page.
+let activeLink, pinned, limit, inset;
 function updateHeader() {
-  masthead.classList.toggle('pinned', scrollY > 12);
-  const threshold = Math.max(masthead.firstElementChild.offsetHeight + 32, innerHeight * .34);
-  const current = navLinks.filter(({section}) => section.getBoundingClientRect().top <= threshold).pop()?.link;
+  const y = scrollY;
+  if (pinned !== (y > 12)) {
+    pinned = y > 12;
+    masthead.classList.toggle('pinned', pinned);
+  }
+  const current = navLinks.find(item => y >= item.start)?.link;
   if (current === activeLink) return;
   activeLink?.removeAttribute('aria-current');
   current?.setAttribute('aria-current', 'location');
   activeLink = current;
 }
-updateHeader();
-addEventListener('scroll', updateHeader, {passive: true});
-addEventListener('resize', updateHeader);
+function measurePage() {
+  inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  limit = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  const threshold = Math.max(inset + 16, innerHeight * .34);
+  for (const item of navLinks) item.start = item.section.offsetTop - threshold;
+  updateHeader();
+}
+measurePage();
+addEventListener('scroll', updateHeader, {passive:true});
+addEventListener('resize', measurePage);
+if ('ResizeObserver' in window) {
+  const layout = new ResizeObserver(measurePage);
+  layout.observe(document.body);
+  for (const {section} of navLinks) layout.observe(section);
+}
 
-// Animate on entry only. All content remains visible without JS and on a jump to an anchor.
-if ('IntersectionObserver' in window) {
+// Stage only offscreen content. Start the fade just before it crosses the viewport.
+if (!reduced.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      if (reduced.matches || target.matches(':focus-within')) continue;
-      target.classList.add('enter');
-      target.addEventListener('animationend', () => target.classList.remove('enter'), {once: true});
+      target.classList.remove('waiting');
     }
-  }, {rootMargin: '0px 0px -4% 0px'});
+  }, {rootMargin:'0px 0px 36px'});
   const targets = '.sectionhead, .frame, .samples, .options, .terms, #booking, .quotes, .review-controls, .address, .map-shell, .signature, .footer-row, .privacy > *';
-  for (const el of document.querySelectorAll(targets)) observer.observe(el);
+  const below = [...document.querySelectorAll(targets)].filter(el => el.getBoundingClientRect().top >= innerHeight);
+  for (const el of below) {
+    el.classList.add('reveal', 'waiting');
+    observer.observe(el);
+  }
+  reduced.addEventListener('change', () => {
+    observer.disconnect();
+    for (const el of below) el.classList.remove('waiting');
+  }, {once:true});
 }
 
-// Ease coarse wheel notches only. Leave touch, precision scrolling and nested lists to the browser.
-let frame, destination, lastTick;
-function stopWheel() {
+// One scroll writer for wheel and in-page links. Native gestures can interrupt either.
+let frame = 0;
+let wheel;
+function stopScroll() {
   cancelAnimationFrame(frame);
   frame = 0;
+  wheel = null;
 }
-function easeWheel(now) {
-  const dt = Math.max(1, Math.min(64, now - lastTick));
-  lastTick = now;
-  destination = Math.min(destination, document.documentElement.scrollHeight - innerHeight);
-  const gap = destination - scrollY;
-  const done = Math.abs(gap) < 2;
-  const step = Math.sign(gap) * Math.max(1, Math.abs(gap) * (1 - Math.exp(-dt / 88)));
-  scrollTo({top: done ? destination : scrollY + step, behavior: 'instant'});
-  frame = done ? 0 : requestAnimationFrame(easeWheel);
+for (const type of ['pointerdown', 'touchstart', 'keydown', 'hashchange', 'popstate', 'resize', 'pagehide']) {
+  addEventListener(type, stopScroll, {passive:true});
+}
+reduced.addEventListener('change', stopScroll);
+
+function glide(now) {
+  const s = wheel;
+  // Critically damped motion. Keep subpixels and velocity across every notch.
+  const dt = Math.min(40, Math.max(0, now - s.last)) / 94;
+  s.last = now;
+  s.goal = Math.min(s.goal, limit);
+  const gap = s.goal - s.y;
+  const decay = Math.exp(-dt);
+  const change = (gap - s.speed) * dt;
+  s.y = s.goal - (gap + change) * decay;
+  s.speed = (s.speed + change) * decay;
+  const done = Math.abs(s.goal - s.y) < .45;
+  scrollTo({top:done ? s.goal : s.y, behavior:'instant'});
+  if (done) stopScroll();
+  else frame = requestAnimationFrame(glide);
 }
 addEventListener('wheel', event => {
-  const {deltaX, deltaY, deltaMode, target} = event;
-  if (reduced.matches || !event.cancelable || event.defaultPrevented || !deltaY || deltaX ||
-      event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]') || target.closest('.popup, input, select') ||
-      (deltaMode === 0 && (Math.abs(deltaY) < 80 || !Number.isInteger(deltaY)))) {
-    stopWheel();
+  const {deltaMode, deltaX, deltaY, target} = event;
+  if (reduced.matches || !event.cancelable || event.defaultPrevented || !deltaY ||
+      Math.abs(deltaX) >= Math.abs(deltaY) || event.ctrlKey || event.metaKey || event.shiftKey ||
+      target.closest('dialog, .popup, select, textarea') || document.querySelector('dialog[open]')) {
+    stopScroll();
     return;
   }
-  const amount = deltaY * (deltaMode === 1 ? 32 : deltaMode === 2 ? innerHeight : 1);
-  const origin = frame && (destination - scrollY) * amount > 0 ? destination : scrollY;
-  const limit = document.documentElement.scrollHeight - innerHeight;
-  destination = Math.min(limit, Math.max(0, origin + amount));
-  if (destination === scrollY) { stopWheel(); return; }
   event.preventDefault();
-  if (!frame) {
-    lastTick = performance.now();
-    frame = requestAnimationFrame(easeWheel);
+  if (!wheel || (wheel.goal - wheel.y) * deltaY < 0) {
+    stopScroll();
+    wheel = {goal:scrollY, y:scrollY, speed:0, last:performance.now()};
+    frame = requestAnimationFrame(glide);
   }
-}, {passive: false});
-for (const type of ['pointerdown', 'touchstart', 'keydown', 'hashchange', 'resize']) {
-  addEventListener(type, stopWheel, {passive: true});
+  const unit = deltaMode === 1 ? 32 : deltaMode === 2 ? innerHeight : 1;
+  wheel.goal = Math.max(0, Math.min(limit, wheel.goal + deltaY * unit));
+}, {passive:false});
+
+function goToSection(hash) {
+  const section = document.getElementById(hash.slice(1));
+  if (!section) return;
+  stopScroll();
+  measurePage();
+  const start = scrollY;
+  const end = Math.min(limit, Math.max(0, section.offsetTop - inset));
+  const distance = end - start;
+  const duration = Math.min(1260, 380 + Math.sqrt(Math.abs(distance)) * 12);
+  const began = performance.now();
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  function move(now) {
+    const t = reduced.matches || !distance ? 1 : Math.min(1, Math.max(0, (now - began) / duration));
+    scrollTo({top:start + distance * t * t * (3 - 2 * t), behavior:'instant'});
+    if (t < 1) {
+      frame = requestAnimationFrame(move);
+    } else {
+      frame = 0;
+      if (!section.hasAttribute('tabindex')) {
+        section.tabIndex = -1;
+        section.addEventListener('blur', () => section.removeAttribute('tabindex'), {once:true});
+      }
+      section.focus({preventScroll:true});
+    }
+  }
+  move(began);
 }
-reduced.addEventListener('change', stopWheel);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link?.hash || link.classList.contains('skip') || event.defaultPrevented || event.button ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  goToSection(link.hash);
+});
