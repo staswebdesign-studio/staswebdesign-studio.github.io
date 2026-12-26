@@ -7,6 +7,7 @@ const viewer = one('#viewer');
 
 function showPanel(panel, from) {
   if (panel.open) return;
+  stopScroll();
   panel.showModal();
   if (panel === nav) menuButton.setAttribute('aria-expanded', 'true');
   panel.scrollTop = 0;
@@ -21,10 +22,7 @@ async function hidePanel(panel, hash) {
   panel.classList.remove('leaving');
   if (panel === nav) menuButton.setAttribute('aria-expanded', 'false');
   if (!hash) panel.returnFocus.focus({preventScroll: true});
-  if (hash) {
-    if (location.hash !== hash) location.hash = hash;
-    else document.querySelector(hash).scrollIntoView();
-  }
+  else goToSection(hash);
 }
 
 menuButton.addEventListener('click', () => showPanel(nav, menuButton));
@@ -54,7 +52,7 @@ function carousel(root, items, update) {
     update(index);
     if (!reduced.matches) {
       const caption = one('.position b, .photo-tools [aria-live]', root);
-      caption.animate([{opacity:.3, translate:'0 5px'}, {opacity:1, translate:'none'}], {duration:280});
+      caption.animate([{opacity:.55}, {opacity:1}], {duration:240, easing:'ease-out'});
     }
   }
   for (const button of all('[data-step]', root)) {
@@ -109,21 +107,25 @@ const groups = all('.courses details');
 const samples = all('.sample');
 // Let both rows move together. Snapshot the current height to allow rapid reversals.
 function toggleCourse(group, expand) {
-  const start = group.offsetHeight;
+  const start = group.getBoundingClientRect().height;
   group.getAnimations().forEach(a => a.cancel());
   group.classList.toggle('folding', !expand);
   group.open = true;
-  const copy = one('.detail-copy', group);
-  copy.inert = !expand;
-  const end = expand ? group.offsetHeight : one('summary', group).offsetHeight + 1;
+  one('.detail-copy', group).inert = !expand;
+  const end = expand ? group.getBoundingClientRect().height :
+    one('summary', group).getBoundingClientRect().height + parseFloat(getComputedStyle(group).borderBottomWidth);
   function finish() {
     group.open = expand;
     group.classList.remove('folding');
   }
-  if (reduced.matches) return finish();
-  const movement = group.animate([{height: start+'px'}, {height: end+'px'}],
-    {duration: 360, easing:'cubic-bezier(.25,.75,.2,1)'});
-  movement.onfinish = finish;
+  if (reduced.matches || Math.abs(end - start) < .5) return finish();
+  const movement = group.animate([{height:start+'px'}, {height:end+'px'}], {
+    duration:380, easing:'cubic-bezier(.33,.06,.2,1)', fill:'both'
+  });
+  movement.onfinish = () => {
+    finish();
+    movement.cancel();
+  };
 }
 
 groups.forEach((group, index) => {
@@ -168,7 +170,7 @@ one('#remove').addEventListener('click', async () => {
     const height = extra.offsetHeight;
     await extra.animate([
       {opacity:1, height:height+'px', marginTop:'16px'},
-      {opacity:0, height:'0px', marginTop:'14px'}
+      {opacity:0, height:'0px', marginTop:innerWidth <= 760 ? '8px' : '14px'}
     ], {duration:260, easing:'ease-in-out'}).finished;
   }
   course = '';
@@ -293,7 +295,9 @@ function renderCalendar(picker, date) {
       picker.position();
     };
   }
-  if (!reduced.matches) grid.animate([{opacity:.35}, {opacity:1}], {duration:230});
+  if (!reduced.matches && popup.classList.contains('expanded')) {
+    grid.animate([{opacity:.35}, {opacity:1}], {duration:230});
+  }
 }
 
 function renderList({popup, control, choose}) {
@@ -343,8 +347,9 @@ function makePicker(control) {
   function sync() {
     const text = isDate ? ruDate.format(control.valueAsDate) : control.selectedOptions[0]?.textContent;
     if (text === value.textContent) return;
+    const changed = !!value.textContent;
     value.textContent = text;
-    if (!reduced.matches) value.animate([{opacity:.25,translate:'0 4px'}, {opacity:1,translate:'none'}], {duration:220});
+    if (changed && !reduced.matches) value.animate([{opacity:.48}, {opacity:1}], {duration:210});
   }
   function choose(selected) {
     control.value = selected;
@@ -363,7 +368,7 @@ function makePicker(control) {
   }
   function position() {
     const anchor = trigger.getBoundingClientRect();
-    const top = masthead.firstElementChild.offsetHeight + 10;
+    const top = inset - 6;
     const bottom = innerHeight - 10;
     const above = anchor.top - top - 8;
     const below = bottom - anchor.bottom - 8;
