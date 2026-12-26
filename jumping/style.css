@@ -13,6 +13,7 @@
   --gutter:clamp(20px,6vw,120px);
   --section-space:clamp(78px,8.2vw,132px);
   --head:92px;
+  --reveal:cubic-bezier(.19,.72,.22,1);
   --out:cubic-bezier(.23,1,.32,1);
   --soft:cubic-bezier(.32,.72,0,1);
   color-scheme:dark;
@@ -78,7 +79,7 @@ main > section[id] {scroll-margin-top:calc(24px - var(--section-space))}
 /* Photo and lettering share a single space above the strip. */
 .hero {position:relative;isolation:isolate;overflow:clip;--title:clamp(93px,9.05vw,139px);padding-top:env(safe-area-inset-top)}
 .slides {position:absolute;inset:0 0 0 max(28%,50% - 330px);z-index:-1;overflow:clip;touch-action:pan-y pinch-zoom;user-select:none}
-.shot {position:absolute;inset:0;width:100%;height:100%;object-position:50% 91%;opacity:0;transition:opacity .45s ease,transform .72s var(--out);transform:scale(1.025);pointer-events:none}
+.shot {position:absolute;inset:0;width:100%;height:100%;object-position:50% 91%;opacity:0;transition:opacity .55s ease,transform .96s var(--out);transform:scale(1.075);pointer-events:none}
 .shot.current {opacity:1;transform:scale(1);z-index:1}
 .shot-1 {object-position:50% 69%}
 .shot-2 {object-position:50% 46%}
@@ -170,7 +171,7 @@ h3 {font-size:clamp(1.28rem,1.65vw,1.65rem);line-height:1.2;letter-spacing:-.032
 }
 .album::-webkit-scrollbar {display:none}
 .photo {display:block;position:relative;isolation:isolate;overflow:clip;border-radius:18px;background:var(--surface);scroll-snap-align:start}
-.album .photo {aspect-ratio:3/4}
+.album .photo {width:100%;min-width:0;aspect-ratio:3/4}
 .photo img {width:100%;height:100%;object-position:50% 60%;transition:transform .58s var(--out)}
 .photo span {
   display:grid;place-items:center;position:absolute;right:12px;bottom:12px;
@@ -202,6 +203,15 @@ h3 {font-size:clamp(1.28rem,1.65vw,1.65rem);line-height:1.2;letter-spacing:-.032
  .gallery-controls {gap:8px}
 }
 @media (max-width:520px) {.album {grid-auto-columns:78%}}
+@media (min-width:761px) {
+ .gallery-controls,.album-progress {display:none}
+ .album {grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;overflow-anchor:none}
+ .gallery-more {display:flex;margin:clamp(24px,2.5vw,40px) auto 0;min-width:216px;scroll-margin-bottom:32px;overflow-anchor:none}
+ .gallery-more .icon {transition:rotate .36s var(--soft),translate .32s var(--out)}
+ .gallery-more.collapse .icon {rotate:180deg}
+ .gallery-more:hover .icon {translate:0 3px}
+ .gallery-more.collapse:hover .icon {translate:0 -3px}
+}
 @media (max-height:480px) and (orientation:landscape) {
  #viewer[open] {grid-template-rows:1fr;grid-template-columns:1fr 145px}
  .dismiss {position:absolute;right:0;top:0;z-index:1}
@@ -321,8 +331,9 @@ select {display:block;width:100%;padding:12px 48px 12px 18px;appearance:none;tex
 #map .leaflet-control a:focus-visible {outline-offset:-4px;outline:2px solid var(--lime)}
 .attribution {position:absolute;bottom:0;right:0;z-index:1000;padding:4px 15px 5px 9px;font-size:12px;background:#0c0c11d9;border-top-left-radius:8px}
 .signature {
+  width:min(1120px,86% - 1.72 * var(--gutter));
   display:flex;align-items:center;justify-content:center;container-type:inline-size;
-  margin-block:var(--section-space);gap:4%;overflow:clip;
+  margin-block:calc(.9 * var(--section-space));gap:4%;overflow:clip;
 }
 .signature img {width:19%;height:auto;object-fit:contain}
 .signature span {font-size:10.6cqw;letter-spacing:-.02em;text-transform:uppercase;font-weight:850;line-height:1;white-space:nowrap}
@@ -339,7 +350,7 @@ select {display:block;width:100%;padding:12px 48px 12px 18px;appearance:none;tex
  .contact-copy .tel {font-size:1.25rem}
  .contact-copy .comms {gap:14px}
  .directions {margin-top:20px}
- .signature {margin-block:54px}
+ .signature {margin-block:48px}
  #map .leaflet-top.leaflet-right {top:auto;bottom:10px;left:10px;right:auto;display:flex;align-items:center;gap:8px}
  #map .leaflet-control-zoom {display:flex;margin:0}
  #map .leaflet-control-zoom a+a {border:0;border-left:1px solid var(--line)}
@@ -664,7 +675,7 @@ html, #directions, #mobile-menu {scrollbar-color:var(--lime) var(--surface);scro
 @media (hover:hover) and (pointer:fine) {
  .logo:hover,.directions summary:hover,.attribution:hover,.signature:hover {color:var(--lime)}
  .logo:hover img,.signature:hover img,.to-top:hover .icon {translate:0 -3px}
- .photo:hover img {transform:scale(1.045)}
+ .photo:hover img {transform:scale(1.075)}
  .photo:hover span,#map .leaflet-control-zoom a:not(.leaflet-disabled):hover,#map .center-map:hover {background:var(--lime);color:var(--ink)}
  .photo:hover span {translate:0 -3px}
  .legal article p a:hover,.details-body a:hover {color:white}
@@ -672,15 +683,26 @@ html, #directions, #mobile-menu {scrollbar-color:var(--lime) var(--surface);scro
  #selected-direction:hover {border-color:var(--lime)}
 }
 @media (prefers-reduced-motion:no-preference) {
- .reveal:not(.arrived):not(:focus-within) {opacity:0;translate:0 24px}
- .reveal.arrived {animation:rise .64s var(--out) var(--wait) backwards}
- .slides {animation:photo-in .68s var(--out) backwards}
- .poster::after {animation:stroke .55s .26s var(--out) backwards}
- .guide-copy h2.arrived::after {transform-origin:left;animation:stroke .58s .2s var(--out) backwards}
- .signature.arrived {animation:none}
- .signature.arrived img {animation:jump .8s var(--out) backwards}
- .signature.arrived span {animation:lift .76s .09s var(--out) backwards}
- .signature.arrived small {animation:rise .72s .22s var(--out) backwards}
+ .reveal:not(.arrived):not(:focus-within) {opacity:0}
+ .reveal.arrived {animation:rise .86s var(--reveal) var(--wait) backwards}
+ @media (max-width:760px) {
+   .album .photo.arrived {animation-delay:0s;animation-duration:.62s}
+ }
+ .mast-row.reveal {--travel:-20px}
+ .poster span.reveal,h2.reveal {--travel:.65em}
+ .slides {animation:photo-in 1.14s var(--reveal) backwards}
+ .poster::after {animation:stroke .65s .47s var(--out) backwards}
+ .guide-copy h2.arrived::after {transform-origin:left;animation:stroke .72s .32s var(--out) backwards}
+ .courses.arrived,.signature.arrived {animation:none}
+ .courses.arrived summary {animation:rise .76s var(--reveal) .08s backwards}
+ .course:nth-child(2) summary {animation-delay:.15s}
+ .course:nth-child(3) summary {animation-delay:.22s}
+ .course:nth-child(4) summary {animation-delay:.29s}
+ .course:nth-child(5) summary {animation-delay:.36s}
+ .courses.arrived .course[open] img,.guide-shot.arrived {animation:uncover .82s var(--reveal) backwards}
+ .signature.arrived img {animation:jump 1.04s var(--reveal) backwards}
+ .signature.arrived span {animation:lift .94s .13s var(--reveal) backwards}
+ .signature.arrived small {animation:rise .82s .31s var(--reveal) backwards}
  dialog,dialog::backdrop {
    transition:opacity .24s,display .24s allow-discrete,overlay .24s allow-discrete;
  }
@@ -703,11 +725,12 @@ html, #directions, #mobile-menu {scrollbar-color:var(--lime) var(--surface);scro
    details[open]::details-content {block-size:auto;opacity:1}
  }
 }
-@keyframes photo-in {from{opacity:.45}to{opacity:1}}
+@keyframes photo-in {from{opacity:.22;scale:1.1}to{opacity:1;scale:1}}
+@keyframes uncover {from{opacity:.2;clip-path:inset(0 0 65% round 22px)}to{opacity:1;clip-path:inset(0 round 16px)}}
 @keyframes stroke {from{transform:scaleX(.05);opacity:0}to{transform:scaleX(1);opacity:1}}
-@keyframes rise {from{opacity:0;translate:0 24px}to{opacity:1;translate:0}}
-@keyframes jump {from{opacity:0;translate:-15% 60%;rotate:-12deg}to{opacity:1;translate:0;rotate:0deg}}
-@keyframes lift {from{clip-path:inset(100% 0 0);translate:0 14%}to{clip-path:inset(0);translate:0}}
+@keyframes rise {from{opacity:0;translate:0 var(--travel,52px)}to{opacity:1;translate:0}}
+@keyframes jump {from{opacity:0;translate:-18% 80%;rotate:-17deg}58%{opacity:1;translate:0 -5%;rotate:3deg}to{opacity:1;translate:0;rotate:0deg}}
+@keyframes lift {from{clip-path:inset(100% 0 0);translate:0 35%}to{clip-path:inset(0);translate:0}}
 @media (prefers-reduced-motion:reduce) {
  html {scroll-behavior:auto}
  *,*::before,*::after,dialog::backdrop {transition:none!important;animation:none!important}
