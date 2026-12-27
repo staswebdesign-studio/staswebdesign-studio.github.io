@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-500 -500 1000 1000" stroke="#ff722d" fill="none" stroke-width=".86">
+<defs><g id="blade"><path d="M117.43 4.04L128.95 6.09L140.42 8.51L151.85 11.31L163.21 14.52L174.51 18.15L185.71 22.21L196.82 26.73L207.81 31.71L218.66 37.19L229.37 43.15L239.9 49.64L250.24 56.64L260.37 64.19L270.25 72.28L279.87 80.93L289.2 90.15L298.21 99.95L306.88 110.33L315.16 121.29L323.03 132.85L330.46 145L337.41 157.75L343.84 171.09L349.72 185.01L355.01 199.52L359.66 214.6L363.65 230.25L366.92 246.45" stroke-width="1.7"/>
+<path d="M117.29 6.97L128.75 9.3L140.17 12.01L151.52 15.09L162.8 18.58L174 22.49L185.1 26.83L196.09 31.63L206.95 36.89L217.67 42.62L228.22 48.86L238.59 55.6L248.75 62.86L258.68 70.66L268.37 78.99L277.77 87.88L286.87 97.33L295.63 107.35L304.03 117.94L312.04 129.11L319.62 140.86L326.74 153.2L333.37 166.11L339.47 179.61L345 193.67L349.92 208.31L354.2 223.5L357.79 239.24L360.66 255.52" opacity=".55"/>
+<path d="M117.08 9.89L128.48 12.51L139.82 15.5L151.09 18.87L162.29 22.64L173.38 26.82L184.37 31.44L195.24 36.51L205.97 42.03L216.54 48.04L226.93 54.53L237.13 61.53L247.11 69.05L256.84 77.08L266.31 85.66L275.49 94.78L284.35 104.45L292.86 114.69L301 125.49L308.72 136.85L316.01 148.79L322.82 161.3L329.13 174.37L334.89 188.01L340.06 202.22L344.62 216.97L348.52 232.26L351.72 248.09L354.18 264.43" opacity=".55"/>
+<path d="M116.8 12.81L128.13 15.71L139.39 18.98L150.58 22.63L161.67 26.67L172.66 31.14L183.53 36.03L194.27 41.36L204.86 47.16L215.27 53.42L225.5 60.17L235.52 67.42L245.31 75.18L254.84 83.46L264.09 92.27L273.04 101.62L281.66 111.51L289.91 121.95L297.77 132.95L305.22 144.51L312.2 156.62L318.7 169.29L324.68 182.52L330.09 196.3L334.92 210.63L339.1 225.49L342.62 240.88L345.42 256.78L347.48 273.18" opacity=".55"/>
+<path d="M116.44 15.71L127.7 18.9L138.88 22.45L149.97 26.37L160.96 30.7L171.83 35.43L182.58 40.59L193.18 46.19L203.62 52.25L213.88 58.77L223.93 65.78L233.77 73.28L243.36 81.28L252.68 89.79L261.71 98.83L270.42 108.4L278.79 118.5L286.78 129.14L294.37 140.33L301.52 152.07L308.2 164.36L314.38 177.19L320.03 190.56L325.1 204.47L329.56 218.91L333.38 233.88L336.51 249.35L338.91 265.31L340.56 281.75" opacity=".55"/>
+<path d="M116.02 18.61L127.19 22.08L138.27 25.9L149.26 30.1L160.14 34.7L170.9 39.7L181.51 45.13L191.97 50.99L202.25 57.31L212.34 64.09L222.22 71.34L231.87 79.08L241.26 87.32L250.36 96.06L259.17 105.32L267.64 115.1L275.75 125.41L283.47 136.25L290.78 147.63L297.63 159.54L304.01 171.99L309.87 184.97L315.18 198.48L319.9 212.51L324 227.06L327.44 242.12L330.19 257.66L332.19 273.68L333.43 290.16" opacity=".55"/>
+<path d="M115.52 21.5L126.6 25.24L137.58 29.34L148.47 33.82L159.23 38.68L169.85 43.95L180.33 49.64L190.64 55.76L200.76 62.33L210.68 69.36L220.37 76.86L229.82 84.84L239 93.31L247.89 102.27L256.46 111.75L264.68 121.74L272.54 132.25L279.99 143.28L287.01 154.83L293.56 166.91L299.63 179.51L305.16 192.64L310.13 206.28L314.5 220.42L318.24 235.07L321.3 250.2L323.66 265.81L325.27 281.88L326.09 298.38" opacity=".55"/>
+<path d="M114.94 24.37L125.93 28.39L136.81 32.76L147.58 37.51L158.21 42.64L168.7 48.17L179.03 54.12L189.19 60.5L199.14 67.32L208.89 74.59L218.39 82.33L227.64 90.54L236.6 99.24L245.26 108.42L253.59 118.11L261.57 128.3L269.15 139L276.33 150.21L283.06 161.94L289.31 174.18L295.06 186.93L300.26 200.18L304.89 213.94L308.91 228.2L312.28 242.93L314.97 258.14L316.93 273.8L318.14 289.9L318.55 306.42" opacity=".55"/>
+<path d="M114.3 27.23L125.18 31.52L135.95 36.16L146.6 41.17L157.1 46.57L167.45 52.36L177.63 58.57L187.62 65.2L197.4 72.26L206.96 79.78L216.27 87.75L225.31 96.19L234.06 105.1L242.49 114.5L250.57 124.4L258.29 134.78L265.61 145.67L272.5 157.06L278.93 168.95L284.88 181.34L290.3 194.23L295.18 207.61L299.46 221.48L303.12 235.83L306.13 250.64L308.43 265.91L310.01 281.61L310.81 297.74L310.81 314.26" opacity=".55"/>
+<path d="M113.59 30.07L124.36 34.63L135.01 39.54L145.52 44.82L155.89 50.47L166.09 56.52L176.11 62.98L185.94 69.85L195.54 77.16L204.91 84.91L214.02 93.11L222.84 101.77L231.36 110.91L239.56 120.51L247.39 130.6L254.85 141.18L261.89 152.24L268.5 163.8L274.63 175.85L280.27 188.38L285.37 201.4L289.91 214.9L293.85 228.88L297.15 243.31L299.78 258.19L301.71 273.52L302.89 289.26L303.29 305.4L302.88 321.91" opacity=".55"/>
+<path d="M117.43 4.04Q104.6 13.77 113.59 30.07" opacity=".53"/>
+<path d="M128.55 6.01Q115.49 16.66 123.99 34.47" opacity=".53"/>
+<path d="M139.63 8.33Q126.33 19.88 134.28 39.19" opacity=".53"/>
+<path d="M150.67 11Q137.08 23.44 144.44 44.25" opacity=".53"/>
+<path d="M161.65 14.05Q147.74 27.37 154.47 49.67" opacity=".53"/>
+<path d="M172.56 17.49Q158.31 31.68 164.35 55.45" opacity=".53"/>
+<path d="M183.4 21.33Q168.76 36.37 174.06 61.61" opacity=".53"/>
+<path d="M194.15 25.59Q179.09 41.47 183.58 68.16" opacity=".53"/>
+<path d="M204.79 30.29Q189.27 46.99 192.91 75.1" opacity=".53"/>
+<path d="M215.31 35.43Q199.3 52.93 202.03 82.46" opacity=".53"/>
+<path d="M225.7 41.04Q209.15 59.32 210.91 90.23" opacity=".53"/>
+<path d="M235.93 47.12Q218.8 66.15 219.53 98.43" opacity=".53"/>
+<path d="M245.99 53.68Q228.25 73.45 227.88 107.07" opacity=".53"/>
+<path d="M255.86 60.74Q237.46 81.22 235.93 116.15" opacity=".53"/>
+<path d="M265.51 68.3Q246.42 89.47 243.65 125.67" opacity=".53"/>
+<path d="M274.93 76.39Q255.09 98.21 251.04 135.65" opacity=".53"/>
+<path d="M284.09 84.99Q263.47 107.44 258.06 146.08" opacity=".53"/>
+<path d="M292.97 94.13Q271.52 117.17 264.68 156.97" opacity=".53"/>
+<path d="M301.54 103.82Q279.22 127.4 270.88 168.31" opacity=".53"/>
+<path d="M309.78 114.04Q286.54 138.14 276.64 180.11" opacity=".53"/>
+<path d="M317.65 124.82Q293.45 149.4 281.91 192.37" opacity=".53"/>
+<path d="M325.13 136.14Q299.93 161.16 286.68 205.08" opacity=".53"/>
+<path d="M332.18 148.03Q305.94 173.42 290.92 218.23" opacity=".53"/>
+<path d="M338.78 160.46Q311.45 186.2 294.58 231.82" opacity=".53"/>
+<path d="M344.89 173.45Q316.43 199.47 297.65 245.84" opacity=".53"/>
+<path d="M350.48 186.98Q320.85 213.23 300.09 260.28" opacity=".53"/>
+<path d="M355.52 201.06Q324.67 227.49 301.87 275.12" opacity=".53"/>
+<path d="M359.96 215.66Q327.85 242.21 302.94 290.36" opacity=".53"/>
+<path d="M363.77 230.8Q330.38 257.4 303.29 305.96" opacity=".53"/>
+<path d="M366.92 246.45Q332.2 273.03 302.88 321.91" opacity=".53"/></g><g id="mount"><circle cx="468" r="6"/><circle cx="468" r="3"/></g></defs>
+<circle r="499" fill="#0c191c" fill-opacity=".975"/>
+<circle r="74"/><circle r="85"/><circle r="91"/><circle r="108"/><circle r="116"/><circle r="118"/><circle r="442"/><circle r="444"/><circle r="451"/><circle r="457"/><circle r="480"/><circle r="485"/><circle r="495"/>
+<use xlink:href="#blade" transform="rotate(0.000)"/>
+<use xlink:href="#blade" transform="rotate(12.857)"/>
+<use xlink:href="#blade" transform="rotate(25.714)"/>
+<use xlink:href="#blade" transform="rotate(38.571)"/>
+<use xlink:href="#blade" transform="rotate(51.429)"/>
+<use xlink:href="#blade" transform="rotate(64.286)"/>
+<use xlink:href="#blade" transform="rotate(77.143)"/>
+<use xlink:href="#blade" transform="rotate(90.000)"/>
+<use xlink:href="#blade" transform="rotate(102.857)"/>
+<use xlink:href="#blade" transform="rotate(115.714)"/>
+<use xlink:href="#blade" transform="rotate(128.571)"/>
+<use xlink:href="#blade" transform="rotate(141.429)"/>
+<use xlink:href="#blade" transform="rotate(154.286)"/>
+<use xlink:href="#blade" transform="rotate(167.143)"/>
+<use xlink:href="#blade" transform="rotate(180.000)"/>
+<use xlink:href="#blade" transform="rotate(192.857)"/>
+<use xlink:href="#blade" transform="rotate(205.714)"/>
+<use xlink:href="#blade" transform="rotate(218.571)"/>
+<use xlink:href="#blade" transform="rotate(231.429)"/>
+<use xlink:href="#blade" transform="rotate(244.286)"/>
+<use xlink:href="#blade" transform="rotate(257.143)"/>
+<use xlink:href="#blade" transform="rotate(270.000)"/>
+<use xlink:href="#blade" transform="rotate(282.857)"/>
+<use xlink:href="#blade" transform="rotate(295.714)"/>
+<use xlink:href="#blade" transform="rotate(308.571)"/>
+<use xlink:href="#blade" transform="rotate(321.429)"/>
+<use xlink:href="#blade" transform="rotate(334.286)"/>
+<use xlink:href="#blade" transform="rotate(347.143)"/>
+<use xlink:href="#mount" transform="rotate(0.000)"/>
+<use xlink:href="#mount" transform="rotate(4.286)"/>
+<use xlink:href="#mount" transform="rotate(8.571)"/>
+<use xlink:href="#mount" transform="rotate(12.857)"/>
+<use xlink:href="#mount" transform="rotate(17.143)"/>
+<use xlink:href="#mount" transform="rotate(21.429)"/>
+<use xlink:href="#mount" transform="rotate(25.714)"/>
+<use xlink:href="#mount" transform="rotate(30.000)"/>
+<use xlink:href="#mount" transform="rotate(34.286)"/>
+<use xlink:href="#mount" transform="rotate(38.571)"/>
+<use xlink:href="#mount" transform="rotate(42.857)"/>
+<use xlink:href="#mount" transform="rotate(47.143)"/>
+<use xlink:href="#mount" transform="rotate(51.429)"/>
+<use xlink:href="#mount" transform="rotate(55.714)"/>
+<use xlink:href="#mount" transform="rotate(60.000)"/>
+<use xlink:href="#mount" transform="rotate(64.286)"/>
+<use xlink:href="#mount" transform="rotate(68.571)"/>
+<use xlink:href="#mount" transform="rotate(72.857)"/>
+<use xlink:href="#mount" transform="rotate(77.143)"/>
+<use xlink:href="#mount" transform="rotate(81.429)"/>
+<use xlink:href="#mount" transform="rotate(85.714)"/>
+<use xlink:href="#mount" transform="rotate(90.000)"/>
+<use xlink:href="#mount" transform="rotate(94.286)"/>
+<use xlink:href="#mount" transform="rotate(98.571)"/>
+<use xlink:href="#mount" transform="rotate(102.857)"/>
+<use xlink:href="#mount" transform="rotate(107.143)"/>
+<use xlink:href="#mount" transform="rotate(111.429)"/>
+<use xlink:href="#mount" transform="rotate(115.714)"/>
+<use xlink:href="#mount" transform="rotate(120.000)"/>
+<use xlink:href="#mount" transform="rotate(124.286)"/>
+<use xlink:href="#mount" transform="rotate(128.571)"/>
+<use xlink:href="#mount" transform="rotate(132.857)"/>
+<use xlink:href="#mount" transform="rotate(137.143)"/>
+<use xlink:href="#mount" transform="rotate(141.429)"/>
+<use xlink:href="#mount" transform="rotate(145.714)"/>
+<use xlink:href="#mount" transform="rotate(150.000)"/>
+<use xlink:href="#mount" transform="rotate(154.286)"/>
+<use xlink:href="#mount" transform="rotate(158.571)"/>
+<use xlink:href="#mount" transform="rotate(162.857)"/>
+<use xlink:href="#mount" transform="rotate(167.143)"/>
+<use xlink:href="#mount" transform="rotate(171.429)"/>
+<use xlink:href="#mount" transform="rotate(175.714)"/>
+<use xlink:href="#mount" transform="rotate(180.000)"/>
+<use xlink:href="#mount" transform="rotate(184.286)"/>
+<use xlink:href="#mount" transform="rotate(188.571)"/>
+<use xlink:href="#mount" transform="rotate(192.857)"/>
+<use xlink:href="#mount" transform="rotate(197.143)"/>
+<use xlink:href="#mount" transform="rotate(201.429)"/>
+<use xlink:href="#mount" transform="rotate(205.714)"/>
+<use xlink:href="#mount" transform="rotate(210.000)"/>
+<use xlink:href="#mount" transform="rotate(214.286)"/>
+<use xlink:href="#mount" transform="rotate(218.571)"/>
+<use xlink:href="#mount" transform="rotate(222.857)"/>
+<use xlink:href="#mount" transform="rotate(227.143)"/>
+<use xlink:href="#mount" transform="rotate(231.429)"/>
+<use xlink:href="#mount" transform="rotate(235.714)"/>
+<use xlink:href="#mount" transform="rotate(240.000)"/>
+<use xlink:href="#mount" transform="rotate(244.286)"/>
+<use xlink:href="#mount" transform="rotate(248.571)"/>
+<use xlink:href="#mount" transform="rotate(252.857)"/>
+<use xlink:href="#mount" transform="rotate(257.143)"/>
+<use xlink:href="#mount" transform="rotate(261.429)"/>
+<use xlink:href="#mount" transform="rotate(265.714)"/>
+<use xlink:href="#mount" transform="rotate(270.000)"/>
+<use xlink:href="#mount" transform="rotate(274.286)"/>
+<use xlink:href="#mount" transform="rotate(278.571)"/>
+<use xlink:href="#mount" transform="rotate(282.857)"/>
+<use xlink:href="#mount" transform="rotate(287.143)"/>
+<use xlink:href="#mount" transform="rotate(291.429)"/>
+<use xlink:href="#mount" transform="rotate(295.714)"/>
+<use xlink:href="#mount" transform="rotate(300.000)"/>
+<use xlink:href="#mount" transform="rotate(304.286)"/>
+<use xlink:href="#mount" transform="rotate(308.571)"/>
+<use xlink:href="#mount" transform="rotate(312.857)"/>
+<use xlink:href="#mount" transform="rotate(317.143)"/>
+<use xlink:href="#mount" transform="rotate(321.429)"/>
+<use xlink:href="#mount" transform="rotate(325.714)"/>
+<use xlink:href="#mount" transform="rotate(330.000)"/>
+<use xlink:href="#mount" transform="rotate(334.286)"/>
+<use xlink:href="#mount" transform="rotate(338.571)"/>
+<use xlink:href="#mount" transform="rotate(342.857)"/>
+<use xlink:href="#mount" transform="rotate(347.143)"/>
+<use xlink:href="#mount" transform="rotate(351.429)"/>
+<use xlink:href="#mount" transform="rotate(355.714)"/>
+</svg>
