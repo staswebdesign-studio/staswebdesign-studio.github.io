@@ -189,6 +189,6 @@ if __name__ == "__main__":
             check_all(args.folder, args.aliases)
         else:
             home = process(args.folder, args.slug, sync=args.sync)[Path("index.html")]
-            print(home["og:url"] + "?" + home["og:image"].split("?")[1])
+            print(home["og:url"])
     except (OSError, ValueError) as error:
         raise SystemExit(str(error))
