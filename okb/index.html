@@ -8,8 +8,8 @@
 <meta property="og:url" content="https://demo.aresagency.ru/okb/">
 <meta property="og:site_name" content="ОКБ">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://demo.aresagency.ru/okb/og.jpg?v=21de7f0e3db3">
-<meta property="og:image:secure_url" content="https://demo.aresagency.ru/okb/og.jpg?v=21de7f0e3db3">
+<meta property="og:image" content="https://demo.aresagency.ru/okb/og.jpg?v=60cec1ec6389">
+<meta property="og:image:secure_url" content="https://demo.aresagency.ru/okb/og.jpg?v=60cec1ec6389">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ОКБ | Автомобили из Европы и Южной Кореи под заказ в Москве">
 <meta name="twitter:description" content="Подбор и доставка автомобилей в Москву. Посмотрите, как мы проверяли BMW X5 в Европе и искали универсал в Южной Корее.">
-<meta name="twitter:image" content="https://demo.aresagency.ru/okb/og.jpg?v=21de7f0e3db3">
+<meta name="twitter:image" content="https://demo.aresagency.ru/okb/og.jpg?v=60cec1ec6389">
 <meta name="twitter:image:alt" content="ОКБ. Автомобили под заказ из Европы и Южной Кореи. Иллюстрация BMW X5 на горной дороге.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -60,7 +60,7 @@
     </nav>
     <div class="bar-end">
       <a class="call-link" href="tel:+79096802607" aria-label="Позвонить в ОКБ, +7 909 680-26-07"><svg class="ico" aria-hidden="true"><use href="#call"/></svg><span>+7 909 680-26-07</span></a>
-
+      <button type="button" class="action book" aria-haspopup="dialog" aria-controls="booking">Записаться <svg class="ico" aria-hidden="true"><use href="#out"/></svg></button>
     </div>
   </div>
 </header>
@@ -88,44 +88,59 @@
     </div>
   </div>
 </dialog>
+<dialog id="booking" class="booking" aria-labelledby="book-title" aria-describedby="book-info" data-lenis-prevent>
+  <div class="booking-head">
+    <img src="img/okb.svg" alt="ОКБ" width="106" height="24">
+    <button type="button" class="circle dismiss-book" aria-label="Закрыть запись" autofocus><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <h2 id="book-title">Запись на консультацию</h2>
+  <p id="book-info">Напишите или позвоните нам, чтобы выбрать время встречи и обсудить подбор автомобиля.</p>
+  <div class="booking-links">
+    <a class="action" href="https://wa.me/79096802607?text=Здравствуйте!%20Хочу%20записаться%20на%20консультацию%20по%20подбору%20автомобиля." target="_blank" rel="noopener">Написать в WhatsApp <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a>
+    <a class="booking-phone" href="tel:+79096802607"><svg class="ico" aria-hidden="true"><use href="#call"/></svg>+7 909 680-26-07</a>
+  </div>
+  <p class="booking-hours">Москва · По будням с 10:00 до 18:00</p>
+</dialog>
 <main id="main">
   <section class="hero" data-ares-scene aria-labelledby="heading" aria-roledescription="карусель историй заказов">
-    <div class="panorama">
-      <div class="frame current" style="--sky:url(img/x5.webp)">
-        <img src="img/x5.webp" alt="Иллюстрация к истории Леонида. Графитовый BMW X5 на фоне гор" width="1600" height="900" fetchpriority="high">
+    <div class="hero-stage">
+      <div class="panorama">
+        <div class="frame current" style="--sky:url(img/x5.webp)">
+          <img src="img/x5.webp" alt="Иллюстрация к истории Леонида. Графитовый BMW X5 на фоне гор" width="1600" height="900" fetchpriority="high">
+        </div>
+        <div class="frame" style="--sky:url(img/korea.webp)" aria-hidden="true">
+          <img src="img/korea.webp" alt="Иллюстрация к истории Ивана. Светлый универсал на побережье" width="1600" height="900" fetchpriority="low">
+        </div>
+        <div class="frame" style="--sky:url(img/audi.webp)" aria-hidden="true">
+          <img src="img/audi.webp" alt="Иллюстрация к истории Елизара. Красная Audi на набережной Москвы" width="1600" height="900" fetchpriority="low">
+        </div>
       </div>
-      <div class="frame" style="--sky:url(img/korea.webp)" aria-hidden="true">
-        <img src="img/korea.webp" alt="Иллюстрация к истории Ивана. Светлый универсал на побережье" width="1600" height="900" fetchpriority="low">
-      </div>
-      <div class="frame" style="--sky:url(img/audi.webp)" aria-hidden="true">
-        <img src="img/audi.webp" alt="Иллюстрация к истории Елизара. Красная Audi на набережной Москвы" width="1600" height="900" fetchpriority="low">
-      </div>
-    </div>
-    <div class="hero-objects" aria-hidden="true">
-      <svg class="orbit" viewBox="0 0 170 170" fill="none"><circle cx="85" cy="85" r="52" stroke="currentColor" stroke-dasharray="1 9" stroke-width="2"/><path d="M37 99a52 52 0 0 1 77-59M132 100l9-13m-9 13-1-15" stroke="currentColor"/><circle cx="112" cy="40" r="3" fill="currentColor"/><path d="m85 57 4 25 21 3-21 4-4 22-4-22-21-4 21-3z" stroke="currentColor"/></svg>
-      <svg class="signal" viewBox="0 0 75 40" fill="none"><path d="M2 32h14l10-17h11l5-8h30M24 33l8-13m2 13 8-13m2 13 8-13" stroke="currentColor" stroke-width="1.5"/><circle cx="72" cy="7" r="2" fill="currentColor"/></svg>
-    </div>
-    <div class="wrap intro">
-      <div class="copy">
-        <a class="rating" href="#reviews" aria-label="Оценка ОКБ 5 из 5 в 2ГИС, перейти к отзывам">
-          <svg class="stars star-row" aria-hidden="true" viewBox="0 0 108 20"><use href="#star" x="0" width="20" style="--n:0"/><use href="#star" x="22" width="20" style="--n:1"/><use href="#star" x="44" width="20" style="--n:2"/><use href="#star" x="66" width="20" style="--n:3"/><use href="#star" x="88" width="20" style="--n:4"/></svg><span>5,0 в 2ГИС</span>
-        </a>
-        <h1 id="heading">Автомобили<br>под заказ</h1>
-        <p>Из Европы и Южной Кореи в&nbsp;Москву.<br> От проверки до постановки на&nbsp;учёт.</p>
-        <a class="action" href="#request" data-ares-cta>Подобрать авто <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="wrap intro">
+        <div class="copy">
+          <a class="rating" href="#reviews" aria-label="Оценка ОКБ 5 из 5 в 2ГИС, перейти к отзывам">
+            <svg class="stars star-row" aria-hidden="true" viewBox="0 0 108 20"><use href="#star" x="0" width="20" style="--n:0"/><use href="#star" x="22" width="20" style="--n:1"/><use href="#star" x="44" width="20" style="--n:2"/><use href="#star" x="66" width="20" style="--n:3"/><use href="#star" x="88" width="20" style="--n:4"/></svg><span>5,0 в 2ГИС</span>
+          </a>
+          <h1 id="heading">Автомобили<br>под заказ</h1>
+          <p>Из Европы и Южной Кореи в&nbsp;Москву.<br> От проверки до постановки на&nbsp;учёт.</p>
+          <a class="action" href="#request" data-ares-cta>Подобрать авто <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
       </div>
     </div>
-    <div class="wrap film">
-      <div class="controls">
-        <button type="button" class="circle previous" aria-label="Предыдущая история"><svg class="ico back" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button type="button" class="circle next" aria-label="Следующая история" data-ares-preview><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <div class="progress" aria-hidden="true"><span id="serial">01</span><span class="track"><i></i></span>03</div>
-      </div>
-      <a href="#stories" class="caption" aria-live="off" aria-atomic="true">
+    <div class="film">
+      <div class="wrap film-bar">
+        <a href="#stories" class="caption" aria-live="off" aria-atomic="true">
         <span><strong id="caption-name">BMW X5 из Европы</strong><svg class="ico" aria-hidden="true"><use href="#out"/></svg></span>
         <small id="caption-note">Иллюстрация к&nbsp;истории Леонида</small>
       </a>
-      <button type="button" class="cycle" aria-label="Приостановить смену фотографий" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-icon" d="M6 4v12m8-12v12"/><path class="play-icon" d="m5 3 11 7-11 7z"/></svg></button>
+        <div class="controls">
+        <button type="button" class="circle previous" aria-label="Предыдущая история"><svg class="ico back" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" class="circle next" aria-label="Следующая история" data-ares-preview><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="film-state">
+          <div class="progress" aria-hidden="true"><span id="serial">01</span><span class="track"><i></i></span>03</div>
+          <button type="button" class="cycle" aria-label="Приостановить смену фотографий" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-icon" d="M6 4v12m8-12v12"/><path class="play-icon" d="m5 3 11 7-11 7z"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
   <section class="markets-section section" id="markets" aria-labelledby="markets-title">
@@ -281,9 +296,32 @@
     <div class="wrap path">
       <div class="process-intro">
         <h2 id="steps-title">От подбора<br>до&nbsp;ключей</h2>
-        <figure>
-          <img src="img/office.webp" alt="Кабинет ОКБ с деревянным столом, зелёным креслом и настольной лампой" width="1024" height="1269" loading="lazy">
-          <figcaption><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Офис ОКБ в Москве</figcaption>
+        <figure class="key-journey" data-reveal>
+          <svg viewBox="0 0 480 210" role="img" aria-labelledby="journey-title" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <title id="journey-title">Подбор автомобиля и передача ключа владельцу</title>
+            <path d="M22 150h436" stroke="#546471" stroke-dasharray="2 8"/>
+            <g stroke="#c6d2d7" stroke-width="2">
+              <path d="m27 126 2-17q2-9 13-11l24-4 30-22q7-5 18-5h34q14 0 27 9l21 16 28 9q8 3 8 11v14h-17a20 20 0 0 0-40 0H93a20 20 0 0 0-40 0z" fill="#243540"/>
+              <path d="m79 94 24-18q4-3 13-3h14l-2 20zm56-1 2-20h9q12 0 23 8l13 11zM128 99l-2 19m-27 4h68m38-22 17 6m-186 2h13"/>
+              <circle cx="73" cy="126" r="13"/><circle cx="195" cy="126" r="13"/>
+              <circle cx="73" cy="126" r="5" stroke="#7f9199"/><circle cx="195" cy="126" r="5" stroke="#7f9199"/>
+            </g>
+            <g class="scan-lens">
+              <circle cx="97" cy="79" r="31" fill="#ff763619" stroke="#ff965f" stroke-width="3"/>
+              <circle cx="97" cy="79" r="25" stroke="#ffd0ad" stroke-opacity=".5" stroke-dasharray="32 127"/>
+              <path d="m119 101 17 17" stroke="#ff965f" stroke-width="6"/>
+            </g>
+            <path class="journey-line" d="M248 114h14c23 0 19-30 43-30h12" stroke="#f98956" stroke-width="2" stroke-dasharray="4 7"/>
+            <g class="journey-key" transform="translate(378 96)">
+              <g transform="rotate(32)">
+                <path d="M-10 14h20v48l-8 7-12-10v-9l7-5-7-5z" fill="#dbe4e6" stroke="#91a2ae" stroke-width="2"/>
+                <path d="M3 19v38" stroke="#84939e" stroke-width="2"/>
+                <rect x="-24" y="-35" width="48" height="56" rx="14" fill="#ff7844" stroke="#ffba8d" stroke-width="2"/>
+                <rect x="-13" y="-25" width="26" height="7" rx="3.5" fill="#22313a"/>
+                <path d="M-7 0v-4a7 7 0 0 1 14 0v4" stroke="#4b291e" stroke-width="2.5"/><rect x="-9" y="0" width="18" height="11" rx="3" fill="#4b291e"/>
+              </g>
+            </g>
+          </svg>
         </figure>
       </div>
       <ol class="road">
@@ -446,7 +484,7 @@
   </section>
 </main>
 <footer class="closing">
-  <div class="wrap footer-call" data-reveal><h2>Обсудим ваш автомобиль?</h2><p>Напишите нам и запишитесь на консультацию в московском офисе.</p><a class="action" href="https://wa.me/79096802607?text=Здравствуйте!%20Хочу%20записаться%20на%20консультацию%20по%20подбору%20автомобиля." target="_blank" rel="noopener">Написать в WhatsApp <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></div>
+  <div class="wrap footer-call" data-reveal><h2>Обсудим ваш автомобиль?</h2><p>Напишите нам и запишитесь на консультацию в московском офисе.</p><button type="button" class="action book" aria-haspopup="dialog" aria-controls="booking">Записаться <svg class="ico" aria-hidden="true"><use href="#out"/></svg></button></div>
   <div class="wrap footer-word" aria-hidden="true"></div>
   <div class="wrap foot">
     <a class="foot-address" href="#map"><strong>© 2026 ООО «ОКБ»</strong>Москва, ул. Зои и Александра Космодемьянских,<br>26/21, стр. 1</a>

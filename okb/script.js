@@ -5,6 +5,7 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = $('.header');
   const menu = $('#menu');
+  const booking = $('#booking');
   const toggle = $('[data-ares-menu]');
   const desktop = window.matchMedia('(min-width:1024px)');
 
@@ -35,6 +36,7 @@
     lenis = null;
     if (reduced.matches || !desktop.matches || !window.Lenis) return;
     lenis = new Lenis({duration:1.1, smoothWheel:true});
+    if (menu.open || booking.open) lenis.stop();
     function tick(time) {
       lenis.raf(time);
       scrollFrame = requestAnimationFrame(tick);
@@ -103,6 +105,31 @@
     if (event.matches && menu.open) menu.close();
   });
 
+  let bookingOpener;
+  all('.book').forEach(button => button.addEventListener('click', () => {
+    bookingOpener = button;
+    booking.showModal();
+    booking.append(cursor);
+    cursor.classList.remove('on');
+    booking.scrollTop = 0;
+    lenis?.stop();
+    scheduleScene();
+  }));
+  $('.dismiss-book').addEventListener('click', () => booking.close());
+  booking.addEventListener('click', event => {
+    if (event.target !== booking) return;
+    const rect = booking.getBoundingClientRect();
+    const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+    if (outside) booking.close();
+  });
+  booking.addEventListener('close', () => {
+    document.body.append(cursor);
+    cursor.classList.remove('on');
+    lenis?.start();
+    bookingOpener?.focus({preventScroll:true});
+    scheduleScene();
+  });
+
   const orders = [
     { title:'BMW X5 из Европы', owner:'Леонида', car:'BMW X5', market:'Европа', wish:'Нужна проверка кузова толщиномером и истории автомобиля по базам.' },
     { title:'Универсал из Кореи', owner:'Ивана', car:'Универсал', market:'Южная Корея', wish:'Важен небольшой пробег. Хотелось бы увидеть фото и видео до покупки.' },
@@ -150,7 +177,7 @@
   let keyboardNavigation = false;
   function scheduleScene() {
     clearTimeout(sceneTimer);
-    if (paused || reduced.matches || !heroVisible || document.hidden || menu.open || (keyboardNavigation && hero.contains(document.activeElement) && document.activeElement !== cycle)) return;
+    if (paused || reduced.matches || !heroVisible || document.hidden || menu.open || booking.open || (keyboardNavigation && hero.contains(document.activeElement) && document.activeElement !== cycle)) return;
     sceneTimer = setTimeout(() => {
       showScene(active + 1);
       scheduleScene();
