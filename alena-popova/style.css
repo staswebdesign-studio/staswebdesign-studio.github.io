@@ -146,7 +146,7 @@ details[open]:not(.closing) summary .icon {transform:rotate(45deg)}
 .discuss {margin-bottom:-10px}
 .graph {position:relative; align-self:start; margin-block:auto; min-width:0; color:var(--hot)}
 .canvas {background:radial-gradient(ellipse at center,#172829,#0c171a 82%); border:1px solid #9fb7bb2b; border-radius:3px; padding:4%}
-.canvas::before {background-size:38px 100%,100% 38px; mask-image:none; opacity:.72}
+.canvas::before {content:none}
 .canvas::after {content:""; position:absolute; inset:12px; pointer-events:none; background:linear-gradient(#b2cacc9e 0 0) top left/12px 1px,linear-gradient(#b2cacc9e 0 0) top left/1px 12px,linear-gradient(#b2cacc9e 0 0) right bottom/12px 1px,linear-gradient(#b2cacc9e 0 0) right bottom/1px 12px; background-repeat:no-repeat}
 .drawing {display:block; width:100%; height:auto; fill:none; stroke:currentColor; stroke-width:1.5}
 .drawing text {text-anchor:middle; font-size:19px; font-weight:450; stroke:none; fill:var(--paper)}
@@ -232,6 +232,7 @@ figcaption span:not([aria-hidden]) {transform:none}
   .hero-copy .role {animation-delay:.07s}
   .hero-copy .lead {animation-delay:.13s}
   .hero-copy .actions {animation-delay:.19s}
+  .rotor,.sweep,.progress {will-change:transform}
   .rotor {animation:startup 2s var(--glide) backwards}
   .wire {animation:scan 1.45s var(--glide) backwards}
   .observing .plot {transform:translateY(16px) scale(.965); opacity:.25; transition:transform .85s var(--glide),opacity .75s}
