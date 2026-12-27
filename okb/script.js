@@ -28,25 +28,76 @@
   }, { rootMargin:'-100px 0px -25% 0px' });
   sections.forEach(([,section]) => current.observe(section));
 
+  let lenis, scrollFrame;
+  function configureScroll() {
+    cancelAnimationFrame(scrollFrame);
+    lenis?.destroy();
+    lenis = null;
+    if (reduced.matches || !desktop.matches || !window.Lenis) return;
+    lenis = new Lenis({duration:1.1, smoothWheel:true});
+    function tick(time) {
+      lenis.raf(time);
+      scrollFrame = requestAnimationFrame(tick);
+    }
+    scrollFrame = requestAnimationFrame(tick);
+  }
+  configureScroll();
+  reduced.addEventListener('change', configureScroll);
+  desktop.addEventListener('change', configureScroll);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!lenis || !link || !link.hash || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({preventScroll:true});
+    const destination = window.scrollY + target.getBoundingClientRect().top - header.offsetHeight;
+    lenis.scrollTo(destination, {duration:.85});
+  });
+
+  const cursor = $('.cursor');
   toggle.addEventListener('click', event => {
     menu.classList.toggle('instant', event.detail === 0);
     menu.showModal();
+    menu.append(cursor);
+    cursor.classList.remove('on');
     menu.scrollTop = 0;
     toggle.setAttribute('aria-expanded','true');
+    lenis?.stop();
   });
+  async function closeMenu(destination) {
+    if (!menu.open || menu.classList.contains('leaving')) return;
+    if (!reduced.matches && !menu.classList.contains('instant')) {
+      menu.classList.add('leaving');
+      await Promise.allSettled(menu.getAnimations().map(animation => animation.finished));
+    }
+    menu.close();
+    if (destination) {
+      destination.setAttribute('tabindex','-1');
+      destination.focus({preventScroll:true});
+      if (location.hash !== '#' + destination.id) location.hash = destination.id;
+      else destination.scrollIntoView();
+    }
+  }
   menu.addEventListener('close', () => {
+    menu.classList.remove('leaving');
     toggle.setAttribute('aria-expanded','false');
+    document.body.append(cursor);
+    cursor.classList.remove('on');
+    lenis?.start();
   });
-  $('[data-ares-close]').addEventListener('click', () => menu.close());
+  $('[data-ares-close]').addEventListener('click', () => closeMenu());
+  menu.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeMenu();
+  });
   menu.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (!link) return;
-    menu.close();
-    if (link.hash) {
-      const destination = $(link.hash);
-      destination.setAttribute('tabindex','-1');
-      destination.focus({ preventScroll:true });
-    }
+    if (!link || !link.hash) return;
+    event.preventDefault();
+    closeMenu($(link.hash));
   });
   desktop.addEventListener('change', event => {
     if (event.matches && menu.open) menu.close();
@@ -70,38 +121,80 @@
     node.animate([{opacity:.5,transform:'translateY('+shift+'px)'},{opacity:1,transform:'none'}],
       {duration:260,easing:'cubic-bezier(.23,1,.32,1)'});
   };
-  function selectOrder(index, keyboard = false) {
-    const next = (index + orders.length) % orders.length;
-    if (next === active) return;
-    active = next;
+  function showScene(index, keyboard = false) {
+    active = (index + orders.length) % orders.length;
     const order = orders[active];
     hero.classList.toggle('instant', keyboard);
     frames.forEach((frame, i) => {
-      frame.classList.toggle('current',i === active);
-      frame.setAttribute('aria-hidden',String(i !== active));
-      reports[i].hidden = i !== active;
+      frame.classList.toggle('current', i === active);
+      frame.setAttribute('aria-hidden', String(i !== active));
     });
-    choices.forEach(btn => btn.setAttribute('aria-pressed',String(Number(btn.dataset.slide) === active)));
-    $('#serial').textContent = String(active+1).padStart(2,'0');
-    track.style.transform = 'translateX('+(active*100)+'%)';
+    $('#serial').textContent = String(active + 1).padStart(2, '0');
+    track.style.transform = 'translateX(' + active * 100 + '%)';
     $('#caption-name').textContent = order.title;
-    $('#caption-note').textContent = 'Иллюстрация к\u00a0истории '+order.owner;
-    if (!keyboard) {
-      fade(caption,6);
-      fade(reports[active],8);
-    }
+    $('#caption-note').textContent = 'Иллюстрация к истории ' + order.owner;
+    if (!keyboard) fade(caption, 6);
   }
-  choices.forEach(button => button.addEventListener('click',event => selectOrder(Number(button.dataset.slide),event.detail===0)));
-  $('.previous').addEventListener('click',event => selectOrder(active-1,event.detail===0));
-  $('.next').addEventListener('click',event => selectOrder(active+1,event.detail===0));
-  function handleKeys(event) {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    selectOrder(active+(event.key==='ArrowLeft'?-1:1),true);
-    if (event.target.matches('[data-slide]')) {
-      event.target.parentElement.querySelector('[data-slide="'+active+'"]').focus({preventScroll:true});
+  let story = 0;
+  function selectOrder(index, keyboard = false) {
+    showScene(index, keyboard);
+    story = active;
+    reports.forEach((report, i) => { report.hidden = i !== story; });
+    choices.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.slide) === story)));
+    if (!keyboard) fade(reports[story], 8);
+    scheduleScene();
+  }
+  let sceneTimer;
+  let heroVisible = true;
+  let paused = false;
+  let keyboardNavigation = false;
+  function scheduleScene() {
+    clearTimeout(sceneTimer);
+    if (paused || reduced.matches || !heroVisible || document.hidden || menu.open || (keyboardNavigation && hero.contains(document.activeElement) && document.activeElement !== cycle)) return;
+    sceneTimer = setTimeout(() => {
+      showScene(active + 1);
+      scheduleScene();
+    }, 7500);
+  }
+  const cycle = $('.cycle');
+  cycle.addEventListener('click', () => {
+    paused = !paused;
+    cycle.setAttribute('aria-pressed', String(paused));
+    cycle.setAttribute('aria-label', paused ? 'Возобновить смену фотографий' : 'Приостановить смену фотографий');
+    scheduleScene();
+  });
+  document.addEventListener('keydown', event => {
+    if (['Tab','ArrowLeft','ArrowRight'].includes(event.key)) {
+      keyboardNavigation = true;
+      scheduleScene();
     }
+  }, true);
+  document.addEventListener('pointerdown', () => {
+    keyboardNavigation = false;
+    scheduleScene();
+  }, {capture:true, passive:true});
+  hero.addEventListener('focusin', scheduleScene);
+  hero.addEventListener('focusout', () => setTimeout(scheduleScene, 0));
+  menu.addEventListener('close', scheduleScene);
+  toggle.addEventListener('click', scheduleScene);
+  document.addEventListener('visibilitychange', scheduleScene);
+  reduced.addEventListener('change', scheduleScene);
+  const sceneObserver = new IntersectionObserver(entries => {
+    heroVisible = entries[0].isIntersecting;
+    scheduleScene();
+  });
+  sceneObserver.observe(hero);
+  caption.addEventListener('click', () => selectOrder(active));
+  choices.forEach(button => button.addEventListener('click', event => selectOrder(Number(button.dataset.slide),event.detail === 0)));
+  $('.previous').addEventListener('click',event => selectOrder(active - 1,event.detail === 0));
+  $('.next').addEventListener('click',event => selectOrder(active + 1,event.detail === 0));
+  all('[data-story]').forEach(link => link.addEventListener('click', () => selectOrder(Number(link.dataset.story))));
+  function handleKeys(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const from = event.target.matches('[data-slide]') ? story : active;
+    selectOrder(from + (event.key === 'ArrowLeft' ? -1 : 1),true);
+    if (event.target.matches('[data-slide]')) choices[story].focus({preventScroll:true});
   }
   hero.addEventListener('keydown',handleKeys);
   $('.index').addEventListener('keydown',handleKeys);
@@ -169,6 +262,10 @@
     if (!details.value.trim() || orders.some(item=>item.wish===details.value)) details.value=order.wish;
     updateMessage();
   }));
+  all('[data-market]').forEach(link => link.addEventListener('click', () => {
+    markets.forEach(input => { input.checked = input.value === link.dataset.market; });
+    updateMessage();
+  }));
   $('#copy-message').addEventListener('click',async()=>{
     try {
       await navigator.clipboard.writeText(draft.textContent);
@@ -185,7 +282,33 @@
   updateMessage();
   window.addEventListener('pageshow',updateMessage);
 
-  // Only request the visible OSM tiles after a visitor selects the map.
+  const voices = $('.voices');
+  const reviewCards = [...voices.children];
+  const back = $('#review-back');
+  const next = $('#review-next');
+  const syncReviews = () => {
+    back.disabled = voices.scrollLeft <= 2;
+    next.disabled = voices.scrollLeft >= voices.scrollWidth - voices.clientWidth - 2;
+  };
+  function moveReview(direction) {
+    const positions = reviewCards.map(card => card.offsetLeft - reviewCards[0].offsetLeft);
+    const target = direction > 0
+      ? positions.find(left => left > voices.scrollLeft + 3)
+      : positions.reverse().find(left => left < voices.scrollLeft - 3);
+    if (target !== undefined) voices.scrollTo({left:target, behavior:reduced.matches ? 'instant' : 'smooth'});
+  }
+  back.addEventListener('click', () => moveReview(-1));
+  next.addEventListener('click', () => moveReview(1));
+  voices.addEventListener('scroll', syncReviews, {passive:true});
+  voices.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    moveReview(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  new ResizeObserver(syncReviews).observe(voices);
+  syncReviews();
+
+  // Centre on the office at every zoom; only request tiles inside the viewport.
   const map=$('#map'), tiles=$('.tiles'), status=$('.map-status');
   const house=$('#show-house'), showMap=$('#show-map');
   const [plus,minus]=all('.zooms button');
@@ -224,24 +347,25 @@
     status.textContent='Загружаем карту…';
     plus.disabled=zoom>=18;
     minus.disabled=zoom<=13;
-    Promise.all(batch).then(()=>{
+    Promise.allSettled(batch).then(results=>{
       if (id!==generation) return;
-      tiles.replaceChildren(...images);
+      tiles.replaceChildren(...images.filter((_, i) => results[i].status === 'fulfilled'));
       map.hidden=false;
-      status.textContent='';
-    }).catch(()=>{
-      if (id!==generation) return;
-      showHouse();
-      status.textContent='Карта недоступна. Откройте адрес в 2ГИС или перейдите к маршруту.';
+      status.textContent = results.some(result => result.status === 'rejected')
+        ? 'Часть карты не загрузилась. Откройте маршрут или адрес в 2ГИС.' : '';
     });
   }
   showMap.addEventListener('click',()=>{
     if(showMap.getAttribute('aria-pressed')==='true') return;
+    map.hidden=false;
     house.setAttribute('aria-pressed','false');
     showMap.setAttribute('aria-pressed','true');
     drawMap();
   });
   house.addEventListener('click',showHouse);
+  $('.foot-address').addEventListener('click', () => {
+    if (map.hidden) showMap.click();
+  });
   function setZoom(delta){
     const next=Math.min(18,Math.max(13,zoom+delta));
     if(next===zoom) return;
@@ -256,6 +380,7 @@
       setZoom(event.key==='-'?-1:1);
     }
   });
+  drawMap();
   let resize;
   window.addEventListener('resize',()=>{
     if(showMap.getAttribute('aria-pressed')!=='true') return;
