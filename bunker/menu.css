@@ -13,15 +13,20 @@
 .menu-hero:before,.menu-hero:after{position:absolute;content:"";inset:0;z-index:-1}
 .menu-hero:before{background:url("img/menu/hero.webp") center 52%/cover no-repeat;max-width:1940px;margin:auto}
 .menu-hero:after{z-index:0;pointer-events:none;background:linear-gradient(90deg,#100b17 2%,#130c19cc 19%,transparent 63%),linear-gradient(0deg,#0d0912 0%,transparent 19%)}
-.menu-hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:clamp(204px,16.6vw,286px);padding-block:24px 27px}
+.menu-hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:clamp(204px,16.6vw,286px);padding-block:16px 18px}
 .hero-tab{position:absolute;z-index:-1;inset:0;opacity:0;background-position:center;background-size:cover;transition:opacity .4s}
 .hero-bar{background:#100b17 url("img/menu/hero-bar.webp") center 7% / cover no-repeat}
 .hero-services{background:#100b17 url("img/menu/hero-services.webp") center / cover no-repeat}
 .menu-hero[data-view=bar] .hero-bar,.menu-hero[data-view=services] .hero-services{opacity:1}
 .menu-hero h1{position:relative;margin:0;font-size:clamp(4.1rem,6.65vw,7rem);line-height:1.1}
 .menu-hero h1 svg{width:.54em;position:absolute;top:0;left:103%;color:#ff56ad;filter:drop-shadow(0 0 12px #ff249ea1)}
-.menu-hero p{display:flex;gap:11px;align-items:center;margin-top:18px;font-size:clamp(1rem,1.45vw,1.2rem);color:#f1e5ef}
+.menu-hero p{display:flex;gap:11px;align-items:center;margin-top:8px;font-size:clamp(1rem,1.45vw,1.2rem);color:#f1e5ef}
 .menu-hero p .icon{color:var(--pink);width:26px;height:26px}
+.menu-downloads{display:flex;gap:12px;margin-top:17px}
+.menu-downloads a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:9px 17px;border:1px solid #ae688f94;border-radius:40px;background:#211322eb;font-size:.96rem;font-weight:600;line-height:1.2;white-space:nowrap}
+.menu-downloads .icon{color:#ff71b5;transition:transform .25s var(--night)}
+.menu-downloads small{color:#efb4d2;font-size:.76rem;font-weight:400}
+.menu-downloads a:active{transform:scale(.98)}
 .browse{position:sticky;top:var(--header);background:var(--black);z-index:8;box-shadow:0 0 0 1px var(--black)}
 .tool-row,.tabs,.tabs button,.search-box,.back,.category-list a,.dish-bottom,.stepper,.stepper button,.line-list li,.rate span{display:flex;align-items:center}
 .tool-row{justify-content:space-between;height:var(--tools);gap:22px;border-bottom:var(--line)}
@@ -82,6 +87,8 @@
 #cart .cart-content{scroll-padding-block:12px}
 .floating{display:none}
 @media(hover:hover) and (pointer:fine){
+ .menu-downloads a:hover{border-color:var(--pink);background:#421b35}
+ .menu-downloads a:hover .icon{transform:translateY(2px)}
  .back:hover,.tabs button:hover,.search-box button:hover,.delete:hover{color:#ff88bf}
  .category-list a:not([aria-current]):hover{background:#25192d;color:#fff}
  .dish:hover{background:#291c32;box-shadow:0 8px 30px #06020977}
@@ -176,6 +183,7 @@
  .shop .topbar .brand{width:116px}
  .shop .basket{padding:11px 18px;min-height:44px}
  .menu-hero .wrap{min-height:190px}
+ .menu-downloads small span{display:none}
  .shelf{display:block;margin-top:18px}
  .shelf aside{display:none}
  .category-list{position:relative;top:auto;display:flex;gap:8px;padding-block:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;max-height:none;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
@@ -200,7 +208,12 @@
  .shop .basket b{padding-left:8px}
  .shop .basket:has(b:not([hidden])) span{display:none}
  .shop .basket:has(b:not([hidden])) b{border:0;padding:0}
- .menu-hero .wrap{min-height:clamp(158px,35vw,190px);padding:18px 0 24px}
+ .menu-hero{--downloads-h:54px;background:var(--black)}
+ .menu-hero:before,.menu-hero:after,.menu-hero .hero-tab{bottom:var(--downloads-h)}
+ .menu-hero .wrap{min-height:calc(clamp(158px,35vw,190px) + var(--downloads-h));padding:18px 0 calc(24px + var(--downloads-h))}
+ .menu-downloads{position:absolute;bottom:5px;left:0;right:0;margin:0;gap:8px}
+ .menu-downloads a{flex:1;min-height:44px;font-size:clamp(.8rem,3.65vw,.94rem);gap:6px;padding-inline:6px}
+ .menu-downloads small{font-size:.7rem}
  .menu-hero h1{font-size:clamp(2.6rem,10.2vw,3.8rem)}
  .menu-hero p{font-size:.94rem;margin-top:12px;gap:7px;line-height:1.28;max-width:152px}
  .menu-hero p .icon{width:23px;height:23px}
@@ -254,6 +267,8 @@
  .info .stepper:not(.added) button{padding-inline:12px}
 }
 @media(max-width:374px){
+ .menu-downloads a{gap:4px;padding-inline:3px;font-size:.78rem}
+ .menu-downloads small{font-size:.64rem}
  .shop .topbar .brand{width:94px}
  .shop .basket{padding-inline:11px}
  .dish:has(.stepper.added) .rate small{font-size:.74rem}
