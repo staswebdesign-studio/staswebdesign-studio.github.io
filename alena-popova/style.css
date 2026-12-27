@@ -1,0 +1,258 @@
+@font-face {
+  font-family: Golos;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/golos-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: Golos;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/golos-cyrillic.woff2") format("woff2");
+  unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+:root {
+  color-scheme: dark;
+  --paper: #091416;
+  --text: #f4f6f5;
+  --soft: #c2cccc;
+  --dim: #a9b8b9;
+  --line: #ffffff29;
+  --accent: #ff672b;
+  --ease: cubic-bezier(.2,.7,.25,1);
+}
+* {box-sizing: border-box}
+html {scroll-behavior: smooth; scroll-padding-top: 16px}
+body, h1, h2, h3, p, ul {margin: 0}
+body {background: var(--paper); color: var(--text); font: 400 16px/1.48 Golos, Arial, sans-serif; -webkit-font-smoothing: antialiased}
+a, button {color: inherit; cursor: pointer; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: #ff672b24; transition: color .22s, background-color .22s, border-color .22s, transform .25s var(--ease)}
+button {border: none; background: none; font: inherit; padding: 0}
+:focus-visible {outline: 2px solid #ff965f; outline-offset: 5px}
+::selection {color: #071012; background: #ff8a56}
+.symbols {position: absolute; width: 0; height: 0}
+.icon {width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0; transition: transform .35s var(--ease)}
+.skip {position: absolute; top: -100px; left: 12px; color: #0b1517; background: white; padding: 12px; z-index: 5}
+.skip:focus {top: 12px}
+.wrap {width: min(89%, 1380px); margin-inline: auto}
+header {background: #0a1517; border-bottom: 1px solid var(--line)}
+.mast, .brand, nav, .number, .btn, .more, .geo, .actions, .section-head, .call, footer {display: flex; align-items: center}
+.mast {min-height: clamp(76px,6vw,94px); justify-content: space-between; gap: clamp(20px,2.1vw,36px)}
+.brand {gap: 16px; font-size: clamp(17px,1.4vw,22px); font-weight: 550; letter-spacing: -.038em}
+.brand img {width: 54px; height: auto}
+nav {gap: clamp(24px,2.5vw,42px); margin-inline: auto; font-size: 15px}
+nav > * {padding: 12px 0}
+.number {gap: 10px; white-space: nowrap; font-size: 17px; letter-spacing: -.02em; font-weight: 500; min-height: 44px}
+.number .icon, .geo .icon {color: var(--accent)}
+.number .icon {width: 18px; height: 18px}
+.btn, .more {width: fit-content; justify-content: center; gap: 12px; min-height: 56px; font-size: 16px; font-weight: 550; letter-spacing: -.02em}
+.btn {background: var(--accent); color: #0c1415; padding: 14px 27px; border-radius: 5px}
+.btn .down {margin-left: 14px; width: 21px; height: 21px}
+.btn.outline {border: 1px solid #9eafaf80; min-height: 44px; color: var(--text); background: transparent; padding: 10px 18px; font-size: 15px; gap: 10px}
+.outline .icon {width: 18px; height: 18px}
+.more .icon {width: 18px; height: 18px; color: var(--accent)}
+.btn:active, button:active {transform: scale(.98)}
+
+/* The portrait, plotted curves and ruled baseline share the same scale. */
+.hero, .contact {position: relative; isolation: isolate; overflow: clip; background: radial-gradient(ellipse at 74% 40%,#243638 0,transparent 55%),linear-gradient(110deg,#0c1c1f,#0b171a 45%,#091213)}
+.hero::before, .contact::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#b3d7d413 1px,transparent 1px) center/100px 100%,
+              linear-gradient(#b3d7d413 1px,transparent 1px) center/100% 100px;
+  mask-image: linear-gradient(90deg,#0004,#0007 42%,black 66%);
+}
+.intro {display: flex; align-items: center; position: relative; min-height: clamp(485px,38.5vw,598px)}
+.lead {position: relative; padding-block: 54px 64px; width: 60%}
+.geo {gap: 9px; color: #d0d9d9; font-size: 15px}
+.geo span {display: block; width: 4px; height: 4px; background: #91a3a3; border-radius: 50%; margin-inline: 5px}
+h1, h2, h3 {font-weight: 500; text-wrap: balance; line-height: 1.08}
+h1 {font-size: clamp(64px,7.05vw,109px); margin: 18px 0 22px -.045em; line-height: 1.03; letter-spacing: -.041em}
+h1::first-letter {letter-spacing: -.008em}
+.role {font-size: clamp(27px,2.4vw,37px); letter-spacing: -.028em; line-height: 1.18}
+.summary {max-width: 25.5em; font-size: clamp(17px,1.36vw,21px); margin-top: 24px; color: var(--soft); letter-spacing: -.008em; text-wrap: pretty}
+.actions {margin-top: 34px; gap: 34px; flex-wrap: wrap}
+.portrait {position: absolute; bottom: 0; right: 2%; width: min(42%,565px); aspect-ratio: 1}
+.portrait {--outline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201254%201254%22%3E%20%3Cfilter%20id%3D%22edge%22%3E%3CfeGaussianBlur%20stdDeviation%3D%221.6%22%2F%3E%3C%2Ffilter%3E%20%3Cpath%20fill%3D%22white%22%20filter%3D%22url(%23edge)%22%20d%3D%22M29%201270%20Q49%201118%2076%201029%20Q90%20980%20123%20966%20Q164%20950%20278%20911%20Q343%20884%20384%20853%20L424%20803%20L458%20753%20Q462%20746%20472%20743%20L478%20740%20L474%20712%20Q455%20686%20435%20634%20L420%20596%20Q403%20603%20387%20571%20Q370%20538%20372%20495%20Q372%20460%20385%20456%20L382%20439%20Q373%20386%20396%20305%20Q412%20242%20453%20212%20Q457%20182%20482%20153%20Q503%20130%20534%20123%20Q584%2086%20642%2094%20Q686%2089%20736%20107%20Q786%20123%20803%20160%20Q830%20185%20835%20209%20Q858%20230%20871%20274%20Q890%20341%20887%20433%20L882%20473%20Q872%20532%20846%20584%20L829%20616%20Q818%20658%20792%20696%20L785%20777%20Q801%20783%20822%20822%20L840%20854%20L903%20890%20Q957%20914%201108%20959%20Q1145%20962%201165%201047%20L1220%201270Z%22%2F%3E%20%3C%2Fsvg%3E")}
+.portrait > img {position: absolute; width: 100%; height: auto; bottom: 0; left: 0; mask: var(--outline) center/contain no-repeat; filter: saturate(.83)}
+.wave {position: absolute; width: 210%; left: -52%; bottom: -2%; height: 106%; background: url("img/wave.svg") center/100% 100% no-repeat; mask-image: linear-gradient(90deg,transparent 5%,#000 26%); transform-origin: 52% 64%; animation: plot 1.6s var(--ease) both}
+@keyframes plot {from {opacity: .35; transform: translateY(5%) scaleY(.75)}}
+.guides {position: absolute; inset: 11% -1% 15%; border-inline: 1px dashed #d0e4e029; border-block: 1px dashed #d0e4e029}
+.guides i {position: absolute; width: 13px; height: 13px; background: linear-gradient(#ffffff82 0 0) center/1px 100% no-repeat,linear-gradient(#ffffff82 0 0) center/100% 1px no-repeat}
+.guides i:nth-child(1) {left: -7px; top: -7px}
+.guides i:nth-child(2) {right: -7px; top: -7px}
+.guides i:nth-child(3) {left: -7px; bottom: -7px}
+.guides i:nth-child(4) {right: -7px; bottom: -7px}
+.scale {position: absolute; inset: auto 0 0; height: 16px; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(90deg,#d1e8e888 0 1px,transparent 1px 70px) 5.5vw bottom/auto 100% repeat-x,repeating-linear-gradient(90deg,#d1e8e862 0 1px,transparent 1px 7px) 5.5vw bottom/auto 35% repeat-x; mask-image: linear-gradient(90deg,transparent 0,#000 6%,#000 55%,transparent 68% 88%,#000)}
+.work {padding: clamp(44px,3.8vw,60px) 0 clamp(68px,6vw,100px); background: linear-gradient(115deg,#101f21,transparent 66%)}
+.section-head {justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 40px}
+h2 {font-size: clamp(42px,3.85vw,60px); letter-spacing: -.04em}
+.section-head p {color: var(--soft); font-size: clamp(15px,1.2vw,18px); letter-spacing: -.018em}
+.services {display: grid; grid-template-columns: repeat(5,1fr); margin-inline: max(-1.75vw,-28px)}
+.service {position: relative; display: flex; flex-direction: column; align-items: start; padding-inline: min(1.75vw,28px)}
+.service + .service {border-left: 1px solid #c5deda3d}
+.service > img {display: block; margin: -4px auto 24px -8px; width: clamp(108px,9.6vw,148px); height: auto; transition: transform .55s var(--ease)}
+.service h3 {font-size: clamp(19px,1.68vw,26px); letter-spacing: -.03em; margin-bottom: 14px; line-height: 1.12}
+.service p {color: var(--soft); font-size: clamp(15px,1.18vw,18px); line-height: 1.42; margin-bottom: 22px; letter-spacing: -.006em; text-wrap: pretty}
+.service .more {margin-top: auto; min-height: 44px; margin-bottom: -10px; gap: 8px; font-size: 15px}
+.service .more::after {content: ""; position: absolute; inset: 0}
+.service .more:active {transform: none}
+.service:focus-within .more {color: var(--accent)}
+.contact {border-block: 1px solid var(--line); background: #101f21}
+.contact::before {opacity: .6}
+.contact-grid {display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 9%; padding-block: clamp(60px,6vw,96px)}
+.contact p {color: var(--soft); font-size: clamp(17px,1.32vw,20px); letter-spacing: -.015em; margin-top: 20px; max-width: 34em}
+.contact p + p {margin-top: 12px}
+.call {position: relative; gap: 12px; margin-bottom: 22px}
+.call .number {font-size: clamp(30px,3.25vw,52px); letter-spacing: -.035em}
+.call .phone {display: none}
+.copy-number, .up, .close {width: 44px; height: 44px; display: grid; place-items: center; color: var(--soft)}
+.call [role] {position: absolute; top: -24px; font-size: 14px; color: var(--soft)}
+footer {color: var(--dim); padding: 28px 0; gap: 36px; font-size: 14px}
+footer span {margin-right: auto}
+.up {border: 1px solid var(--line); border-radius: 50%; transform: rotate(180deg)}
+html:has(dialog[open]) {overflow: hidden}
+dialog {border: 1px solid #425356; background: #102023; color: var(--text); border-radius: 10px; width: min(680px,94vw); max-width: none; padding: 0; max-height: 90vh; max-height: 90dvh; scroll-padding-top: 88px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #758382 transparent}
+dialog::backdrop {background: #020809cf}
+dialog[open] {animation: reveal .28s var(--ease)}
+dialog[open]::backdrop {animation: fade .25s var(--ease)}
+@keyframes reveal {from {opacity: 0; transform: translateY(24px)}}
+@keyframes fade {from {opacity: 0}}
+.sheet {--inset: 44px; padding: 0 var(--inset) 44px; line-height: 1.55; overflow-wrap: anywhere}
+.sheet-top {display: flex; justify-content: space-between; align-items: center; background: #102023; position: sticky; top: 0; z-index: 1; margin: 0 calc(-1 * var(--inset)) 24px; padding: 14px 18px 14px var(--inset); border-bottom: 1px solid var(--line)}
+.sheet-top img {width: 60px; height: 60px}
+.close {color: var(--text); background: #17292c; border: 1px solid #516265; border-radius: 50%}
+.avatar {border-radius: 50%}
+.sheet h2 {font-size: clamp(30px,3vw,42px); margin-bottom: 22px; text-wrap: pretty}
+.sheet h3 {font-size: 21px; line-height: 1.25; letter-spacing: -.025em; margin-top: 24px; text-wrap: pretty}
+.sheet p, .sheet ul {color: #d1dada; margin-top: 12px; padding: 0}
+.sheet li {margin-left: 18px; padding-left: 6px}
+.sheet li::marker {color: var(--accent)}
+.sheet li + li {margin-top: 10px}
+.sheet > a {margin-top: 28px}
+.mast:has(> .brand + .reach) .brand {margin-right: auto}
+.policy {max-width: 760px; padding-block: 64px}
+.policy h1 {font-size: clamp(36px,5vw,60px); margin-block: 0 40px; letter-spacing: -.045em; overflow-wrap: anywhere}
+.policy h2 {font-size: 26px; margin: 32px 0 12px; letter-spacing: -.025em}
+.policy p {color: var(--soft); font-size: 18px}
+.policy a:not(.btn) {color: #ff925e}
+.policy .btn {margin-top: 36px}
+@media (hover:hover) {
+  a:hover, button:hover, .service:hover .more {color: #ff8149}
+  .btn:hover {color: #0c1415; background: #ff884f}
+  .btn.outline:hover {color: var(--text); background: #ffffff0e; border-color: #d4dedd}
+  .btn:hover .down {transform: translateY(3px)}
+  .more:hover .icon, .service:hover .diagonal {transform: translate(3px,-3px)}
+  .service:hover img {transform: translateY(-5px) rotate(-6deg) scale(1.07)}
+  .service:nth-child(odd):hover img {transform: translateY(-5px) rotate(8deg) scale(1.07)}
+}
+@media (max-width: 1120px) {
+  .wrap {width: 91%}
+  .brand {gap: 10px}
+  .brand img {width: 48px}
+  .mast {gap: 17px}
+  nav {gap: 20px}
+  .btn.outline {padding-inline: 14px}
+  .service h3 {font-size: 1.84vw}
+  .service {padding-inline: 1.3vw}
+  .services {margin-inline: -1.3vw}
+  .portrait {width: 45%; right: 0}
+  .lead {width: 55%}
+  .summary {max-width: 24em}
+  .role {font-size: 2.55vw}
+  .intro {min-height: auto}
+}
+@media (max-width: 960px) {
+  .brand span {display: none}
+  .wave {mask-image: linear-gradient(90deg,transparent 19%,#000 30%)}
+  .section-head {display: block; margin-bottom: 24px}
+  .section-head p {margin-top: 12px}
+  .services {display: block; margin: 0}
+  .service {display: grid; grid-template-columns: 15% 25% 1fr auto; gap: 16px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line)}
+  .service + .service {border-left: 0}
+  .service > img {width: 100%; max-width: 105px; margin: 0}
+  .service h3, .service p, .service .more {margin: 0}
+  .service h3 {font-size: 20px}
+  .service .more {font-size: 0; padding-inline: 10px; gap: 0}
+  .service .more .icon {width: 24px; height: 24px}
+  .work {padding-bottom: 32px}
+  h1 {font-size: 7.2vw}
+  .lead {padding-block: 38px 50px}
+  .role {font-size: 2.75vw}
+  .actions {gap: 22px; margin-top: 28px}
+  .btn {padding: 12px 20px}
+  .summary {max-width: 95%; font-size: 16px}
+  .portrait {width: 48%; right: -2%}
+  .contact-grid {gap: 4%}
+  footer {gap: 18px; font-size: 13px}
+}
+@media (max-width: 740px) {
+  .wrap {width: calc(100% - 40px)}
+  .mast {min-height: 64px; gap: 12px}
+  .brand img {width: 42px}
+  .mast:has(> .brand + .reach) .brand {margin-right: 0}
+  nav, .verb {display: none}
+  .mast .number {font-size: 15px; gap: 7px}
+  .mast .phone {width: 16px; height: 16px}
+  .btn.outline {font-size: 14px; min-height: 38px; padding: 7px 11px; gap: 7px}
+  .outline .icon {width: 16px; height: 16px}
+  .hero {background: radial-gradient(ellipse 90% 46% at 51% 20%,#273a3c 0,transparent 95%),#0c1a1d}
+  .hero::before {background-size: 66px 100%,100% 66px; mask-image: linear-gradient(black,#0008 45%,transparent 94%)}
+  .intro {display: block; max-width: 510px}
+  .portrait {position: relative; width: min(74vw,330px); right: auto; margin: 0 auto; padding: 0}
+  .portrait > img {mask-image: var(--outline),linear-gradient(black 80%,transparent 100%); mask-composite: intersect}
+  .wave {background-size: cover; width: 218%; left: -62%; bottom: 4%; mask-image: linear-gradient(black 86%,transparent)}
+  .guides {inset: 16% -3% 22%}
+  .lead {width: 100%; padding: 0 0 46px; margin-top: 4px}
+  .geo {font-size: 13px; gap: 6px}
+  .geo .icon {width: 16px; height: 16px}
+  h1 {font-size: min(13vw,74px); margin: 12px 0 14px -.045em}
+  .role {font-size: clamp(19px,5.68vw,28px); line-height: 1.2}
+  .summary {max-width: none; margin-top: 16px; font-size: 16px; line-height: 1.44}
+  .actions {gap: 24px; margin-top: 24px}
+  .btn, .more {min-height: 50px; font-size: 15px; gap: 10px}
+  .btn .down {margin-left: 6px; width: 19px; height: 19px}
+  .scale {mask-image: none; height: 12px}
+  h2 {font-size: clamp(29px,8.6vw,42px)}
+  .work {padding: 36px 0 16px}
+  .section-head {margin-bottom: 22px}
+  .section-head p {max-width: 24em; text-wrap: pretty; font-size: 15px}
+  .service {grid-template-columns: 22% 1fr; gap: 8px 18px; padding: 24px 0; align-items: start}
+  .service > img {grid-row: 1/4; width: 110%; margin: -4px 0 0 -6%}
+  .service h3 {font-size: 21px; text-wrap: pretty}
+  .service h3 br {display: none}
+  .service .more {font-size: 14px; padding: 0; gap: 6px; min-height: 40px; margin-bottom: -10px}
+  .service .more .icon {width: 17px; height: 17px}
+  .contact-grid {display: block; padding: 40px 0 44px}
+  .connection {margin-top: 32px}
+  .contact p {font-size: 16px; margin-top: 16px}
+  .call {gap: 4px; margin-bottom: 14px}
+  .call .number {font-size: clamp(26px,8vw,36px)}
+  footer {display: grid; grid-template-columns: 1fr auto; gap: 0; padding-block: 24px}
+  footer span {margin-bottom: 10px}
+  footer a:not(.up) {grid-column: 1; padding-block: 10px}
+  .up {grid-area: 1/2/4/3}
+  .sheet {--inset: 20px; padding-bottom: 28px}
+  .sheet-top {margin-bottom: 20px; padding-block: 10px; padding-right: 12px}
+  .sheet-top img {width: 48px; height: 48px}
+  .sheet h2 {font-size: clamp(25px,7.65vw,30px)}
+  dialog {scroll-padding-top: 70px}
+  .sheet h3 {font-size: 19px}
+  .sheet .actions {gap: 12px 20px}
+  .sheet p, .sheet li {font-size: 15px}
+  .policy {padding-block: 40px}
+}
+@media (max-width: 374px) {
+  .wrap {width: calc(100% - 32px)}
+  .mast {gap: 6px}
+  .mast .phone {display: none}
+  .brand img {width: 38px}
+  .actions {gap: 16px}
+  .btn, .more {font-size: 14px; gap: 7px}
+  .btn {padding-inline: 16px}
+  .service {column-gap: 14px}
+  .service h3 {font-size: 19px}
+  .role {font-size: 5.65vw}
+}
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior: auto}
+  *, *::before, *::after, dialog[open]::backdrop {animation: none !important; transition: none !important}
+}
