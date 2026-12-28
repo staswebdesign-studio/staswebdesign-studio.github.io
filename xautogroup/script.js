@@ -14,7 +14,7 @@ const countries=[
 ];
 const lands=$$('.land'),play=$('#play'),stage=$('.show');
 const time=(ms)=>reduce.matches?0:ms;
-let paused=reduce.matches,autoTimer,inHero=true,previous=0,entry=0;
+let paused=reduce.matches,autoTimer,inHero=true,fade,entry=0;
 function autoPlay(){
  clearTimeout(autoTimer);
  play.classList.toggle('paused',paused);
@@ -22,12 +22,38 @@ function autoPlay(){
  if(!paused&&inHero&&!document.hidden&&!$('dialog[open]'))
   autoTimer=setTimeout(()=>changeMarket(market+1),7400);
 }
-function changeMarket(index){
+async function changeMarket(index){
  const next=(index+3)%3;
  if(next===market){autoPlay();return}
  const token=++entry;
- const [file,model,where,info]=countries[next];
+ const [,model,where,info]=countries[next];
  market=next;
+ clearTimeout(autoTimer);
+ const cam=$('.camera'),image=lands[next];
+ fade?.cancel();
+ // Keep the current picture fully visible until its replacement is ready.
+ try{await image.decode()}catch{
+  if(token!==entry)return;
+  const source=$('source',image.parentNode);
+  if(source&&!image.naturalWidth){
+   source.remove();
+   try{await image.decode()}catch{}
+  }
+ }
+ if(token!==entry)return;
+ if(!image.naturalWidth){
+  market=lands.findIndex(im=>im.getAttribute('aria-hidden')!=='true');
+  autoPlay();return;
+ }
+ const dim={opacity:.23},lit={opacity:1};
+ if(!reduce.matches){
+  fade=cam.animate([lit,dim],{duration:185,easing:'ease-in',fill:'forwards'});
+  try{await fade.finished}catch{return}
+  if(token!==entry)return;
+  fade.cancel();
+ }
+ lands.forEach((im,i)=>im.setAttribute('aria-hidden',i!==next));
+ if(!reduce.matches)fade=cam.animate([dim,lit],{duration:260,easing:'ease-out'});
  $$('[data-market]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.market)===next));
  $('.meter b').textContent='0'+(next+1);
  $('.meter').style.setProperty('--amount',(next+1)/3*100+'%');
@@ -37,16 +63,6 @@ function changeMarket(index){
  $('.geo .pill').innerHTML='Расчёт из '+where+' '+ic('out');
  if(!reduce.matches)for(const el of [caption,$('.route')])el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,easing:'ease-out'});
  moveRoute(next);
- // На середине перехода показываем только чистый фон. В кадре всегда одна машина.
- const cam=$('.camera');
- cam.classList.add('dissolve');
- clearTimeout(previous);
- previous=setTimeout(async()=>{
-  try{await lands[next].decode()}catch{}
-  if(token!==entry)return;
-  lands.forEach((im,i)=>im.setAttribute('aria-hidden',i!==next));
-  requestAnimationFrame(()=>{if(token===entry)cam.classList.remove('dissolve')});
- },time(645));
  autoPlay();
 }
 play.onclick=()=>{paused=!paused;autoPlay()};
@@ -147,59 +163,127 @@ $$('main details').forEach(el=>{
   unfold(el,opening);
  };
 });
-let reviewCount=3;
-function showReviews(){
- $$('.quotes figure').forEach((el,i)=>el.hidden=i>=reviewCount);
- $('#moreReviews').hidden=reviewCount>=$$('.quotes figure').length;
+function moreState(button,count,total,step,label){
+ const full=count>=total;
+ button.hidden=total<=step;
+ button.firstChild.nodeValue=(full?'Свернуть':label)+' ';
+ button.classList.toggle('fold',full);
+ button.setAttribute('aria-expanded',String(count>step));
+}
+function collapseList(button,removeRows){
+ // Keep the control in place even when many screens disappear above it.
+ const top=button.getBoundingClientRect().top;
+ removeRows();
+ const y=window.scrollY+button.getBoundingClientRect().top-top;
+ if(scroll){scroll.resize();scroll.scrollTo(y,{immediate:true})}
+ else window.scrollTo({top:y,behavior:'instant'});
+ button.focus({preventScroll:true});
  refresh();
 }
-$('#moreReviews').onclick=()=>{reviewCount+=3;showReviews()};
+const reviews=$$('.quotes figure'),moreReviews=$('#moreReviews');
+let reviewCount=3;
+function showReviews(){
+ reviews.forEach((el,i)=>el.hidden=i>=reviewCount);
+ moreState(moreReviews,reviewCount,reviews.length,3,'Ещё отзывы');
+ refresh();
+}
+moreReviews.onclick=()=>{
+ if(reviewCount>=reviews.length){
+  collapseList(moreReviews,()=>{reviewCount=3;showReviews()});
+ }else{
+  const first=reviews[reviewCount];
+  reviewCount+=3;showReviews();
+  $('a',first)?.focus({preventScroll:true});
+ }
+};
 showReviews();
 
 const order=[7,20,1,16,22,11,9,18,6,14,2,17,5,13,21,4,10,19,0,8,24,3,12,23,15];
 const query=$('#query'),type=$('#bodytype'),limit=$('#limit'),year=$('#year'),sort=$('#sort'),grid=$('.cards');
 const group=[],norm=str=>str.toLowerCase().replace(/[\s().-]/g,'');
-let maxResults=6;
+const pageSize=6,more=$('#more');
+let found=[],pendingPage;
 const names={'бмв':'bmw','ауди':'audi','киа':'kia','фольксваген':'volkswagen','фольцваген':'volkswagen','тойота':'toyota','тойота тундра':'toyota tundra','ниссан':'nissan','хонда':'honda','мерседес':'mercedes','джип':'jeep','форд':'ford','митсубиси':'mitsubishi','додж':'dodge'};
-function render(){
- const text=query.value.trim().toLowerCase().replace(/^[а-яё]+/,m=>names[m]||m);
- const found=order.map(id=>cars[id]).filter(c=>
-  norm(c.name+c.year+c.trim).includes(norm(text))&&(!type.value||c.type===type.value)
-  &&(!limit.value||c.price<=Number(limit.value))&&(!year.value||c.year==year.value));
- if(sort.value)found.sort((a,b)=>sort.value==='year'?b.year-a.year:(a.price-b.price)*Number(sort.value));
- $('#count').textContent='Найдено '+found.length+' из '+cars.length;
- $('.none').hidden=!!found.length;
- $('#more').hidden=maxResults>=found.length;
- $('.reset').hidden=![query,type,limit,year,sort].some(el=>el.value);
- grid.innerHTML=found.slice(0,maxResults).map(c=>
+function preparePage(offset){
+ if(offset>=found.length)return null;
+ const batch=document.createElement('div');
+ batch.innerHTML=found.slice(offset,offset+pageSize).map(c=>
   `<article class="auto">
    <button class="vehicle" data-open="`+c.id+`">
-   <span class="photo"><img loading="lazy" src="`+photo(c)+`" alt="`+c.name+`" width="800" height="550"></span>
+   <span class="photo"><img decoding="async" fetchpriority="low" src="`+photo(c)+`" alt="`+c.name+`" width="800" height="550"></span>
    <strong>`+c.name+`</strong><span class="meta">`+c.year+' · '+num(c.km)+' км · '+c.gear+`</span>
    </button>
    <button class="round cmp" data-compare="`+c.id+`" aria-pressed="false" aria-label="Сравнить `+c.name+' '+c.year+`">`+ic('compare')+'<span>Сравнить</span>'+`</button>
    <div class="cardfoot"><b>`+price(c)+`</b><button data-open="`+c.id+`">Подробнее `+ic('out')+`</button></div>
    </article>`).join('');
- updateCompare();refresh();
- if(typeof syncSelects==='function')syncSelects();
- for(const c of found.slice(0,maxResults))warm(photo(c));
- if(!reduce.matches)$$('.auto',grid).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,5)*45,fill:'backwards'}));
+ // Decode only the next batch, then move those same elements into the grid.
+ const ready=Promise.all($$('img',batch).map(img=>img.decode().catch(()=>{})));
+ return {batch,ready};
 }
-[query,type,limit,year,sort].forEach(control=>control.addEventListener('input',()=>{maxResults=6;render()}));
-$('.reset').onclick=()=>{[query,type,limit,year,sort].forEach(el=>el.value='');maxResults=6;render()};
-$('#more').onclick=()=>{maxResults+=6;render();grid.children[maxResults-6]?.querySelector('button').focus({preventScroll:true})};
+function nextPage(){
+ const count=grid.childElementCount;
+ moreState(more,count,found.length,pageSize,'Показать ещё');
+ more.removeAttribute('aria-busy');
+ pendingPage=preparePage(count);
+ refresh();
+}
+function appendPage(page){
+ const added=[...page.batch.children];
+ syncCompareButtons(page.batch);
+ grid.append(...added);
+ if(!reduce.matches)added.forEach((el,i)=>el.animate(
+  [{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'translateY(0)'}],
+  {duration:520,delay:i*55,easing:'cubic-bezier(.2,.72,.25,1)',fill:'backwards'}));
+ nextPage();
+}
+function render(){
+ const text=query.value.trim().toLowerCase().replace(/^[а-яё]+/,m=>names[m]||m);
+ found=order.map(id=>cars[id]).filter(c=>
+  norm(c.name+c.year+c.trim).includes(norm(text))&&(!type.value||c.type===type.value)
+  &&(!limit.value||c.price<=Number(limit.value))&&(!year.value||c.year==year.value));
+ if(sort.value)found.sort((a,b)=>sort.value==='year'?b.year-a.year:(a.price-b.price)*Number(sort.value));
+ $('#count').textContent='Найдено '+found.length+' из '+cars.length;
+ $('.none').hidden=!!found.length;
+ $('.reset').hidden=![query,type,limit,year,sort].some(el=>el.value);
+ grid.replaceChildren();
+ if(found.length)appendPage(preparePage(0));
+ else nextPage();
+ syncSelects();
+}
+[query,type,limit,year,sort].forEach(control=>control.addEventListener('input',render));
+$('.reset').onclick=()=>{[query,type,limit,year,sort].forEach(el=>el.value='');render()};
+more.onclick=async()=>{
+ if(more.hasAttribute('aria-busy'))return;
+ const page=pendingPage;
+ if(!page){
+  collapseList(more,()=>{
+   while(grid.childElementCount>pageSize)grid.lastElementChild.remove();
+   nextPage();
+  });
+  return;
+ }
+ more.setAttribute('aria-busy','true');
+ await Promise.race([page.ready,new Promise(done=>setTimeout(done,700))]);
+ if(page!==pendingPage)return;
+ const first=$('.vehicle',page.batch);
+ appendPage(page);
+ first.focus({preventScroll:true});
+};
 const params=c=>[['Год выпуска',c.year],['Комплектация',c.trim],['Пробег',num(c.km)+' км'],['Двигатель',c.motor],['Коробка',c.gear],['Привод',c.drive]];
 const key='xauto.compare.v2';
 try{const saved=JSON.parse(localStorage.getItem(key)||'[]');group.push(...new Set(saved.filter(id=>Number.isInteger(id)&&cars[id])))}catch{}
-function updateCompare(){
- try{localStorage.setItem(key,JSON.stringify(group))}catch{}
- $$('.cmp').forEach(btn=>{
+function syncCompareButtons(root){
+ $$('.cmp',root).forEach(btn=>{
   const yes=group.includes(+btn.dataset.compare),c=cars[+btn.dataset.compare];
   btn.setAttribute('aria-pressed',yes);
   $('span',btn).textContent=yes?'Убрать':'Сравнить';
   btn.title=yes?'Убрать из сравнения':'Добавить к сравнению';
   btn.setAttribute('aria-label',btn.title+' '+c.name+' '+c.year);
  });
+}
+function updateCompare(){
+ try{localStorage.setItem(key,JSON.stringify(group))}catch{}
+ syncCompareButtons(grid);
  $('.tray').hidden=!group.length;
  $('#openCmp').innerHTML=ic('compare')+'К сравнению <b>'+group.length+'</b>';
  if(group.length&&!reduce.matches)$('#openCmp b').animate([{transform:'scale(.8)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:350});
@@ -433,7 +517,7 @@ for(const [el,rows] of [[query,catalogNames],[fields.model,models],[fields.money
   let found=rows.filter(t=>isMoney?norm(t).startsWith(search):norm(t).includes(search));
   if(isMoney&&!found.length&&search.length<6&&+search)found=['000','0000','00000','000000'].map(s=>+(search+s)).filter(n=>n>=100000&&n<=99999999).map(num);
   showChoices(el,found.map(s=>s+(isMoney?' ₽':'')),(_,i)=>{
-   el.value=found[i];if(el===query){maxResults=6;render()}
+   el.value=found[i];if(el===query){render()}
    el.blur();
   });
  }
@@ -443,6 +527,7 @@ for(const [el,rows] of [[query,catalogNames],[fields.model,models],[fields.money
  el.addEventListener('focus',open);
 }
 render();
+updateCompare();
 
 // Координаты на сфере с центром обзора в районе Японского моря.
 const rad=Math.PI/180,eye=1.74,mid=40*rad,focus=130.2;
