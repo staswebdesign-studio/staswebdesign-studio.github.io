@@ -26,9 +26,9 @@
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
-      element.classList.add(element.matches('.star-row') ? 'lit' : 'seen');
+      element.classList.add('seen');
       reveal.unobserve(element);
     }
   }, {threshold:0});
-  document.querySelectorAll('[data-reveal],.star-row').forEach(element => reveal.observe(element));
+  document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
 })();
