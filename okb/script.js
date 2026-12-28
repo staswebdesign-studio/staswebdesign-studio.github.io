@@ -147,9 +147,9 @@
     node.animate([{opacity:.5,transform:'translateY('+shift+'px)'},{opacity:1,transform:'none'}],
       {duration:260,easing:'cubic-bezier(.23,1,.32,1)'});
   };
-  function showScene(index, keyboard = false) {
+  function showScene(index, transition = 'auto') {
     active = (index + orders.length) % orders.length;
-    hero.classList.toggle('instant', keyboard);
+    hero.dataset.transition = transition;
     frames.forEach((frame, i) => {
       frame.classList.toggle('current', i === active);
       frame.setAttribute('aria-hidden', String(i !== active));
@@ -157,7 +157,7 @@
   }
   let story = 0;
   function selectOrder(index, keyboard = false) {
-    showScene(index, keyboard);
+    showScene(index, keyboard ? 'instant' : 'manual');
     story = active;
     reports.forEach((report, i) => { report.hidden = i !== story; });
     choices.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.slide) === story)));
@@ -196,6 +196,8 @@
     scheduleScene();
   });
   sceneObserver.observe(hero);
+  $('.hero-prev').addEventListener('click', event => selectOrder(active - 1, event.detail === 0));
+  $('.hero-next').addEventListener('click', event => selectOrder(active + 1, event.detail === 0));
   choices.forEach(button => button.addEventListener('click', event => selectOrder(Number(button.dataset.slide),event.detail === 0)));
   function handleKeys(event) {
     if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;

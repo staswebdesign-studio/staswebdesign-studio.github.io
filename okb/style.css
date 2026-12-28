@@ -97,11 +97,11 @@ dialog .bar{position:sticky;top:0;background:var(--road);z-index:1}
   --road-fade:#000 78%,#000e 82%,#000b 86%,#0006 91%,#0002 95%,transparent;
   mask-image:linear-gradient(transparent,#000 16%,var(--road-fade));
 }
+.hero-controls{display:none;position:absolute;right:var(--edge);bottom:clamp(24px,4.5svh,56px);gap:10px}
+.hero-controls .circle{width:44px;height:44px;min-height:44px;border-color:#ffffff52;background-color:#0d131a40;color:#ffffffe0}
+.hero-controls .ico{width:20px;height:20px;stroke-width:1.6}
 .intro{flex:1;display:flex;align-items:center;padding-top:var(--bar)}
 .copy{padding-bottom:1.3vw}
-.hero-rating{display:flex;align-items:center;gap:.7em;width:fit-content;min-height:44px;margin-bottom:clamp(8px,1vw,18px);font-size:clamp(16px,1.25vw,22px);line-height:1.2;font-weight:700;white-space:nowrap}
-.hero-rating svg{width:6em;height:auto;fill:#ffb534;stroke:#ffb534;stroke-width:1.2;stroke-linejoin:round}
-.hero-rating:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
 h1{margin-left:-.04em;font-size:6.18vw;letter-spacing:-.038em;line-height:1.01}
 .copy p{font-size:clamp(17px,1.52vw,28px);line-height:1.4;letter-spacing:-.017em;color:#f1f3f6;margin-top:clamp(20px,1.9vw,38px)}
 .copy .action{margin-top:clamp(28px,2.6vw,52px);min-height:clamp(58px,4.55vw,78px);font-size:clamp(18px,1.32vw,23px);padding-inline:clamp(24px,2.1vw,40px);gap:clamp(28px,2.6vw,52px)}
@@ -217,6 +217,7 @@ address{font-style:normal;font-weight:700;font-size:clamp(20px,1.6vw,26px);lette
 @media(hover:hover) and (pointer:fine){
   .desktop-nav a:hover::after{transform:scaleX(1)}
   .circle:hover,.call-link:hover{color:var(--ink);background:white;border-color:white}
+  .hero-controls .circle:hover{color:white;background-color:#ffffff21;border-color:#ffffff99}
   .action:hover{background:#ff8157}
   .action:hover .ico,.text-link:hover .ico{transform:translate(2px,-2px)}
   .foot a:not(.circle):hover,.numbers a:hover,.address .text-link:hover,.city:hover,.place-choices a:hover,.menu-body a:not(.action):hover{color:#ff956e}
@@ -273,7 +274,6 @@ address{font-style:normal;font-weight:700;font-size:clamp(20px,1.6vw,26px);lette
   .panorama::after{background:linear-gradient(#080f18d9,#080f187d var(--bar),transparent 40%,transparent 74%,#070e1799),linear-gradient(90deg,#080f17a6,transparent 60%)}
   .bar .brand{width:96px}
   .intro .copy{padding-bottom:0}
-  .hero-rating{font-size:14px;margin-bottom:0}
   .copy p{margin-top:12px;font-size:1.71vw;letter-spacing:normal}
   .copy .action{min-height:46px;margin-top:12px;font-size:16px;padding:12px 20px}
   .thumbs button{width:68px;height:44px}
@@ -319,7 +319,7 @@ address{font-style:normal;font-weight:700;font-size:clamp(20px,1.6vw,26px);lette
   .brand{width:clamp(96px,27vw,126px)}
   .identity{gap:0}
   .city{display:none}
-  /* Keep the car above the rating and copy on phones. */
+  /* Keep the car above the copy on phones. */
   .hero{
     display:grid;grid-template-columns:minmax(0,1fr);
     grid-template-rows:minmax(calc(var(--bar) + 52vw),1fr) auto;
@@ -331,7 +331,6 @@ address{font-style:normal;font-weight:700;font-size:clamp(20px,1.6vw,26px);lette
     grid-area:2/1;padding-top:0;
     padding-bottom:max(env(safe-area-inset-bottom),clamp(12px,12svh - 48px,64px))
   }
-  .hero-rating{margin-bottom:10px}
   .copy{width:100%;padding-bottom:0}
   .copy h1{font-size:clamp(44px,14vw,86px);line-height:1.02}
   .copy p{font-size:clamp(15px,4.3vw,24px);margin-top:20px;line-height:1.42;letter-spacing:normal}
@@ -398,7 +397,6 @@ address{font-style:normal;font-weight:700;font-size:clamp(20px,1.6vw,26px);lette
   .policy .action{gap:12px;padding-inline:16px;font-size:17px}
 }
 @media(max-height:760px) and (max-width:620px){
-  .hero-rating{margin-bottom:4px}
   .copy p{margin-top:16px}
   .copy .action{margin-top:20px}
 }
@@ -406,7 +404,6 @@ address{font-style:normal;font-weight:700;font-size:clamp(20px,1.6vw,26px);lette
   .hero .copy h1{font-size:clamp(40px,12.5vw,60px)}
   .copy .action{min-height:48px;padding-block:12px;margin-top:12px}
   .copy p{margin-top:10px}
-  .hero-rating{margin-bottom:0;font-size:15px}
 }
 @media(max-width:539px) and (max-height:560px){
   dialog{--bar:60px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
@@ -422,7 +419,7 @@ address{font-style:normal;font-weight:700;font-size:clamp(20px,1.6vw,26px);lette
   *,*::before,*::after{animation:none!important;transition:none!important}
   :is(button,.action,.circle,.call-link):active,.frame,.ico:not(.back):not(.up .ico){transform:none!important}
 }
-.hero.instant .frame{transition:none}
+.hero[data-transition="instant"] .frame{transition:none}
 
 /* Motion and navigation */
 .header .bar{transition:min-height .3s var(--ease)}
@@ -451,7 +448,11 @@ dialog .bar [data-ares-close]{margin-inline-start:auto}
   .motion-ready [data-reveal].seen,.motion-ready [data-reveal]:focus-within{opacity:1;translate:0 0}
 }
 @keyframes drawing-float{to{transform:translate(-5px,7px)}}
-@media(min-width:1024px){.hero{min-height:max(620px,100svh);height:auto}}
+@media(min-width:1024px){
+  .hero{min-height:max(620px,100svh);height:auto}
+  .hero-controls{display:flex}
+  .hero[data-transition="manual"] .frame{transition-duration:.24s;transition-timing-function:var(--ease)}
+}
 
 /* Two markets, drawn as complementary routes */
 .markets-section{background:#f2eee7}
@@ -600,7 +601,15 @@ dialog .bar [data-ares-close]{margin-inline-start:auto}
 }
 @media(prefers-reduced-motion:reduce){.booking[open],.key-journey *{animation:none!important}}
 
-/* Keep the bonnet clear of the copy on shorter viewports. */
+/* Keep the car to the right of the copy and blend the panorama into the sky. */
+@media(min-width:1024px),(min-width:801px) and (min-height:561px){
+ .frame::before{background-position:left top;mask-image:linear-gradient(black 8%,transparent max(24%,57% - 16vw))}
+ .frame img{
+   width:min(84%,180svh);bottom:max(0px,43% - 23vw);
+   mask-image:linear-gradient(90deg,transparent,black 25%),linear-gradient(transparent,black 16%,var(--road-fade));
+   mask-composite:intersect
+ }
+}
 @media(min-width:621px) and (max-width:1023px) and (max-height:560px){
  .hero .frame img{width:78%;bottom:-2vw;mask-image:linear-gradient(90deg,transparent,black 25%),linear-gradient(transparent,black 16%,var(--road-fade));mask-composite:intersect}
 }
