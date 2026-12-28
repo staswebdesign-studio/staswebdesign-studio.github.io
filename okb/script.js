@@ -199,7 +199,6 @@
   choices.forEach(button => button.addEventListener('click', event => selectOrder(Number(button.dataset.slide),event.detail === 0)));
   $('.previous').addEventListener('click',event => selectOrder(active - 1,event.detail === 0));
   $('.next').addEventListener('click',event => selectOrder(active + 1,event.detail === 0));
-  all('[data-story]').forEach(link => link.addEventListener('click', () => selectOrder(Number(link.dataset.story))));
   function handleKeys(event) {
     if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
@@ -450,32 +449,6 @@
   });
   updateMessage();
   window.addEventListener('pageshow',updateMessage);
-
-  const voices = $('.voices');
-  const reviewCards = [...voices.children];
-  const back = $('#review-back');
-  const next = $('#review-next');
-  const syncReviews = () => {
-    back.disabled = voices.scrollLeft <= 2;
-    next.disabled = voices.scrollLeft >= voices.scrollWidth - voices.clientWidth - 2;
-  };
-  function moveReview(direction) {
-    const positions = reviewCards.map(card => card.offsetLeft - reviewCards[0].offsetLeft);
-    const target = direction > 0
-      ? positions.find(left => left > voices.scrollLeft + 3)
-      : positions.reverse().find(left => left < voices.scrollLeft - 3);
-    if (target !== undefined) voices.scrollTo({left:target, behavior:reduced.matches ? 'instant' : 'smooth'});
-  }
-  back.addEventListener('click', () => moveReview(-1));
-  next.addEventListener('click', () => moveReview(1));
-  voices.addEventListener('scroll', syncReviews, {passive:true});
-  voices.addEventListener('keydown', event => {
-    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    moveReview(event.key === 'ArrowRight' ? 1 : -1);
-  });
-  new ResizeObserver(syncReviews).observe(voices);
-  syncReviews();
 
   // Centre on the office at every zoom; only request tiles inside the viewport.
   const map=$('#map'), tiles=$('.tiles'), status=$('.map-status');
