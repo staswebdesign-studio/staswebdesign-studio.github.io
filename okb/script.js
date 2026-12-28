@@ -6,6 +6,7 @@
   const header = $('.header');
   const menu = $('#menu');
   const booking = $('#booking');
+  const viewer = $('#gallery-viewer');
   const toggle = $('[data-ares-menu]');
   const desktop = window.matchMedia('(min-width:1024px)');
 
@@ -36,7 +37,7 @@
     lenis = null;
     if (reduced.matches || !desktop.matches || !window.Lenis) return;
     lenis = new Lenis({duration:1.1, smoothWheel:true});
-    if (menu.open || booking.open) lenis.stop();
+    if (menu.open || booking.open || viewer.open) lenis.stop();
     function tick(time) {
       lenis.raf(time);
       scrollFrame = requestAnimationFrame(tick);
@@ -131,16 +132,14 @@
   });
 
   const orders = [
-    { title:'BMW X5 из Европы', owner:'Леонида', car:'BMW X5', market:'Европа', wish:'Нужна проверка кузова толщиномером и истории автомобиля по базам.' },
-    { title:'Универсал из Кореи', owner:'Ивана', car:'Универсал', market:'Южная Корея', wish:'Важен небольшой пробег. Хотелось бы увидеть фото и видео до покупки.' },
-    { title:'Audi в Москве', owner:'Елизара', car:'Audi', market:'Любой рынок', wish:'Хочу отслеживать доставку по GPS и получить помощь с постановкой на учёт.' }
+    { car:'BMW X5', market:'Европа', wish:'Нужна проверка кузова толщиномером и истории автомобиля по базам.' },
+    { car:'Универсал', market:'Южная Корея', wish:'Важен небольшой пробег. Хотелось бы увидеть фото и видео до покупки.' },
+    { car:'Audi', market:'Любой рынок', wish:'Хочу отслеживать доставку по GPS и получить помощь с постановкой на учёт.' }
   ];
   const hero = $('.hero');
   const frames = all('.frame');
   const reports = all('.report');
   const choices = all('[data-slide]');
-  const caption = $('.caption');
-  const track = $('.track i');
   let active = 0;
   const fade = (node,shift) => {
     if (reduced.matches || !node.animate) return;
@@ -150,17 +149,11 @@
   };
   function showScene(index, keyboard = false) {
     active = (index + orders.length) % orders.length;
-    const order = orders[active];
     hero.classList.toggle('instant', keyboard);
     frames.forEach((frame, i) => {
       frame.classList.toggle('current', i === active);
       frame.setAttribute('aria-hidden', String(i !== active));
     });
-    $('#serial').textContent = String(active + 1).padStart(2, '0');
-    track.style.transform = 'translateX(' + active * 100 + '%)';
-    $('#caption-name').textContent = order.title;
-    $('#caption-note').textContent = 'Иллюстрация к истории ' + order.owner;
-    if (!keyboard) fade(caption, 6);
   }
   let story = 0;
   function selectOrder(index, keyboard = false) {
@@ -173,23 +166,15 @@
   }
   let sceneTimer;
   let heroVisible = true;
-  let paused = false;
   let keyboardNavigation = false;
   function scheduleScene() {
     clearTimeout(sceneTimer);
-    if (paused || reduced.matches || !heroVisible || document.hidden || menu.open || booking.open || (keyboardNavigation && hero.contains(document.activeElement) && document.activeElement !== cycle)) return;
+    if (reduced.matches || !heroVisible || document.hidden || menu.open || booking.open || viewer.open || (keyboardNavigation && hero.contains(document.activeElement))) return;
     sceneTimer = setTimeout(() => {
       showScene(active + 1);
       scheduleScene();
     }, 7500);
   }
-  const cycle = $('.cycle');
-  cycle.addEventListener('click', () => {
-    paused = !paused;
-    cycle.setAttribute('aria-pressed', String(paused));
-    cycle.setAttribute('aria-label', paused ? 'Возобновить смену фотографий' : 'Приостановить смену фотографий');
-    scheduleScene();
-  });
   document.addEventListener('keydown', event => {
     if (['Tab','ArrowLeft','ArrowRight'].includes(event.key)) {
       keyboardNavigation = true;
@@ -211,7 +196,6 @@
     scheduleScene();
   });
   sceneObserver.observe(hero);
-  caption.addEventListener('click', () => selectOrder(active));
   choices.forEach(button => button.addEventListener('click', event => selectOrder(Number(button.dataset.slide),event.detail === 0)));
   $('.previous').addEventListener('click',event => selectOrder(active - 1,event.detail === 0));
   $('.next').addEventListener('click',event => selectOrder(active + 1,event.detail === 0));
@@ -226,22 +210,180 @@
   hero.addEventListener('keydown',handleKeys);
   $('.index').addEventListener('keydown',handleKeys);
 
-  let start = null;
-  hero.addEventListener('pointerdown', event => {
-    if (!event.isPrimary) { start=null; return; }
-    if (event.pointerType==='mouse' || event.target.closest('a,button')) return;
-    start={id:event.pointerId,x:event.clientX,y:event.clientY,t:event.timeStamp};
-  });
-  hero.addEventListener('pointerup',event => {
-    if (!start || event.pointerId!==start.id) return;
-    const dx=event.clientX-start.x, dy=event.clientY-start.y;
-    const speed=Math.abs(dx)/Math.max(1,event.timeStamp-start.t);
-    start=null;
-    if (Math.abs(dx)>Math.abs(dy)*1.65 && (Math.abs(dx)>48 || (Math.abs(dx)>23 && speed>.32))) {
-      selectOrder(active+(dx<0?1:-1));
+  function onSwipe(surface, move) {
+    let start = null;
+    surface.addEventListener('pointerdown', event => {
+      if (!event.isPrimary) { start=null; return; }
+      if (event.pointerType==='mouse' || event.target.closest('a,button')) return;
+      start={id:event.pointerId,x:event.clientX,y:event.clientY,t:event.timeStamp};
+    });
+    surface.addEventListener('pointerup',event => {
+      if (!start || event.pointerId!==start.id) return;
+      const dx=event.clientX-start.x, dy=event.clientY-start.y;
+      const speed=Math.abs(dx)/Math.max(1,event.timeStamp-start.t);
+      start=null;
+      if (Math.abs(dx)>Math.abs(dy)*1.65 && (Math.abs(dx)>48 || (Math.abs(dx)>23 && speed>.32))) {
+        move(dx<0 ? 1 : -1);
+      }
+    });
+    surface.addEventListener('pointercancel',()=>{ start=null; });
+  }
+  onSwipe(hero, direction => selectOrder(active + direction));
+  onSwipe($('.viewer-photo'), showPhoto);
+
+
+  const grid = $('#gallery-photos');
+  const cards = all('.gallery-card');
+  const filters = all('[data-filter]');
+  const more = $('.gallery-more');
+  const narrowGallery = matchMedia('(max-width:760px)');
+  let filtered = cards;
+  let expanded = false;
+  let resizing;
+  let opener;
+  let chosen = 0;
+  let imageRequest = 0;
+
+  function stopResize() {
+    if (!resizing) return;
+    cancelAnimationFrame(resizing.frame);
+    resizing.listeners.abort();
+    resizing = null;
+    grid.style.removeProperty('height');
+    document.documentElement.classList.remove('gallery-resizing');
+  }
+
+  function renderGallery(open, animate = false, keyboard = false) {
+    const start = grid.getBoundingClientRect().height;
+    const buttonTop = more.getBoundingClientRect().top;
+    stopResize();
+    const batch = narrowGallery.matches ? 4 : 6;
+    expanded = open && filtered.length > batch;
+    const visible = expanded ? filtered : filtered.slice(0, batch);
+    const previous = cards.filter(card => !card.hidden);
+    cards.forEach(card => {
+      card.hidden = !visible.includes(card);
+      card.inert = card.hidden;
+    });
+    more.hidden = filtered.length <= batch;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.firstElementChild.textContent = expanded ? 'Показать меньше' : 'Показать ещё';
+    const end = grid.getBoundingClientRect().height;
+    const restoreFocus = () => {
+      if (keyboard && expanded && document.activeElement === more) filtered[batch].focus({preventScroll:true});
+    };
+    if (!animate) return;
+
+    // Keep the collapse button in reach as the rows above it disappear.
+    let anchor = !expanded;
+    function alignButton() {
+      if (!anchor) return;
+      const delta = more.getBoundingClientRect().top - buttonTop;
+      if (Math.abs(delta) < .5) return;
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(window.scrollY + delta, {immediate:true});
+      } else {
+        window.scrollBy({top:delta, behavior:'instant'});
+      }
     }
+    if (reduced.matches || Math.abs(end - start) < 1) {
+      alignButton();
+      restoreFocus();
+      return;
+    }
+    previous.forEach(card => { card.hidden = false; });
+    const listeners = new AbortController();
+    const resize = resizing = {listeners, frame:0};
+    for (const event of ['wheel','touchstart','pointerdown','keydown']) {
+      window.addEventListener(event, () => { anchor = false; }, {once:true, passive:true, capture:true, signal:listeners.signal});
+    }
+    document.documentElement.classList.add('gallery-resizing');
+    grid.style.height = start + 'px';
+    const began = performance.now();
+    function draw(now) {
+      const t = Math.min(1, (now - began) / 400);
+      grid.style.height = (end + (start - end) * (1 - t) ** 3) + 'px';
+      alignButton();
+      if (t < 1) {
+        resize.frame = requestAnimationFrame(draw);
+      } else {
+        cards.forEach(card => { card.hidden = !visible.includes(card); });
+        stopResize();
+        lenis?.resize();
+        restoreFocus();
+      }
+    }
+    resize.frame = requestAnimationFrame(draw);
+  }
+
+  $('.gallery-filters').hidden = false;
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+    filtered = button.dataset.filter === 'all' ? cards : cards.filter(card => card.dataset.category === button.dataset.filter);
+    renderGallery(false);
+    lenis?.resize();
+  }));
+  more.addEventListener('click', event => renderGallery(!expanded, true, event.detail === 0));
+  narrowGallery.addEventListener('change', () => renderGallery(expanded));
+  window.addEventListener('resize', () => { if (resizing) renderGallery(expanded); });
+  renderGallery(false);
+
+  function showPhoto(step = 0) {
+    const count = filtered.length;
+    chosen = (chosen + step + count) % count;
+    const card = filtered[chosen];
+    const request = ++imageRequest;
+    const slot = $('.viewer-photo');
+    const image = new Image();
+    image.alt = card.querySelector('img').alt;
+    image.src = card.href;
+    if (!viewer.open) slot.replaceChildren(image);
+    const display = () => {
+      if (request !== imageRequest) return;
+      slot.replaceChildren(image);
+      if (step && !reduced.matches) image.animate([{opacity:.55},{opacity:1}], {duration:160});
+    };
+    image.decode().then(display, display);
+    $('.viewer-count').textContent = (chosen + 1) + ' / ' + count;
+    $('.viewer-title').textContent = card.querySelector('b').textContent;
+    for (const offset of [-1, 1]) {
+      const preload = new Image();
+      preload.src = filtered[(chosen + offset + count) % count].href;
+    }
+  }
+
+  cards.forEach(card => {
+    card.setAttribute('aria-haspopup','dialog');
+    card.setAttribute('aria-controls', viewer.id);
+    card.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = card;
+      chosen = filtered.indexOf(card);
+      showPhoto();
+      viewer.showModal();
+      viewer.append(cursor);
+      cursor.classList.remove('on');
+      lenis?.stop();
+      scheduleScene();
+    });
   });
-  hero.addEventListener('pointercancel',()=>{ start=null; });
+  $('.viewer-prev').addEventListener('click', () => showPhoto(-1));
+  $('.viewer-next').addEventListener('click', () => showPhoto(1));
+  $('.viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    showPhoto(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  viewer.addEventListener('close', () => {
+    document.body.append(cursor);
+    cursor.classList.remove('on');
+    lenis?.start();
+    opener?.focus({preventScroll:true});
+    scheduleScene();
+  });
 
   const form = $('#order');
   const car = $('#car'), budget = $('#budget'), details = $('#details');
