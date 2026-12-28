@@ -197,8 +197,6 @@
   });
   sceneObserver.observe(hero);
   choices.forEach(button => button.addEventListener('click', event => selectOrder(Number(button.dataset.slide),event.detail === 0)));
-  $('.previous').addEventListener('click',event => selectOrder(active - 1,event.detail === 0));
-  $('.next').addEventListener('click',event => selectOrder(active + 1,event.detail === 0));
   function handleKeys(event) {
     if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
