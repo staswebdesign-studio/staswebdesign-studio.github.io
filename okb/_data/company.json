@@ -1,0 +1,16 @@
+{
+ "name": "Окб",
+ "company_id": 3755,
+ "gis_id": "70000001118923400",
+ "links": {
+  "website": "https://www.avito.ru/brands/e1a8ca8df5959e37b5757cc0cdc46d08?src=sharing"
+ },
+ "collected_at": "2026-12-28 03:11",
+ "media_pages": {},
+ "files": [
+  "_data/site.txt"
+ ],
+ "missing": [
+  "2ГИС: Error: Page.goto: net::ERR_CONNECTION_TIMED_OUT at https://2gis.ru/moscow/firm/70000001118923400?m=37.617%2C55.756%2F12"
+ ]
+}
